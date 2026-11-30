@@ -484,7 +484,7 @@ ul {
 }
 
 /* লোগোর চারপাশে ক্যামেরার লেন্সের মতো দুটো আংটি (Owner-এর অনুরোধ ২০২৬-১১-৩০ — "ঠিক ২টা লেন্সের মতো, ভিতরেরটা সামনের দিকে, আরেকটা উল্টা দিকে"):
-   বাইরে মোটা খাঁজকাটা আংটি (লেন্সের গ্রিপ, দুই পাশে সরু দাগ) উল্টো দিকে; ভেতরে মাপের দাগের আংটি (.emblem-lens — বড় টিক প্রতি ৩০°,
+   বাইরে মোটা খাঁজকাটা আংটি (লেন্সের গ্রিপ — কালো রাবার, ধাতব খাঁজ, রুপালি কিনারা) উল্টো দিকে; ভেতরে মাপের দাগের আংটি (.emblem-lens — বড় টিক প্রতি ৩০°,
    ছোট প্রতি ৬°) সামনের দিকে (ঘড়ির কাঁটার দিকে)। অ্যানিমেশন বন্ধ রাখা ফোনে স্থির। */
 .emblem::after {
   content: '';
@@ -492,17 +492,25 @@ ul {
   inset: -10%;
   border-radius: 50%;
   pointer-events: none;
+  /* আসল লেন্সের রং (Owner ২০২৬-১১-৩০ — "পারফেক্ট লেন্সের কালার হয়নি"): কালো রাবারের ওপর ধাতব খাঁজ, নলের গোলাকার আলো-ছায়া, দুই পাশে রুপালি কিনারা */
   background:
     radial-gradient(
       farthest-side,
-      transparent calc(100% - 16px),
-      rgba(244, 210, 125, 0.95) calc(100% - 16px) calc(100% - 14px),
-      transparent calc(100% - 14px) calc(100% - 2px),
-      rgba(244, 210, 125, 0.95) calc(100% - 2px)
+      transparent calc(100% - 18px),
+      #eef1f5 calc(100% - 18px) calc(100% - 16.5px),
+      transparent calc(100% - 16.5px) calc(100% - 1.5px),
+      #c3c9d1 calc(100% - 1.5px)
     ),
-    repeating-conic-gradient(rgba(244, 210, 125, 0.95) 0 1.6deg, rgba(244, 210, 125, 0.14) 1.6deg 4deg);
-  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 16px), #000 calc(100% - 16px));
-  mask: radial-gradient(farthest-side, transparent calc(100% - 16px), #000 calc(100% - 16px));
+    radial-gradient(
+      farthest-side,
+      transparent calc(100% - 18px),
+      rgba(0, 0, 0, 0.6) calc(100% - 16px),
+      rgba(255, 255, 255, 0.16) calc(100% - 9px),
+      rgba(0, 0, 0, 0.65) calc(100% - 1.5px)
+    ),
+    repeating-conic-gradient(#0c0e12 0deg, #2a2e35 0.9deg, #a3aab4 1.5deg, #2a2e35 2.1deg, #0c0e12 3deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 18px), #000 calc(100% - 18px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 18px), #000 calc(100% - 18px));
   animation: spin-rev 26s linear infinite;
 }
 

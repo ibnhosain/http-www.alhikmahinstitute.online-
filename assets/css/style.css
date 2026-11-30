@@ -483,13 +483,55 @@ ul {
     var(--shadow-3);
 }
 
+/* লোগোর চারপাশে ক্যামেরার লেন্সের মতো দুটো আংটি (Owner-এর অনুরোধ ২০২৬-১১-৩০ — "ঠিক ২টা লেন্সের মতো, ভিতরেরটা সামনের দিকে, আরেকটা উল্টা দিকে"):
+   বাইরে মোটা খাঁজকাটা আংটি (লেন্সের গ্রিপ, দুই পাশে সরু দাগ) উল্টো দিকে; ভেতরে মাপের দাগের আংটি (.emblem-lens — বড় টিক প্রতি ৩০°,
+   ছোট প্রতি ৬°) সামনের দিকে (ঘড়ির কাঁটার দিকে)। অ্যানিমেশন বন্ধ রাখা ফোনে স্থির। */
 .emblem::after {
   content: '';
   position: absolute;
-  inset: -7%;
+  inset: -10%;
   border-radius: 50%;
-  border: 1px dashed rgba(230, 192, 104, 0.5);
-  animation: spin 80s linear infinite;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      farthest-side,
+      transparent calc(100% - 16px),
+      rgba(244, 210, 125, 0.95) calc(100% - 16px) calc(100% - 14px),
+      transparent calc(100% - 14px) calc(100% - 2px),
+      rgba(244, 210, 125, 0.95) calc(100% - 2px)
+    ),
+    repeating-conic-gradient(rgba(244, 210, 125, 0.95) 0 1.6deg, rgba(244, 210, 125, 0.14) 1.6deg 4deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 16px), #000 calc(100% - 16px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 16px), #000 calc(100% - 16px));
+  animation: spin-rev 26s linear infinite;
+}
+
+/* মাপের আংটি — ছোট টিক (নিজে), বড় টিক (::before) */
+.emblem-lens {
+  position: absolute;
+  inset: -4%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: repeating-conic-gradient(rgba(255, 255, 255, 0.45) 0 0.5deg, transparent 0.5deg 6deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 7px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 7px));
+  animation: spin 18s linear infinite;
+}
+
+.emblem-lens::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(rgba(127, 243, 255, 0.95) 0 0.9deg, transparent 0.9deg 30deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 14px), #000 calc(100% - 14px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 14px), #000 calc(100% - 14px));
+}
+
+@keyframes spin-rev {
+  to {
+    transform: rotate(-360deg);
+  }
 }
 
 .emblem picture,
@@ -3604,4 +3646,407 @@ ul {
   margin: 0;
   padding: 0 20px 18px;
   color: var(--ink-2);
+}
+
+/* ---------- পরীক্ষার ফলাফল (result.html, assets/js/result.js — Owner-এর অনুরোধ ২০২৬-১১-৩০) ---------- */
+.result-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* চওড়া ছক যেন ফোনে পাতা ঠেলে না দেয় */
+  gap: 22px;
+  max-width: 900px;
+}
+
+/* ফল এলে পাতা নিচে নামে — উপরের আটকানো মেনুর নিচে যেন ঢেকে না যায় */
+#result-out {
+  scroll-margin-top: 110px;
+}
+
+.result-form {
+  display: grid;
+  gap: 14px;
+  padding: 26px;
+  border-top: 5px solid var(--gold-500);
+}
+
+.result-form h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--royal-900);
+  font-size: 1.35rem;
+}
+
+.result-form h2 .icon {
+  width: 26px;
+  height: 26px;
+  color: var(--gold-600);
+}
+
+.rf-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 0.8fr 1.2fr;
+  gap: 14px;
+}
+
+.rf-field {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.rf-field select,
+.rf-field input {
+  width: 100%;
+  min-height: 50px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.05rem;
+}
+
+.rf-field select:focus,
+.rf-field input:focus {
+  outline: none;
+  border-color: var(--gold-500);
+  box-shadow: 0 0 0 4px rgba(212, 165, 55, 0.2);
+}
+
+.rf-hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.result-form .btn {
+  justify-self: start;
+}
+
+.rf-error {
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: var(--r-sm);
+  background: #fdecec;
+  color: var(--red-600);
+  font-weight: 600;
+}
+
+.rf-error[hidden] {
+  display: none;
+}
+
+.rs-none h3 {
+  margin: 0 0 6px;
+  color: var(--royal-900);
+}
+
+.rs-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rs-pick {
+  flex: 1 1 220px;
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.rs-pick select {
+  width: 100%;
+  max-width: 420px;
+  min-height: 46px;
+  padding: 8px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  font: inherit;
+}
+
+.rs-print {
+  margin-left: auto;
+}
+
+/* মার্কশিট — পর্দায় কাগজের মতো, ছাপায় শুধু এটাই */
+.rs-sheet {
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-top: 6px solid var(--royal-800);
+  border-radius: var(--r-md);
+  background: #fff;
+  color: #111;
+  box-shadow: var(--shadow-2);
+}
+
+.rs-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--gold-500);
+}
+
+.rs-head img {
+  flex-shrink: 0;
+  width: 72px;
+  height: 72px;
+}
+
+.rs-head-text {
+  display: grid;
+  gap: 2px;
+}
+
+.rs-inst {
+  color: var(--royal-900);
+  font-family: var(--font-head);
+  font-size: 1.5rem;
+}
+
+.rs-addr {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.rs-title {
+  margin-top: 4px;
+  color: var(--gold-600);
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.rs-info {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px 18px;
+  margin: 16px 0;
+}
+
+.rs-info div {
+  display: grid;
+  gap: 1px;
+}
+
+.rs-info dt {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.rs-info dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.rs-table-wrap {
+  overflow-x: auto;
+}
+
+.rs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.98rem;
+}
+
+.rs-table th,
+.rs-table td {
+  padding: 8px 10px;
+  border: 1px solid #d7d2c3;
+  text-align: center;
+}
+
+.rs-table th {
+  background: var(--royal-900);
+  color: #fff;
+  font-weight: 700;
+}
+
+.rs-table tbody tr:nth-child(even) {
+  background: #faf7ef;
+}
+
+.rs-table .rs-subject {
+  text-align: left;
+  font-weight: 600;
+}
+
+.rs-table .rs-total,
+.rs-table .rs-grade {
+  font-weight: 700;
+}
+
+.rs-table .rs-fail td {
+  color: var(--red-600);
+}
+
+.rs-summary {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.rs-sum-item {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  background: var(--gold-100);
+  text-align: center;
+}
+
+.rs-sum-item span {
+  color: var(--ink-2);
+  font-size: 0.82rem;
+}
+
+.rs-sum-item strong {
+  color: var(--royal-900);
+  font-size: 1.12rem;
+}
+
+.rs-sum-item.is-pass {
+  background: var(--green-100);
+}
+
+.rs-sum-item.is-pass strong {
+  color: var(--green-600);
+}
+
+.rs-sum-item.is-fail {
+  background: #fdecec;
+}
+
+.rs-sum-item.is-fail strong {
+  color: var(--red-600);
+}
+
+.rs-sign {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  margin-top: 56px;
+}
+
+.rs-sign span {
+  flex: 1;
+  max-width: 220px;
+  padding-top: 6px;
+  border-top: 1px solid #333;
+  text-align: center;
+  font-size: 0.92rem;
+}
+
+.rs-note {
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .rf-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .result-form {
+    padding: 20px;
+  }
+
+  .result-form .btn {
+    justify-self: stretch;
+  }
+
+  .rs-sheet {
+    padding: 18px 14px;
+  }
+
+  .rs-head img {
+    width: 54px;
+    height: 54px;
+  }
+
+  .rs-inst {
+    font-size: 1.2rem;
+  }
+
+  .rs-info {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .rs-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .rs-table {
+    font-size: 0.88rem;
+  }
+
+  .rs-table th,
+  .rs-table td {
+    padding: 6px 6px;
+  }
+}
+
+/* ছাপায় শুধু মার্কশিট — A4, পুরো চওড়া। result.js ছাপার আগে <html>-এ rs-printing বসায় (Ctrl+P-তেও — beforeprint);
+   বাকি অংশ display: none — শুধু লুকালে (visibility) জায়গা থেকে যেত, পেছনে ফাঁকা পাতা বেরোত */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  html.rs-printing,
+  html.rs-printing body {
+    background: #fff !important;
+  }
+
+  html.rs-printing .topbar,
+  html.rs-printing .site-header,
+  html.rs-printing .site-footer,
+  html.rs-printing .float-actions,
+  html.rs-printing .page-hero,
+  html.rs-printing .result-form,
+  html.rs-printing .rs-toolbar {
+    display: none !important;
+  }
+
+  html.rs-printing .section,
+  html.rs-printing .result-wrap {
+    padding: 0 !important;
+    max-width: none;
+  }
+
+  html.rs-printing #rs-sheet {
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .rs-table th {
+    background: #e8e8e8 !important;
+    color: #000 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .rs-summary {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .rs-info {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .rs-table-wrap {
+    overflow: visible;
+  }
 }

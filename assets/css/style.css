@@ -4058,3 +4058,530 @@ ul {
     overflow: visible;
   }
 }
+
+/* ---------- সংখ্যায় আল-হিকমাহ্ (live.js) ও নামাজের সময় (prayer.js) — Owner-এর অনুরোধ ২০২৬-১১-৩০ ---------- */
+.live {
+  position: relative;
+  color: #fff;
+  background:
+    radial-gradient(800px 360px at 85% 0%, rgba(42, 155, 216, 0.22), transparent 60%),
+    radial-gradient(600px 300px at 0% 100%, rgba(212, 165, 55, 0.14), transparent 60%),
+    linear-gradient(160deg, var(--royal-900), var(--royal-950) 80%);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.live .section-head h2 {
+  color: #fff;
+}
+
+.live .section-head p {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.live .kicker {
+  color: var(--gold-400);
+}
+
+.live-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.live-tile {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  padding: 22px 22px 20px;
+  border-radius: var(--r-lg);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(230, 192, 104, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.live-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 8px;
+  border-radius: 14px;
+  color: var(--royal-950);
+  background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
+}
+
+.live-icon .icon {
+  width: 22px;
+  height: 22px;
+}
+
+.live-num {
+  font-family: var(--font-head);
+  font-size: clamp(2.1rem, 4vw, 2.8rem);
+  line-height: 1.1;
+  color: var(--gold-400);
+  font-variant-numeric: tabular-nums;
+}
+
+.live-label {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.live-sub {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.92rem;
+}
+
+.live-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.live-card {
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  padding: 26px;
+  border-radius: var(--r-lg);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(230, 192, 104, 0.32);
+}
+
+.live-card-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.live-card-head > .icon {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  color: var(--gold-400);
+}
+
+.live-card-head h3 {
+  margin: 0;
+  color: #fff;
+  font-size: 1.3rem;
+}
+
+.live-card-kicker {
+  display: block;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9rem;
+}
+
+.live-btn {
+  justify-self: start;
+  white-space: normal;
+}
+
+.live-btn .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.live-exam {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 20px;
+}
+
+.live-exam-big {
+  display: grid;
+  justify-items: center;
+  padding: 18px 20px;
+  border-radius: var(--r-md);
+  color: var(--royal-950);
+  background: linear-gradient(135deg, var(--gold-400), var(--gold-500) 60%, var(--gold-600));
+  text-align: center;
+}
+
+.live-exam-big strong {
+  font-family: var(--font-head);
+  font-size: 2.2rem;
+  line-height: 1.1;
+}
+
+.live-exam-big span {
+  font-weight: 700;
+}
+
+.live-exam-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.live-exam-list div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.18);
+}
+
+.live-exam-list div:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.live-exam-list dt {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.live-exam-list dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.live-others ul {
+  display: grid;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.live-others li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: var(--r-sm);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.live-others li strong {
+  flex: none;
+  color: var(--gold-400);
+}
+
+.live-note {
+  margin: 18px 0 0;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+/* নামাজের সময়ের তালিকা — হোমের কার্ড (গাঢ় পটে) ও prayer.html (হালকা পটে) */
+.pt-now {
+  display: grid;
+  gap: 2px;
+  padding: 12px 16px;
+  border-radius: var(--r-md);
+  background: var(--green-600);
+  color: #fff;
+}
+
+.pt-now strong {
+  font-size: 1.15rem;
+}
+
+.pt-now span {
+  opacity: 0.9;
+  font-size: 0.95rem;
+}
+
+.pt-now.is-forbidden {
+  background: var(--red-600);
+}
+
+.pt-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pt-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 8px 14px;
+  border-radius: var(--r-sm);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.pt-row.is-sun {
+  opacity: 0.75;
+}
+
+.pt-row.is-now {
+  border-color: var(--gold-400);
+  background: rgba(230, 192, 104, 0.16);
+}
+
+.pt-name {
+  font-weight: 700;
+}
+
+.pt-time {
+  font-weight: 700;
+  font-size: 1.1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.pt-time small {
+  font-weight: 500;
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+
+/* prayer.html */
+.pp-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.pp-today {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-1);
+}
+
+.pp-head {
+  display: grid;
+  gap: 2px;
+}
+
+.pp-head strong {
+  font-size: 1.2rem;
+  color: var(--royal-800);
+}
+
+.pp-head span {
+  color: var(--muted);
+}
+
+.pp-today .pt-row {
+  border-color: var(--line);
+  background: var(--surface);
+}
+
+.pp-today .pt-row.is-now {
+  border-color: var(--gold-500);
+  background: var(--gold-100);
+}
+
+.pp-forbidden h3 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  color: var(--red-600);
+}
+
+.pp-forbidden ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pp-forbidden li strong {
+  flex: none;
+  white-space: nowrap;
+}
+
+.pp-forbidden li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px;
+  border-radius: var(--r-sm);
+  background: #fdeeee;
+}
+
+.pp-month h2 {
+  margin: 0 0 12px;
+  font-size: 1.35rem;
+}
+
+.pp-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+
+.pp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.pp-table th,
+.pp-table td {
+  padding: 9px 12px;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.pp-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--royal-800);
+  color: #fff;
+  font-weight: 700;
+}
+
+.pp-table tbody th {
+  text-align: left;
+  font-weight: 700;
+}
+
+.pp-table tbody th small {
+  display: block;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.pp-table tr.is-friday {
+  background: var(--green-100);
+}
+
+.pp-table tr.is-today {
+  background: var(--gold-100);
+  box-shadow: inset 4px 0 0 var(--gold-500);
+}
+
+.pp-method {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ফলাফল পাতার "এ বছরের সাফল্য" — গাঢ় কার্ড, হোমের মতো */
+.result-stats {
+  display: grid;
+  gap: 18px;
+  padding: 26px;
+  border-radius: var(--r-lg);
+  color: #fff;
+  background:
+    radial-gradient(600px 260px at 90% 0%, rgba(42, 155, 216, 0.22), transparent 60%),
+    linear-gradient(160deg, var(--royal-900), var(--royal-950) 80%);
+}
+
+.result-stats h2 {
+  margin: 0;
+  color: #fff;
+  font-size: 1.4rem;
+}
+
+.result-stats p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.rsx-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 14px;
+}
+
+.rsx-pick select {
+  max-width: 100%;
+  min-height: 46px;
+  padding: 8px 12px;
+  border: 1.5px solid rgba(230, 192, 104, 0.6);
+  border-radius: var(--r-sm);
+  background: var(--royal-950);
+  color: #fff;
+  font: inherit;
+}
+
+@media (max-width: 960px) {
+  .pp-wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .live-exam {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* ফোনে সংখ্যার ঘর দুই কলামে — এক কলামে অনেক লম্বা হতো */
+  .live-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .live-tile {
+    padding: 14px 14px 12px;
+  }
+
+  .live-icon {
+    width: 36px;
+    height: 36px;
+    margin-bottom: 4px;
+    border-radius: 12px;
+  }
+
+  .live-num {
+    font-size: 1.9rem;
+  }
+
+  .live-label {
+    font-size: 0.95rem;
+  }
+
+  .live-sub {
+    font-size: 0.8rem;
+  }
+
+  .live-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .live-card,
+  .result-stats {
+    padding: 20px;
+  }
+
+  /* ফোনে ছক পুরোটা এক পর্দায় — পাশে সরাতে না হয় */
+  .pp-table th,
+  .pp-table td {
+    padding: 7px 4px;
+    font-size: 0.84rem;
+  }
+
+  .pp-table tbody th {
+    padding-left: 8px;
+  }
+
+  .pp-table tbody th small {
+    font-size: 0.7rem;
+  }
+
+  .pp-today {
+    padding: 18px;
+  }
+}
+
+@media print {
+  .live,
+  .result-stats {
+    display: none !important;
+  }
+}

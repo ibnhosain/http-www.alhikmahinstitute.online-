@@ -49,7 +49,7 @@
       href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400..800&text=%E0%A7%A6%E0%A7%A7%E0%A7%A8%E0%A7%A9%E0%A7%AA%E0%A7%AB%E0%A7%AC%E0%A7%AD%E0%A7%AE%E0%A7%AF&display=swap"
     />
     <link rel="preload" href="assets/fonts/solaimanlipi.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/css/style.css?v=21a0c537" />
+    <link rel="stylesheet" href="assets/css/style.css?v=a4ec78c4" />
 
     <script type="application/ld+json">
       {
@@ -303,6 +303,24 @@
               ><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-folder" /></svg><span><span class="nowrap">Google Drive</span> থেকে ছবি ও ভিডিও ডাউনলোড</span></a
             >
           </p>
+        </div>
+      </section>
+
+      <!-- সংখ্যায় আল-হিকমাহ্ — app থেকে সরাসরি (assets/js/live.js, নামাজের সময় prayer.js); শুধু মোট সংখ্যা ও হার, কারো নাম নয়।
+           কোন সংখ্যা দেখাবে তা app-এর "ওয়েবসাইট" পাতা থেকে; তথ্য না এলে পুরো অংশটাই লুকানো থাকে -->
+      <section class="section live" id="live" aria-labelledby="live-title" data-api="https://al-hikmah-api.onrender.com/api/public" hidden>
+        <div class="pattern" aria-hidden="true"></div>
+        <div class="wrap">
+          <div class="section-head">
+            <span class="kicker">সরাসরি আমাদের অ্যাপ থেকে</span>
+            <h2 id="live-title">সংখ্যায় আল-হিকমাহ্</h2>
+            <p>শিক্ষার্থী, শিক্ষক আর পরীক্ষার ফল — প্রতিদিনের কাজ থেকে নিজে থেকেই হালনাগাদ হয়।</p>
+          </div>
+          <div class="live-grid" id="live-counters" hidden></div>
+          <div class="live-cards">
+            <article class="live-card" id="live-result" hidden></article>
+            <article class="live-card" id="live-prayer" hidden></article>
+          </div>
         </div>
       </section>
 
@@ -711,6 +729,8 @@
             <li><a href="admission.html">ভর্তি তথ্য ও ফি</a></li>
             <li><a href="gallery.html">ছবি ও ভিডিও গ্যালারি</a></li>
             <li><a href="app.html">অভিভাবক অ্যাপ</a></li>
+            <li><a href="result.html">পরীক্ষার ফলাফল</a></li>
+            <li><a href="prayer.html">ত্রিশালে নামাজের সময়</a></li>
             <li><a href="https://al-hikmah-app.onrender.com/" rel="noopener">অ্যাপে লগইন</a></li>
           </ul>
         </div>
@@ -764,5 +784,7 @@
     <script src="assets/js/gallery.js?v=1199a8ae" defer></script>
     <script src="assets/js/notices.js?v=3cea2b51" defer></script>
     <script src="assets/js/badge.js?v=e99ff9ed" defer></script>
+    <script src="assets/js/prayer.js?v=5587cfe2" defer></script>
+    <script src="assets/js/live.js?v=f94e1077" defer></script>
   </body>
 </html>

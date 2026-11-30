@@ -49,7 +49,7 @@
       href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400..800&text=%E0%A7%A6%E0%A7%A7%E0%A7%A8%E0%A7%A9%E0%A7%AA%E0%A7%AB%E0%A7%AC%E0%A7%AD%E0%A7%AE%E0%A7%AF&display=swap"
     />
     <link rel="preload" href="assets/fonts/solaimanlipi.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/css/style.css?v=21a0c537" />
+    <link rel="stylesheet" href="assets/css/style.css?v=a4ec78c4" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -171,6 +171,18 @@
           </form>
 
           <div id="result-out" aria-live="polite"></div>
+
+          <!-- এ বছরের পরীক্ষার সাফল্য — শুধু মোট সংখ্যা (assets/js/live.js, GET /api/public/stats); তথ্য না এলে লুকানো -->
+          <section class="result-stats" id="result-stats" data-api="https://al-hikmah-api.onrender.com/api/public" aria-labelledby="rsx-title" hidden>
+            <div class="rsx-head">
+              <div>
+                <h2 id="rsx-title">এ বছরের পরীক্ষায় আমাদের সাফল্য</h2>
+                <p>সব শ্রেণি মিলিয়ে — অ্যাপ থেকে সরাসরি।</p>
+              </div>
+              <div class="rsx-pick" id="rsx-pick"></div>
+            </div>
+            <div id="rsx-body"></div>
+          </section>
         </div>
       </section>
     </main>
@@ -218,6 +230,8 @@
             <li><a href="admission.html">ভর্তি তথ্য ও ফি</a></li>
             <li><a href="gallery.html">ছবি ও ভিডিও গ্যালারি</a></li>
             <li><a href="app.html">অভিভাবক অ্যাপ</a></li>
+            <li><a href="result.html">পরীক্ষার ফলাফল</a></li>
+            <li><a href="prayer.html">ত্রিশালে নামাজের সময়</a></li>
             <li><a href="https://al-hikmah-app.onrender.com/" rel="noopener">অ্যাপে লগইন</a></li>
           </ul>
         </div>
@@ -269,5 +283,6 @@
 
     <script src="assets/js/main.js?v=217b203b" defer></script>
     <script src="assets/js/result.js?v=1627a0eb" defer></script>
+    <script src="assets/js/live.js?v=f94e1077" defer></script>
   </body>
 </html>

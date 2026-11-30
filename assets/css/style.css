@@ -753,11 +753,35 @@ ul {
   font-size: 0.7rem;
 }
 
+.notice-title {
+  font-weight: 700;
+}
+
+/* শিরোনামের পরে নোটিশের লেখা — একটু হালকা */
+.notice-text {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.notice-more {
+  padding: 2px 10px;
+  border: 1px solid rgba(230, 192, 104, 0.6);
+  border-radius: 999px;
+  color: var(--gold-400);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
 .notice-item:hover .notice-title,
 .notice-item:focus-visible .notice-title {
   color: var(--gold-400);
   text-decoration: underline;
   text-underline-offset: 5px;
+}
+
+.notice-item:hover .notice-more,
+.notice-item:focus-visible .notice-more {
+  background: var(--gold-500);
+  color: var(--royal-950);
 }
 
 .notice-date {

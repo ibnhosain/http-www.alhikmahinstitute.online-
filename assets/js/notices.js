@@ -58,6 +58,20 @@
   }
 
   // ---------- চলমান সারি ----------
+  // শিরোনামের পরে নোটিশের পুরো লেখাও চলে (Owner ২০২৬-১১-৩০ — শুধু শিরোনাম দেখে পুরোটা বোঝা যাচ্ছিল না); এক লাইনে, ছকের ঘর " – " দিয়ে।
+  // খুব লম্বা হলে ৬০০ অক্ষরে থামে — পুরোটা "বিস্তারিত"-এ
+  var MAX_RUN = 600;
+  function oneLine(text) {
+    var s = String(text || '')
+      .split(/\r?\n/)
+      .map(function (line) {
+        return line.replace(/^\s*\||\|\s*$/g, '').replace(/\s*\|\s*/g, ' – ').trim();
+      })
+      .filter(Boolean)
+      .join('  ');
+    return s.length > MAX_RUN ? s.slice(0, MAX_RUN).replace(/\s+\S*$/, '') + ' …' : s;
+  }
+
   function item(n, copy) {
     var b = el('button', 'notice-item');
     b.type = 'button';
@@ -68,6 +82,9 @@
     if (isNew(n.publishedAt)) b.appendChild(el('span', 'notice-new', 'নতুন'));
     if (n.publishedAt) b.appendChild(el('span', 'notice-date', shortDate(n.publishedAt)));
     b.appendChild(el('span', 'notice-title', n.title));
+    var text = oneLine(n.body);
+    if (text) b.appendChild(el('span', 'notice-text', '— ' + text));
+    b.appendChild(el('span', 'notice-more', 'বিস্তারিত'));
     b.addEventListener('click', function () {
       openModal(n);
     });
@@ -215,10 +232,6 @@
       });
       card.appendChild(more);
     }
-
-    var foot = el('div', 'nmodal-foot');
-    foot.appendChild(el('span', 'nmodal-sign', 'আল-হিকমাহ্ ইনস্টিটিউট, ত্রিশাল, ময়মনসিংহ'));
-    card.appendChild(foot);
 
     modal.appendChild(card);
     modal.hidden = false;

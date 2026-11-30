@@ -536,7 +536,7 @@ ul {
 }
 
 /* "২০২৭ শিক্ষাবর্ষে ভর্তি চলছে" — চোখ টানে (Owner-এর অনুরোধ ২০২৬-১১-৩০): বাক্সটা উপরের এলোমেলো জায়গা থেকে নেমে এসে বসে,
-   কিছুক্ষণ থেকে একেকবার একেক দিকে চলে যায়, আবার আসে (assets/js/badge.js); লেখা নিয়ন বাতির মতো জ্বলে-মিটিমিটি করে।
+   কিছুক্ষণ থেকে একেকবার একেক দিকে চলে যায়, আবার আসে (assets/js/badge.js); বর্ডার জ্বলে-নেভে, লেখা স্থির।
    অ্যানিমেশন বন্ধ রাখা ফোনে স্থির (নিচের prefers-reduced-motion)। */
 .emblem-badge.one {
   color: #fff;
@@ -600,59 +600,21 @@ ul {
   }
 }
 
+/* লেখা স্থির, অ্যানিমেশন নেই (Owner ২০২৬-১১-৩০ — "লেখাতে অ্যানিমেশন হবে না, দূর থেকে চোখে পড়ে এমন রং"):
+   গাঢ় নীলের ওপর উজ্জ্বল হলুদ আর ধবধবে সাদা — দুটোই খুব বেশি contrast, মোটা ও একটু বড় */
 .emblem-badge.one strong {
-  color: #ffe08a;
-  animation: badge-neon 2.6s ease-in-out infinite;
-}
-
-/* "ভর্তি চলছে" — মোটা, সাদা আলোয় মিটিমিটি (Owner-এর অনুরোধ ২০২৬-১১-৩০); "২০২৭"-এর সাথে একটু ভিন্ন তালে, তারার মতো */
-.emblem-badge.one .badge-live {
-  color: #fff;
-  font-family: var(--font-head);
-  font-size: 1rem;
+  color: #ffd60a;
+  font-size: 1.18rem;
   font-weight: 800;
-  animation: badge-twinkle 1.7s ease-in-out 0.4s infinite;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
 }
 
-@keyframes badge-twinkle {
-  0%,
-  100% {
-    opacity: 1;
-    text-shadow:
-      0 0 4px #ffffff,
-      0 0 10px rgba(255, 255, 255, 0.85),
-      0 0 18px rgba(120, 200, 255, 0.7);
-  }
-  50% {
-    opacity: 0.45;
-    text-shadow: 0 0 2px rgba(255, 255, 255, 0.4);
-  }
-}
-
-@keyframes badge-neon {
-  0%,
-  16%,
-  24%,
-  100% {
-    opacity: 1;
-    text-shadow:
-      0 0 4px #fff3c4,
-      0 0 10px #ffd44d,
-      0 0 20px #ffb300,
-      0 0 36px #ff9800;
-  }
-  18%,
-  22% {
-    opacity: 0.6;
-    text-shadow: none;
-  }
-  /* মাঝখানে মিটিমিটি — আলো কমে আবার জ্বলে */
-  55% {
-    opacity: 0.5;
-    text-shadow:
-      0 0 2px #fff3c4,
-      0 0 4px #ffd44d;
-  }
+.emblem-badge.one .badge-live {
+  color: #ffffff;
+  font-family: var(--font-head);
+  font-size: 1.08rem;
+  font-weight: 800;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
 }
 
 /* ---------- হিরোর উপরে চলমান নোটিশ (assets/js/notices.js, Owner-এর অনুরোধ ২০২৬-১১-৩০) ---------- */

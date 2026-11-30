@@ -1,5 +1,6 @@
 /* পরীক্ষার ফলাফল (Owner-এর অনুরোধ ২০২৬-১১-৩০) — শ্রেণি + রোল + আইডি দিলে app-এর server থেকে (GET /api/public/results, login নেই)
-   শিক্ষার্থীর এ বছরের প্রকাশিত পরীক্ষার ফল, মার্কশিটের মতো; একাধিক পরীক্ষা হলে বাছাই; "প্রিন্ট / PDF" — শুধু মার্কশিট ছাপে।
+   শিক্ষার্থীর এ বছরের প্রকাশিত পরীক্ষার ফল, মার্কশিটের মতো; কোন পরীক্ষা তা ফর্মেই বাছাই (শ্রেণি বাছলে শুধু ঐ শ্রেণির পরীক্ষা), পরেও বদলানো যায়;
+   "প্রিন্ট / PDF" — শুধু মার্কশিট ছাপে।
    লেখা সবসময় textContent দিয়ে (HTML হিসেবে নয়)। পুরনো ফোনের কথা মাথায় রেখে সাধারণ JavaScript। */
 (function () {
   'use strict';
@@ -8,6 +9,8 @@
   if (!form || !out || !window.fetch) return;
   var api = form.getAttribute('data-api');
   var sel = document.getElementById('rf-class');
+  var examSel = document.getElementById('rf-exam');
+  var exams = [];
   var roll = document.getElementById('rf-roll');
   var sid = document.getElementById('rf-id');
   var btn = document.getElementById('rf-submit');
@@ -73,7 +76,22 @@
     document.documentElement.classList.remove('rs-printing');
   });
 
-  // শ্রেণির তালিকা
+  // পরীক্ষার তালিকা — শ্রেণি বাছলে শুধু ঐ শ্রেণির পরীক্ষা আর আরবি গ্রুপের পরীক্ষা (কেরাত ও তাজভীদ — যেকোনো শ্রেণির শিক্ষার্থীর হতে পারে)
+  function fillExams() {
+    if (!examSel) return;
+    var keep = examSel.value;
+    while (examSel.options.length > 1) examSel.remove(1);
+    exams.forEach(function (x) {
+      if (sel.value && !x.byGroup && x.classIds.indexOf(sel.value) < 0) return;
+      var o = el('option', null, x.name);
+      o.value = x.name;
+      if (x.name === keep) o.selected = true;
+      examSel.appendChild(o);
+    });
+  }
+  sel.addEventListener('change', fillExams);
+
+  // শ্রেণি ও পরীক্ষার তালিকা
   get(api + '/options')
     .then(function (data) {
       if (!data || !data.ok) throw new Error();
@@ -82,6 +100,8 @@
         o.value = c.id;
         sel.appendChild(o);
       });
+      exams = data.exams || [];
+      fillExams();
     })
     .catch(function () {
       showError('এখন ফলাফলের ব্যবস্থা পাওয়া যাচ্ছে না — একটু পরে আবার চেষ্টা করুন। ইন্টারনেট চালু আছে কিনা দেখে নিন।');
@@ -103,7 +123,7 @@
     get(url)
       .then(function (data) {
         if (!data.ok) return showError(data.error && data.error.message ? data.error.message : 'ফলাফল পাওয়া যায়নি।');
-        render(data);
+        render(data, examSel ? examSel.value : '');
       })
       .catch(function () {
         showError('সংযোগ হয়নি — ইন্টারনেট চালু আছে কিনা দেখে আবার চেষ্টা করুন।');
@@ -115,8 +135,19 @@
   });
 
   // ---------- ফলাফল ----------
-  function render(data) {
+  function render(data, wanted) {
     out.innerHTML = '';
+    var start = 0;
+    if (wanted) {
+      start = -1;
+      data.results.forEach(function (res, k) {
+        if (start < 0 && res.exam.name === wanted) start = k;
+      });
+      if (start < 0) {
+        showError('“' + wanted + '”-এর ফল এই শিক্ষার্থীর জন্য পাওয়া যায়নি।' + (data.results.length ? ' নিচে অন্য প্রকাশিত পরীক্ষার ফল দেওয়া হলো।' : ''));
+        start = 0;
+      }
+    }
     if (!data.results.length) {
       var none = el('div', 'card rs-none');
       none.appendChild(el('h3', null, data.student.name));
@@ -133,6 +164,7 @@
       data.results.forEach(function (res, k) {
         var o = el('option', null, res.exam.name);
         o.value = String(k);
+        if (k === start) o.selected = true;
         pick.appendChild(o);
       });
       label.appendChild(pick);
@@ -157,7 +189,7 @@
       pick.addEventListener('change', function () {
         draw(Number(pick.value));
       });
-    draw(0);
+    draw(start);
     if (out.scrollIntoView) out.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 

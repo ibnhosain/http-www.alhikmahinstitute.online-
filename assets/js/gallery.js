@@ -222,6 +222,12 @@
 
     var current = 0;
     var timer = null;
+    var INTERVAL_MS = 4000; // Owner ২০২৬-১১-৩০ — "স্লাইড দেরীতে পাল্টে" (আগে ৬ সেকেন্ড)
+    // পরের স্লাইডের ছবি আগেভাগে — লুকানো স্লাইডের lazy ছবি ব্রাউজার আনে না, তাই বদলের মুহূর্তে আনতে গিয়ে কিছুক্ষণ কালো থাকত
+    function warm(i) {
+      var img = nodes[(i + nodes.length) % nodes.length].querySelector('img');
+      if (img && img.getAttribute('loading') === 'lazy') img.setAttribute('loading', 'eager');
+    }
     function go(i, user) {
       var old = nodes[current];
       var v = old.querySelector('video');
@@ -237,6 +243,8 @@
       nodes[current].classList.add('is-active');
       nodes[current].removeAttribute('aria-hidden');
       dotBtns[current].classList.add('active');
+      warm(current + 1);
+      warm(current - 1);
       if (user) start();
     }
     function start() {
@@ -244,7 +252,7 @@
       if (!reduceMotion && nodes.length > 1) {
         timer = setInterval(function () {
           go(current + 1);
-        }, 6000);
+        }, INTERVAL_MS);
       }
     }
     function stop() {
@@ -257,7 +265,19 @@
     next.addEventListener('click', function () {
       go(current + 1, true);
     });
-    root.addEventListener('mouseenter', stop);
+    // মাউস রাখলে থামে — কিন্তু ফোনে আঙুল ছোঁয়ালেও ব্রাউজার "mouseenter" পাঠায়, আর "mouseleave" আসে না; তাই আগে স্লাইড
+    // একবার ছুঁলে আর চলত না। ছোঁয়ার ঠিক পরের mouseenter গোনা হয় না।
+    var touchedAt = 0;
+    root.addEventListener(
+      'touchstart',
+      function () {
+        touchedAt = Date.now();
+      },
+      { passive: true },
+    );
+    root.addEventListener('mouseenter', function () {
+      if (Date.now() - touchedAt > 1500) stop();
+    });
     root.addEventListener('mouseleave', function () {
       if (!nodes[current].classList.contains('playing')) start();
     });
@@ -291,6 +311,13 @@
     });
     root.setAttribute('tabindex', '0');
     root.classList.add('ready');
+    // প্রথম ছবি আসার পরে পরেরটা (আর আগেরটা) আনা — প্রথম ছবির গতি না কমিয়ে
+    function warmNeighbours() {
+      warm(1);
+      warm(-1);
+    }
+    if (document.readyState === 'complete') warmNeighbours();
+    else window.addEventListener('load', warmNeighbours);
     start();
   }
 

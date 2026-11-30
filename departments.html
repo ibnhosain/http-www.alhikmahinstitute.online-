@@ -49,7 +49,7 @@
       href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400..800&text=%E0%A7%A6%E0%A7%A7%E0%A7%A8%E0%A7%A9%E0%A7%AA%E0%A7%AB%E0%A7%AC%E0%A7%AD%E0%A7%AE%E0%A7%AF&display=swap"
     />
     <link rel="preload" href="assets/fonts/solaimanlipi.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/css/style.css?v=a4ec78c4" />
+    <link rel="stylesheet" href="assets/css/style.css?v=ccf95597" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -202,7 +202,8 @@
             <h2>প্লে থেকে ৬ষ্ঠ শ্রেণি — শ্রেণি ধরে বিষয়</h2>
             <p>মাদ্রাসা শিক্ষা বোর্ডের সিলেবাস · বাংলা ও ইংরেজি মাধ্যম · বালক ও বালিকার পৃথক ক্লাস</p>
           </div>
-          <div class="table-wrap reveal">
+          <!-- শ্রেণি ধরে বিষয় app থেকে (class_subjects — assets/js/live.js); app-এ নেই এমন সারি data-keep দিয়ে থাকে -->
+          <div class="table-wrap reveal" id="class-subjects" data-api="https://al-hikmah-api.onrender.com/api/public">
             <table class="table">
               <thead>
                 <tr>
@@ -215,7 +216,7 @@
                 <tr><td>১ম ও ২য় শ্রেণি</td><td>বাংলা, ইংরেজি, গণিত, আরবি, ইসলামিয়াত, সাধারণ জ্ঞান ও কম্পিউটার</td></tr>
                 <tr><td>৩য় ও ৪র্থ শ্রেণি</td><td>বাংলা, ইংরেজি, গণিত, আরবি, ইসলামিয়াত, বাংলাদেশ ও বিশ্বপরিচয়, বিজ্ঞান</td></tr>
                 <tr><td>৫ম শ্রেণি</td><td>বাংলা, ইংরেজি, গণিত, আরবি (১ম ও ২য় পত্র), বাংলাদেশ ও বিশ্বপরিচয়, বিজ্ঞান</td></tr>
-                <tr><td>৬ষ্ঠ শ্রেণি (দাখিল)</td><td>মাদ্রাসা শিক্ষা বোর্ডের দাখিল ৬ষ্ঠ শ্রেণির সিলেবাস অনুযায়ী সব বিষয়</td></tr>
+                <tr data-keep><td>৬ষ্ঠ শ্রেণি (দাখিল)</td><td>মাদ্রাসা শিক্ষা বোর্ডের দাখিল ৬ষ্ঠ শ্রেণির সিলেবাস অনুযায়ী সব বিষয়</td></tr>
               </tbody>
             </table>
           </div>
@@ -365,6 +366,6 @@
     </div>
 
     <script src="assets/js/main.js?v=217b203b" defer></script>
-
+    <script src="assets/js/live.js?v=a71fde9c" defer></script>
   </body>
 </html>

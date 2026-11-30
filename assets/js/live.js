@@ -7,8 +7,11 @@
   if (!window.fetch) return;
   var home = document.getElementById('live');
   var resultBox = document.getElementById('result-stats');
-  if (!home && !resultBox) return;
-  var api = (home || resultBox).getAttribute('data-api');
+  var menuBox = document.getElementById('meal-menu'); // আবাসিক জীবন — সাপ্তাহিক খাবারের তালিকা
+  var subjectsBox = document.getElementById('class-subjects'); // বিভাগ — শ্রেণি ধরে বিষয়
+  var root = home || resultBox || menuBox || subjectsBox;
+  if (!root) return;
+  var api = root.getAttribute('data-api');
 
   var BN = '০১২৩৪৫৬৭৮৯';
   var bn = function (s) {
@@ -212,6 +215,157 @@
     home.hidden = false;
   }
 
+  // ---------- ধাপ ২: সামনের ছুটি ও পরীক্ষা, খাবারের তালিকা, শ্রেণি ধরে বিষয় ----------
+  var DAYS = ['রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার', 'শনিবার'];
+  var parts = function (iso) {
+    var p = iso.split('-');
+    return { y: +p[0], m: +p[1], d: +p[2], dow: new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).getUTCDay() };
+  };
+  var dayMonth = function (iso) {
+    var x = parts(iso);
+    return bn(x.d) + ' ' + MONTHS[x.m - 1];
+  };
+  // "৯ ডিসেম্বর (বুধবার)" বা "৯ – ১৮ ডিসেম্বর"
+  var rangeText = function (from, to) {
+    if (from === to) return dayMonth(from) + ' (' + DAYS[parts(from).dow] + ')';
+    var a = parts(from);
+    var b = parts(to);
+    return a.m === b.m ? bn(a.d) + ' – ' + dayMonth(to) : dayMonth(from) + ' – ' + dayMonth(to);
+  };
+  // বাংলাদেশের আজ (ফোনের ঘড়ি দিয়ে — শুধু "আর কয় দিন" দেখাতে)
+  var todayIso = function () {
+    return new Date(Date.now() + 6 * 3600 * 1000).toISOString().slice(0, 10);
+  };
+  var daysBetween = function (a, b) {
+    return Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 86400000);
+  };
+
+  function renderCalendar(items) {
+    var card = document.getElementById('live-calendar');
+    if (!card || !items) return false;
+    var today = todayIso();
+    var list = items.filter(function (x) {
+      return x.to >= today;
+    });
+    if (!list.length) return false;
+    var head = el('div', 'live-card-head');
+    head.appendChild(icon('i-calendar'));
+    var ht = el('div');
+    ht.appendChild(el('span', 'live-card-kicker', 'ছুটি ও পরীক্ষা'));
+    ht.appendChild(el('h3', null, 'সামনে যা আছে'));
+    head.appendChild(ht);
+    card.appendChild(head);
+    var ul = el('ul', 'live-cal');
+    list.slice(0, 6).forEach(function (x) {
+      var li = el('li', 'live-cal-item is-' + x.kind);
+      li.appendChild(el('span', 'live-cal-tag', x.kind === 'exam' ? 'পরীক্ষা' : 'ছুটি'));
+      var body = el('div');
+      body.appendChild(el('strong', null, x.name));
+      body.appendChild(el('span', null, rangeText(x.from, x.to)));
+      if (x.kind === 'holiday' && (x.quranOpen || x.residentialOpen)) {
+        body.appendChild(el('small', null, [x.quranOpen && 'আরবি বিভাগ', x.residentialOpen && 'আবাসিক'].filter(Boolean).join(' ও ') + ' চলবে'));
+      }
+      li.appendChild(body);
+      var left = daysBetween(today, x.from);
+      li.appendChild(el('span', 'live-cal-left', left <= 0 ? (x.kind === 'exam' ? 'চলছে' : 'আজ') : 'আর ' + bn(left) + ' দিন'));
+      ul.appendChild(li);
+    });
+    card.appendChild(ul);
+    card.appendChild(el('p', 'live-cal-note', 'শুক্রবার সাপ্তাহিক ছুটি।'));
+    card.hidden = false;
+    return true;
+  }
+
+  // আবাসিক জীবন পাতার খাবারের তালিকা — app-এ মেনু লেখা থাকলে পাতার ছকের জায়গায় সেটাই (শনিবার থেকে শুক্রবার); না থাকলে পাতার লেখা ছকই থাকে
+  var WEEK = [6, 0, 1, 2, 3, 4, 5];
+  function renderMenu(menu) {
+    if (!menuBox || !menu) return;
+    var table = menuBox.querySelector('table');
+    if (!table) return;
+    var used = menu.slots.filter(function (sl) {
+      return menu.items.some(function (it) {
+        return it.slot === sl.slot;
+      });
+    });
+    var cell = function (dow, slot) {
+      for (var i = 0; i < menu.items.length; i++) if (menu.items[i].dow === dow && menu.items[i].slot === slot) return menu.items[i].items;
+      return '—';
+    };
+    var thead = el('thead');
+    var hr = el('tr');
+    hr.appendChild(el('th', null, 'বার'));
+    used.forEach(function (sl) {
+      hr.appendChild(el('th', null, sl.name));
+    });
+    thead.appendChild(hr);
+    var tb = el('tbody');
+    WEEK.forEach(function (dow) {
+      var tr = el('tr');
+      tr.appendChild(el('td', null, DAYS[dow]));
+      used.forEach(function (sl) {
+        tr.appendChild(el('td', null, cell(dow, sl.slot)));
+      });
+      tb.appendChild(tr);
+    });
+    table.innerHTML = '';
+    table.appendChild(thead);
+    table.appendChild(tb);
+    var kicker = menuBox.querySelector('.kicker');
+    if (kicker) kicker.textContent = 'খাবারের রুটিন — অ্যাপ থেকে সরাসরি';
+  }
+
+  // বিভাগ পাতার "শ্রেণি ধরে বিষয়" — app-এর class_subjects; পাশাপাশি দুই শ্রেণির বিষয় এক হলে এক সারিতে ("প্লে ও নার্সারি")।
+  // app-এ নেই এমন সারি (৬ষ্ঠ শ্রেণি — data-keep) যেমন আছে তেমনই থাকে। app-এর ছোট নাম ওয়েবসাইটে পুরো লেখা হয়।
+  var FULL = {
+    'সা. জ্ঞান': 'সাধারণ জ্ঞান',
+    'সা. জ্ঞান ও কম্পি.': 'সাধারণ জ্ঞান ও কম্পিউটার',
+    'বা ও বি': 'বাংলাদেশ ও বিশ্বপরিচয়',
+    ইংরেজী: 'ইংরেজি',
+    আরবী: 'আরবি',
+  };
+  var SHORT_CLASS = { 'প্রথম শ্রেণি': '১ম', 'দ্বিতীয় শ্রেণি': '২য়', 'তৃতীয় শ্রেণি': '৩য়', 'চতুর্থ শ্রেণি': '৪র্থ', 'পঞ্চম শ্রেণি': '৫ম' };
+  var groupName = function (names) {
+    if (names.length === 1) return SHORT_CLASS[names[0]] ? SHORT_CLASS[names[0]] + ' শ্রেণি' : names[0];
+    var all = names.every(function (n) {
+      return SHORT_CLASS[n];
+    });
+    if (!all) return names.join(' ও ');
+    return (
+      names
+        .map(function (n) {
+          return SHORT_CLASS[n];
+        })
+        .join(' ও ') + ' শ্রেণি'
+    );
+  };
+  function renderSubjects(classes) {
+    if (!subjectsBox || !classes) return;
+    var tbody = subjectsBox.querySelector('tbody');
+    if (!tbody) return;
+    var groups = [];
+    classes.forEach(function (c) {
+      var text = c.subjects
+        .map(function (n) {
+          return FULL[n] || n;
+        })
+        .join(', ');
+      var last = groups[groups.length - 1];
+      if (last && last.text === text) last.names.push(c.name);
+      else groups.push({ names: [c.name], text: text });
+    });
+    var keep = [].slice.call(tbody.querySelectorAll('tr[data-keep]'));
+    tbody.innerHTML = '';
+    groups.forEach(function (g) {
+      var tr = el('tr');
+      tr.appendChild(el('td', null, groupName(g.names)));
+      tr.appendChild(el('td', null, g.text));
+      tbody.appendChild(tr);
+    });
+    keep.forEach(function (tr) {
+      tbody.appendChild(tr);
+    });
+  }
+
   // ফলাফল পাতার "এ বছরের সাফল্য" — পরীক্ষা বাছাই করে
   function renderResultStats(stats) {
     if (!stats.results || !stats.results.length) return;
@@ -243,7 +397,10 @@
     .then(function (stats) {
       if (!stats || !stats.ok) return;
       if (home) renderHome(stats);
+      if (home && renderCalendar(stats.calendar)) home.hidden = false;
       if (resultBox) renderResultStats(stats);
+      renderMenu(stats.menu);
+      renderSubjects(stats.subjects);
     })
     .catch(function () {});
 

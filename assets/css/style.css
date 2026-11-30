@@ -541,12 +541,63 @@ ul {
 .emblem-badge.one {
   color: #fff;
   background: linear-gradient(135deg, var(--royal-800), var(--royal-950));
-  border: 1px solid rgba(230, 192, 104, 0.6);
-  border-left: 4px solid var(--gold-400);
+  border: 2px solid #f3c75a;
   box-shadow:
     0 14px 36px rgba(7, 13, 51, 0.4),
-    0 0 24px 3px rgba(255, 200, 70, 0.4);
+    0 0 0 3px rgba(255, 215, 106, 0.3),
+    0 0 24px 6px rgba(255, 200, 70, 0.5);
   will-change: transform, opacity;
+  animation: badge-ring 1.8s ease-in-out infinite;
+}
+
+/* চারপাশের বর্ডার জ্বলে-নেভে (Owner-এর অনুরোধ ২০২৬-১১-৩০ — "বর্ডার আরও ফোকাস") — box-shadow ও রং, তাই badge.js-এর নড়াচড়ার সাথে মেশে না */
+@keyframes badge-ring {
+  0%,
+  100% {
+    border-color: #f3c75a;
+    box-shadow:
+      0 14px 36px rgba(7, 13, 51, 0.4),
+      0 0 0 2px rgba(255, 215, 106, 0.35),
+      0 0 16px 3px rgba(255, 200, 70, 0.45);
+  }
+  50% {
+    border-color: #fff3c4;
+    box-shadow:
+      0 14px 36px rgba(7, 13, 51, 0.4),
+      0 0 0 6px rgba(255, 215, 106, 0.18),
+      0 0 40px 12px rgba(255, 200, 70, 0.8);
+  }
+}
+
+/* বর্ডারের ওপর দিয়ে একটা আলো ঘুরে চলে — @property না থাকলে (পুরনো ব্রাউজার) আলোটা এক জায়গায় স্থির */
+@property --badge-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.emblem-badge.one::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  padding: 2px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--badge-angle), transparent 0 68%, #fff8d8 80%, #ffd44d 88%, transparent 97%);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+  animation: badge-spin 2.2s linear infinite;
+}
+
+@keyframes badge-spin {
+  to {
+    --badge-angle: 360deg;
+  }
 }
 
 .emblem-badge.one strong {

@@ -535,6 +535,404 @@ ul {
   border-left: 4px solid var(--green-600);
 }
 
+/* "২০২৭ শিক্ষাবর্ষে ভর্তি চলছে" — চোখ টানে (Owner-এর অনুরোধ ২০২৬-১১-৩০): বাক্সটা আলতো বড়-ছোট হয়ে সোনালি আলো ছড়ায়,
+   লেখা নিয়ন বাতির মতো জ্বলে, মাঝে মাঝে একবার ঝিলিক দেয়। অ্যানিমেশন বন্ধ রাখা ফোনে স্থির (নিচের prefers-reduced-motion)। */
+.emblem-badge.one {
+  color: #fff;
+  background: linear-gradient(135deg, var(--royal-800), var(--royal-950));
+  border: 1px solid rgba(230, 192, 104, 0.6);
+  border-left: 4px solid var(--gold-400);
+  transform-origin: left bottom;
+  animation: badge-focus 2.6s ease-in-out infinite;
+}
+
+.emblem-badge.one strong {
+  color: #ffe08a;
+  animation: badge-neon 2.6s ease-in-out infinite;
+}
+
+/* "ভর্তি চলছে" — মোটা, সাদা আলোয় মিটিমিটি (Owner-এর অনুরোধ ২০২৬-১১-৩০); "২০২৭"-এর সাথে একটু ভিন্ন তালে, তারার মতো */
+.emblem-badge.one .badge-live {
+  color: #fff;
+  font-family: var(--font-head);
+  font-size: 1rem;
+  font-weight: 800;
+  animation: badge-twinkle 1.7s ease-in-out 0.4s infinite;
+}
+
+@keyframes badge-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+    text-shadow:
+      0 0 4px #ffffff,
+      0 0 10px rgba(255, 255, 255, 0.85),
+      0 0 18px rgba(120, 200, 255, 0.7);
+  }
+  50% {
+    opacity: 0.45;
+    text-shadow: 0 0 2px rgba(255, 255, 255, 0.4);
+  }
+}
+
+@keyframes badge-focus {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow:
+      0 10px 30px rgba(7, 13, 51, 0.35),
+      0 0 0 0 rgba(255, 200, 70, 0);
+  }
+  50% {
+    transform: scale(1.06);
+    box-shadow:
+      0 14px 36px rgba(7, 13, 51, 0.4),
+      0 0 28px 5px rgba(255, 200, 70, 0.55);
+  }
+}
+
+@keyframes badge-neon {
+  0%,
+  16%,
+  24%,
+  100% {
+    opacity: 1;
+    text-shadow:
+      0 0 4px #fff3c4,
+      0 0 10px #ffd44d,
+      0 0 20px #ffb300,
+      0 0 36px #ff9800;
+  }
+  18%,
+  22% {
+    opacity: 0.6;
+    text-shadow: none;
+  }
+  /* মাঝখানে মিটিমিটি — আলো কমে আবার জ্বলে */
+  55% {
+    opacity: 0.5;
+    text-shadow:
+      0 0 2px #fff3c4,
+      0 0 4px #ffd44d;
+  }
+}
+
+/* ---------- হিরোর উপরে চলমান নোটিশ (assets/js/notices.js, Owner-এর অনুরোধ ২০২৬-১১-৩০) ---------- */
+.notice-bar {
+  position: relative;
+  z-index: 3;
+  padding-top: 22px;
+}
+
+.notice-bar[hidden] {
+  display: none;
+}
+
+/* .hero .wrap-এর দুই কলাম ও বড় ফাঁক এখানে নয় */
+.hero .notice-bar .wrap {
+  display: block;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.hero.has-notice > .wrap {
+  padding-top: 40px;
+}
+
+.notice-box {
+  display: flex;
+  align-items: stretch;
+  min-height: 52px;
+  overflow: hidden;
+  border: 1px solid rgba(230, 192, 104, 0.45);
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
+  box-shadow:
+    0 12px 32px rgba(3, 6, 30, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.notice-label {
+  position: relative;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 24px 0 20px;
+  color: var(--royal-950);
+  background: linear-gradient(135deg, var(--gold-400), var(--gold-500) 60%, var(--gold-600));
+  font-family: var(--font-head);
+  font-size: 1.02rem;
+  font-weight: 700;
+  box-shadow: 6px 0 18px rgba(212, 165, 55, 0.35);
+}
+
+.notice-label .icon {
+  width: 20px;
+  height: 20px;
+  transform-origin: 50% 10%;
+  animation: bell-ring 3.2s ease-in-out infinite;
+}
+
+@keyframes bell-ring {
+  0%,
+  70%,
+  100% {
+    transform: rotate(0);
+  }
+  75% {
+    transform: rotate(16deg);
+  }
+  80% {
+    transform: rotate(-13deg);
+  }
+  85% {
+    transform: rotate(9deg);
+  }
+  90% {
+    transform: rotate(-5deg);
+  }
+}
+
+.notice-track {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 95%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 3%, #000 95%, transparent);
+}
+
+.notice-roll {
+  display: flex;
+  width: max-content;
+  height: 100%;
+}
+
+.notice-roll.running {
+  animation: notice-scroll var(--notice-dur, 30s) linear infinite;
+}
+
+/* মাউস রাখলে, কিবোর্ডে বাছলে বা নোটিশ খোলা থাকলে থামে */
+.notice-box:hover .notice-roll,
+.notice-roll:focus-within,
+.notice-roll.paused {
+  animation-play-state: paused;
+}
+
+@keyframes notice-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.notice-copy {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.notice-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 26px 0 22px;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: inherit;
+  font-size: 1rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.notice-item::before {
+  content: '◆';
+  color: var(--gold-400);
+  font-size: 0.7rem;
+}
+
+.notice-item:hover .notice-title,
+.notice-item:focus-visible .notice-title {
+  color: var(--gold-400);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.notice-date {
+  color: var(--gold-400);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.notice-new {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--green-600);
+  color: #fff;
+  font-size: 0.74rem;
+  font-weight: 700;
+  animation: new-blink 1.6s ease-in-out infinite;
+}
+
+@keyframes new-blink {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (max-width: 640px) {
+  .notice-bar {
+    padding-top: 14px;
+  }
+
+  .notice-box {
+    min-height: 46px;
+    border-radius: var(--r-md);
+  }
+
+  .notice-label {
+    padding: 0 14px;
+    font-size: 0.94rem;
+  }
+
+  .notice-item {
+    font-size: 0.95rem;
+    padding: 0 18px 0 16px;
+  }
+
+  .hero.has-notice > .wrap {
+    padding-top: 28px;
+  }
+}
+
+/* অ্যানিমেশন বন্ধ রাখা ফোনে: চলে না, আঙুলে সরিয়ে পড়া যায়, দ্বিতীয় কপি লুকানো */
+@media (prefers-reduced-motion: reduce) {
+  .notice-track {
+    overflow-x: auto;
+  }
+
+  .notice-copy-2 {
+    display: none;
+  }
+}
+
+/* পুরো নোটিশ — people.js-এর pmodal-এর ওপরে (দুই class — .pmodal-card ফাইলের পরে আছে, তার মাঝখানে-বসানো লেখা যেন না খাটে) */
+.pmodal-card.nmodal-card {
+  max-width: 580px;
+  padding: 30px 26px 22px;
+  border-top: 6px solid var(--gold-500);
+  text-align: left;
+}
+
+.nmodal-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding-right: 44px;
+}
+
+.nmodal-label {
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: var(--royal-900);
+  color: var(--gold-400);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.nmodal-date {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.nmodal-title {
+  margin: 0 0 14px;
+  color: var(--royal-900);
+  font-family: var(--font-head);
+  font-size: 1.38rem;
+  line-height: 1.45;
+}
+
+.nmodal-body {
+  color: var(--ink-2);
+  line-height: 1.85;
+}
+
+.nmodal-body p {
+  margin: 0 0 12px;
+}
+
+.nmodal-table {
+  margin: 0 0 12px;
+  overflow-x: auto;
+}
+
+.nmodal-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+
+.nmodal-table th,
+.nmodal-table td {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  text-align: left;
+}
+
+.nmodal-table th {
+  background: var(--gold-100);
+  color: var(--royal-900);
+}
+
+.nmodal-more {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+}
+
+.nmodal-more-title {
+  margin: 0 0 8px;
+  color: var(--royal-900);
+  font-size: 0.93rem;
+  font-weight: 700;
+}
+
+.nmodal-more-item {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 6px;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.nmodal-more-item:hover {
+  background: var(--gold-100);
+}
+
+.nmodal-more-item .notice-date {
+  color: var(--gold-600);
+  white-space: nowrap;
+}
+
+.nmodal-foot {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  text-align: right;
+}
+
 @keyframes spin {
   to {
     transform: rotate(360deg);

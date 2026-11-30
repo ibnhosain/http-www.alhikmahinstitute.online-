@@ -49,7 +49,7 @@
       href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400..800&text=%E0%A7%A6%E0%A7%A7%E0%A7%A8%E0%A7%A9%E0%A7%AA%E0%A7%AB%E0%A7%AC%E0%A7%AD%E0%A7%AE%E0%A7%AF&display=swap"
     />
     <link rel="preload" href="assets/fonts/solaimanlipi.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/css/style.css?v=3cdeb0bd" />
+    <link rel="stylesheet" href="assets/css/style.css?v=9c6ba90c" />
 
     <script type="application/ld+json">
       {
@@ -219,6 +219,17 @@
 <!-- হিরো -->
       <section class="hero">
         <div class="pattern" aria-hidden="true"></div>
+        <!-- নোটিশ — app-এ "ওয়েবসাইটেও দেখান" টিক দিয়ে প্রকাশিত নোটিশ, চলমান (assets/js/notices.js); নোটিশ না থাকলে লুকানো -->
+        <div class="notice-bar" id="notice-bar" data-api="https://al-hikmah-api.onrender.com/api/public/notices" hidden>
+          <div class="wrap">
+            <div class="notice-box">
+              <span class="notice-label"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-bell" /></svg>নোটিশ</span>
+              <div class="notice-track">
+                <div class="notice-roll" id="notice-roll"></div>
+              </div>
+            </div>
+          </div>
+        </div>
         <div class="wrap">
           <div>
             <span class="eyebrow">আল-হিকমাহ্ ট্রাস্ট কর্তৃক পরিচালিত</span>
@@ -247,7 +258,7 @@
               <source srcset="assets/img/logo-512.webp" type="image/webp" />
               <img src="assets/img/logo-256.png" alt="আল হিকমাহ ইনস্টিটিউট (আল-হিকমাহ্), ত্রিশাল — লোগো" width="420" height="420" />
             </picture>
-            <div class="emblem-badge one"><strong>২০২৭ শিক্ষাবর্ষে</strong>ভর্তি চলছে</div>
+            <div class="emblem-badge one"><strong>২০২৭ শিক্ষাবর্ষে</strong><span class="badge-live">ভর্তি চলছে</span></div>
             <div class="emblem-badge two"><strong>৩ বছরে</strong>পূর্ণ হিফজের লক্ষ্য</div>
           </div>
         </div>
@@ -748,5 +759,6 @@
 
     <script src="assets/js/main.js?v=217b203b" defer></script>
     <script src="assets/js/gallery.js?v=27703418" defer></script>
+    <script src="assets/js/notices.js?v=c1688daa" defer></script>
   </body>
 </html>

@@ -535,15 +535,18 @@ ul {
   border-left: 4px solid var(--green-600);
 }
 
-/* "২০২৭ শিক্ষাবর্ষে ভর্তি চলছে" — চোখ টানে (Owner-এর অনুরোধ ২০২৬-১১-৩০): বাক্সটা আলতো বড়-ছোট হয়ে সোনালি আলো ছড়ায়,
-   লেখা নিয়ন বাতির মতো জ্বলে, মাঝে মাঝে একবার ঝিলিক দেয়। অ্যানিমেশন বন্ধ রাখা ফোনে স্থির (নিচের prefers-reduced-motion)। */
+/* "২০২৭ শিক্ষাবর্ষে ভর্তি চলছে" — চোখ টানে (Owner-এর অনুরোধ ২০২৬-১১-৩০): বাক্সটা উপরের এলোমেলো জায়গা থেকে নেমে এসে বসে,
+   কিছুক্ষণ থেকে একেকবার একেক দিকে চলে যায়, আবার আসে (assets/js/badge.js); লেখা নিয়ন বাতির মতো জ্বলে-মিটিমিটি করে।
+   অ্যানিমেশন বন্ধ রাখা ফোনে স্থির (নিচের prefers-reduced-motion)। */
 .emblem-badge.one {
   color: #fff;
   background: linear-gradient(135deg, var(--royal-800), var(--royal-950));
   border: 1px solid rgba(230, 192, 104, 0.6);
   border-left: 4px solid var(--gold-400);
-  transform-origin: left bottom;
-  animation: badge-focus 2.6s ease-in-out infinite;
+  box-shadow:
+    0 14px 36px rgba(7, 13, 51, 0.4),
+    0 0 24px 3px rgba(255, 200, 70, 0.4);
+  will-change: transform, opacity;
 }
 
 .emblem-badge.one strong {
@@ -572,22 +575,6 @@ ul {
   50% {
     opacity: 0.45;
     text-shadow: 0 0 2px rgba(255, 255, 255, 0.4);
-  }
-}
-
-@keyframes badge-focus {
-  0%,
-  100% {
-    transform: scale(1);
-    box-shadow:
-      0 10px 30px rgba(7, 13, 51, 0.35),
-      0 0 0 0 rgba(255, 200, 70, 0);
-  }
-  50% {
-    transform: scale(1.06);
-    box-shadow:
-      0 14px 36px rgba(7, 13, 51, 0.4),
-      0 0 28px 5px rgba(255, 200, 70, 0.55);
   }
 }
 

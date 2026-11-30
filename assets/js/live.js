@@ -9,7 +9,8 @@
   var resultBox = document.getElementById('result-stats');
   var menuBox = document.getElementById('meal-menu'); // আবাসিক জীবন — সাপ্তাহিক খাবারের তালিকা
   var subjectsBox = document.getElementById('class-subjects'); // বিভাগ — শ্রেণি ধরে বিষয়
-  var root = home || resultBox || menuBox || subjectsBox;
+  var quranBox = document.getElementById('quran-month'); // বিভাগ — কুরআনের মাসিক অর্জন
+  var root = home || resultBox || menuBox || subjectsBox || quranBox;
   if (!root) return;
   var api = root.getAttribute('data-api');
 
@@ -137,6 +138,15 @@
     if (stats.staff) {
       grid.appendChild(
         tile('i-cap', stats.staff.total, 'শিক্ষক ও কর্মকর্তা', stats.staff.teachers ? 'শিক্ষক ' + fmt(stats.staff.teachers) + ' জন' : null),
+      );
+      any = true;
+    }
+    if (stats.syllabus) {
+      grid.appendChild(
+        tile('i-books', stats.syllabus.percent, 'সিলেবাস শেষ', fmt(stats.syllabus.covered) + ' / ' + fmt(stats.syllabus.total) + ' লেকচার', {
+          dec: 1,
+          suffix: '%',
+        }),
       );
       any = true;
     }
@@ -366,6 +376,73 @@
     });
   }
 
+  // ---------- ধাপ ৩: কুরআনের মাসিক অর্জন (Owner — দৈনিক নয়, মাসিক রিপোর্ট) ----------
+  // যে বিভাগে অর্ধেকের কম শিক্ষার্থীর মাসের লেখা আছে সেটা দেখানো হয় না (লেখা শুরুর সময় সংখ্যা খুব কম দেখাত)
+  var Q_ORDER = [
+    ['hifz', 'হিফজ বিভাগ'],
+    ['nazera', 'নাযেরা বিভাগ'],
+    ['noorani', 'নূরানী বিভাগ'],
+  ];
+  function quranFigures(q) {
+    var grid = el('div', 'live-quran');
+    var shown = 0;
+    Q_ORDER.forEach(function (pair) {
+      var s = q.sections[pair[0]];
+      if (!s || !s.written || s.written * 2 < s.students) return;
+      var box = el('div', 'live-q');
+      box.appendChild(el('span', 'live-q-name', pair[1]));
+      var big = el('strong', 'live-q-big');
+      var label;
+      var rows = [];
+      if (pair[0] === 'hifz') {
+        countUp(big, s.sabqiPages + s.amukhtaPages, 0, ' পৃষ্ঠা');
+        label = 'সবকী ও আমুখতায় শুনিয়েছে';
+        if (s.sabaqDays) rows.push(['নতুন সবক', fmt(s.sabaqDays) + ' দিন']);
+        if (s.amukhtaPages) rows.push(['আমুখতা', fmt(s.amukhtaPages, 1) + ' পৃষ্ঠা (≈ ' + fmt(s.amukhtaPages / 20, 1) + ' পাড়া)']);
+        if (s.shabinaParas) rows.push(['শবিনা', fmt(s.shabinaParas) + ' পাড়া']);
+        if (s.tilawatParas) rows.push(['দৈনিক ও নামাজে তিলাওয়াত', fmt(s.tilawatParas, 1) + ' পাড়া']);
+      } else if (s.pages || s.lines) {
+        countUp(big, s.pages + s.lines / 15, 0, ' পৃষ্ঠা');
+        label = pair[0] === 'nazera' ? 'কুরআন দেখে শুনিয়েছে (প্রায়)' : 'সবক শুনিয়েছে (প্রায়)';
+        rows.push(['শোনানো বেলা', fmt(s.recitedSlots)]);
+      } else {
+        countUp(big, s.recitedSlots, 0, ' বেলা');
+        label = 'সবক শুনিয়েছে';
+      }
+      if (s.categories && s.categories.A) rows.push(['A ক্যাটাগরি', fmt(s.categories.A) + ' জন']);
+      rows.push(['শিক্ষার্থী', fmt(s.students) + ' জন']);
+      box.appendChild(big);
+      box.appendChild(el('span', 'live-q-label', label));
+      var dl = el('dl', 'live-exam-list');
+      rows.forEach(function (row) {
+        var d = el('div');
+        d.appendChild(el('dt', null, row[0]));
+        d.appendChild(el('dd', null, row[1]));
+        dl.appendChild(d);
+      });
+      box.appendChild(dl);
+      grid.appendChild(box);
+      shown += 1;
+    });
+    return shown ? grid : null;
+  }
+
+  function quranCard(q, target) {
+    var figures = quranFigures(q);
+    if (!figures) return false;
+    var head = el('div', 'live-card-head');
+    head.appendChild(icon('i-quran'));
+    var ht = el('div');
+    ht.appendChild(el('span', 'live-card-kicker', 'কুরআনের মাসিক অর্জন'));
+    ht.appendChild(el('h3', null, monthText(q.month) + (q.partial ? ' — এ পর্যন্ত' : '')));
+    head.appendChild(ht);
+    target.appendChild(head);
+    target.appendChild(figures);
+    target.appendChild(el('p', 'live-cal-note', 'অ্যাপে উস্তাদদের প্রতিদিনের লেখা থেকে মাস ধরে গোনা — সব শিক্ষার্থী মিলিয়ে।'));
+    target.hidden = false;
+    return true;
+  }
+
   // ফলাফল পাতার "এ বছরের সাফল্য" — পরীক্ষা বাছাই করে
   function renderResultStats(stats) {
     if (!stats.results || !stats.results.length) return;
@@ -398,6 +475,9 @@
       if (!stats || !stats.ok) return;
       if (home) renderHome(stats);
       if (home && renderCalendar(stats.calendar)) home.hidden = false;
+      if (home && stats.quran && quranCard(stats.quran, document.getElementById('live-quran'))) home.hidden = false;
+      if (quranBox && stats.quran) quranCard(stats.quran, quranBox.querySelector('.live-card'));
+      if (quranBox && !quranBox.querySelector('.live-card').hidden) quranBox.hidden = false;
       if (resultBox) renderResultStats(stats);
       renderMenu(stats.menu);
       renderSubjects(stats.subjects);

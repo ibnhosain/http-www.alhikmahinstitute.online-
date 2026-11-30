@@ -4659,3 +4659,44 @@ ul {
   color: rgba(255, 255, 255, 0.65);
   font-size: 0.88rem;
 }
+
+/* কুরআনের মাসিক অর্জন (live.js, ধাপ ৩) — পুরো চওড়ায়, ভেতরে বিভাগ ধরে পাশাপাশি */
+.live-wide {
+  grid-column: 1 / -1;
+}
+
+.live-quran {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 14px;
+}
+
+.live-q {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 18px;
+  border-radius: var(--r-md);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(230, 192, 104, 0.2);
+}
+
+.live-q-name {
+  font-weight: 700;
+  color: var(--gold-400);
+}
+
+.live-q-big {
+  font-family: var(--font-head);
+  font-size: clamp(1.9rem, 3.4vw, 2.4rem);
+  line-height: 1.1;
+}
+
+.live-q-label {
+  color: rgba(255, 255, 255, 0.75);
+  margin-bottom: 6px;
+}
+
+#quran-month .live-card {
+  background: rgba(255, 255, 255, 0.04);
+}

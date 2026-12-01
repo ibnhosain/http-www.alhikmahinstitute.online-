@@ -266,12 +266,12 @@
     var sum = el('div', 'rs-summary');
     [
       ['মোট নম্বর', num(res.obtained) + ' / ' + num(res.full)],
-      ['শতকরা', num(res.percent) + '%'],
-      ['গ্রেড', res.grade || '—'],
-      ['ফলাফল', res.failed ? 'অকৃতকার্য' : 'উত্তীর্ণ'],
-      ['মেধাক্রম', res.failed ? '—' : position(res.position)],
+      ['শতকরা', res.percent == null ? '—' : num(res.percent) + '%'],
+      ['গ্রেড', res.absent ? 'অনুপস্থিত' : res.grade || '—'],
+      ['ফলাফল', res.absent ? 'অনুপস্থিত' : res.failed ? 'অকৃতকার্য' : 'উত্তীর্ণ'],
+      ['মেধাক্রম', res.absent ? 'অনুপস্থিত' : res.failed ? '—' : position(res.position)],
     ].forEach(function (row, k) {
-      var d = el('div', 'rs-sum-item' + (k === 3 ? (res.failed ? ' is-fail' : ' is-pass') : ''));
+      var d = el('div', 'rs-sum-item' + (k === 3 && !res.absent ? (res.failed ? ' is-fail' : ' is-pass') : ''));
       d.appendChild(el('span', null, row[0]));
       d.appendChild(el('strong', null, row[1]));
       sum.appendChild(d);

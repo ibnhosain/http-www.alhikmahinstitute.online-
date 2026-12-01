@@ -4700,3 +4700,57 @@ ul {
 #quran-month .live-card {
   background: rgba(255, 255, 255, 0.04);
 }
+
+/* ভর্তির আগ্রহের ফর্ম (admission.js, ধাপ ৪) — ফলাফলের ফর্মের ঘরগুলোই */
+.rf-field textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.05rem;
+  resize: vertical;
+}
+
+.rf-field textarea:focus {
+  outline: none;
+  border-color: var(--gold-500);
+  box-shadow: 0 0 0 4px rgba(212, 165, 55, 0.2);
+}
+
+.rf-wide {
+  grid-column: 1 / -1;
+}
+
+/* যন্ত্রের ফাঁদ — পর্দার বাইরে (display:none দিলে অনেক যন্ত্র বুঝে ফেলে) */
+.ap-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.apply-form {
+  position: relative;
+}
+
+.apply-done {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.apply-done > .icon {
+  width: 56px;
+  height: 56px;
+  color: var(--green-600);
+}
+
+.apply-done h2 {
+  margin: 0;
+}
+

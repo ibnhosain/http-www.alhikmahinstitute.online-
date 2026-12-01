@@ -49,7 +49,7 @@
       href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400..800&text=%E0%A7%A6%E0%A7%A7%E0%A7%A8%E0%A7%A9%E0%A7%AA%E0%A7%AB%E0%A7%AC%E0%A7%AD%E0%A7%AE%E0%A7%AF&display=swap"
     />
     <link rel="preload" href="assets/fonts/solaimanlipi.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/css/style.css?v=c945924d" />
+    <link rel="stylesheet" href="assets/css/style.css?v=2ab09198" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -134,6 +134,11 @@
           <span class="eyebrow">২০২৭ শিক্ষাবর্ষ</span>
           <h1>ভর্তি চলছে</h1>
           <p>নূরানী, নাযেরা, হিফজুল কুরআন, তাসমী ও প্লে থেকে ৬ষ্ঠ শ্রেণি। আবাসিক, অনাবাসিক ও ডে-কেয়ার — মেয়েদের জন্য আলাদা শাখায় ক্লাস।</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#apply"
+              ><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-file" /></svg>অনলাইনে ভর্তির আগ্রহ জানান</a
+            >
+          </div>
         </div>
       </section>
 
@@ -145,10 +150,96 @@
             <h2>চার ধাপে ভর্তি</h2>
           </div>
           <div class="steps">
-            <div class="step reveal"><span class="step-no">১</span><h3>যোগাযোগ</h3><p>অফিসে আসুন বা কল করুন ০১৭১৩-৯৬০৯০৯; WhatsApp ০১৪০২-৪৯৯০২৭</p></div>
+            <div class="step reveal"><span class="step-no">১</span><h3>যোগাযোগ</h3><p>নিচের ফর্মে আগ্রহ জানান, অফিসে আসুন বা কল করুন ০১৭১৩-৯৬০৯০৯; WhatsApp ০১৪০২-৪৯৯০২৭</p></div>
             <div class="step reveal"><span class="step-no">২</span><h3>ভর্তি ফরম</h3><p>অফিস থেকে ভর্তি ফরম (৫০০ টাকা) নিয়ে পূরণ করুন</p></div>
             <div class="step reveal"><span class="step-no">৩</span><h3>কাগজপত্র ও ফি</h3><p>প্রয়োজনীয় কাগজ জমা দিন ও ভর্তিকালীন ফি পরিশোধ করুন</p></div>
             <div class="step reveal"><span class="step-no">৪</span><h3>অ্যাপে যুক্ত হোন</h3><p>অফিস থেকে অ্যাপের ID ও Password নিন — সন্তানের খবর ফোনেই</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ভর্তির আগ্রহ — জমা দিলে app-এর "ভর্তির আগ্রহ" পাতায় যায়, অফিস যোগাযোগ করে (assets/js/admission.js → POST /api/public/admission) -->
+      <section class="section tint" id="apply">
+        <div class="wrap result-wrap">
+          <form class="card result-form apply-form" id="apply-form" data-api="https://al-hikmah-api.onrender.com/api/public/admission" novalidate>
+            <h2><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-file" /></svg>অনলাইনে ভর্তির আগ্রহ জানান</h2>
+            <p class="rf-hint">তথ্য দিলে আমাদের অফিস থেকে শিগগির আপনার সাথে যোগাযোগ করা হবে, ইনশাআল্লাহ। এটা ভর্তি ফরম নয় — ভর্তি অফিসে এসে।</p>
+            <div class="rf-grid">
+              <label class="rf-field">
+                <span>শিক্ষার্থীর নাম *</span>
+                <input id="ap-name" autocomplete="off" maxlength="100" required />
+              </label>
+              <label class="rf-field">
+                <span>ছেলে / মেয়ে</span>
+                <select id="ap-gender">
+                  <option value="">— বাছাই করুন —</option>
+                  <option value="male">ছেলে</option>
+                  <option value="female">মেয়ে</option>
+                </select>
+              </label>
+              <label class="rf-field">
+                <span>কোন শ্রেণিতে</span>
+                <select id="ap-class">
+                  <option value="">— বাছাই করুন —</option>
+                  <option>প্লে</option>
+                  <option>নার্সারি</option>
+                  <option>১ম শ্রেণি</option>
+                  <option>২য় শ্রেণি</option>
+                  <option>৩য় শ্রেণি</option>
+                  <option>৪র্থ শ্রেণি</option>
+                  <option>৫ম শ্রেণি</option>
+                  <option>৬ষ্ঠ শ্রেণি (দাখিল)</option>
+                </select>
+              </label>
+              <label class="rf-field">
+                <span>কুরআন বিভাগ</span>
+                <select id="ap-quran">
+                  <option value="">— বাছাই করুন —</option>
+                  <option>নূরানী</option>
+                  <option>নাযেরা</option>
+                  <option>হিফজুল কুরআন</option>
+                  <option>তাসমী</option>
+                  <option>জানি না — পরামর্শ চাই</option>
+                </select>
+              </label>
+              <label class="rf-field">
+                <span>আবাসিক / অনাবাসিক</span>
+                <select id="ap-residency">
+                  <option value="">— বাছাই করুন —</option>
+                  <option value="residential">আবাসিক</option>
+                  <option value="non_residential">অনাবাসিক</option>
+                  <option value="undecided">এখনো ঠিক করিনি</option>
+                </select>
+              </label>
+              <label class="rf-field">
+                <span>অভিভাবকের নাম</span>
+                <input id="ap-guardian" autocomplete="name" maxlength="100" />
+              </label>
+              <label class="rf-field">
+                <span>মোবাইল নম্বর *</span>
+                <input id="ap-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="যেমন: ০১৭১২৩৪৫৬৭৮" required />
+              </label>
+              <label class="rf-field">
+                <span>ঠিকানা</span>
+                <input id="ap-address" autocomplete="street-address" maxlength="300" />
+              </label>
+              <label class="rf-field rf-wide">
+                <span>কিছু জানতে চাইলে লিখুন</span>
+                <textarea id="ap-message" rows="3" maxlength="1000"></textarea>
+              </label>
+              <!-- যন্ত্রের জন্য ফাঁদ — মানুষ দেখেন না; ভরা থাকলে জমা হয় না -->
+              <label class="ap-trap" aria-hidden="true">ওয়েবসাইট <input id="ap-website" tabindex="-1" autocomplete="off" /></label>
+            </div>
+            <button class="btn btn-gold" type="submit" id="ap-submit">
+              আগ্রহ জানান <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-arrow" /></svg>
+            </button>
+            <p class="rf-error" id="ap-error" role="alert" hidden></p>
+          </form>
+          <div class="card apply-done" id="apply-done" hidden>
+            <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-check-circle" /></svg>
+            <h2>জাযাকাল্লাহ খাইরান!</h2>
+            <p id="apply-done-text">আপনার আগ্রহ আমাদের কাছে পৌঁছেছে। অফিস থেকে শিগগির আপনার নম্বরে যোগাযোগ করা হবে, ইনশাআল্লাহ।</p>
+            <p>জরুরি হলে কল করুন <a href="tel:+8801713960909">০১৭১৩-৯৬০৯০৯</a> বা WhatsApp <a href="https://wa.me/8801402499027" rel="noopener">০১৪০২-৪৯৯০২৭</a>।</p>
           </div>
         </div>
       </section>
@@ -364,6 +455,6 @@
     </div>
 
     <script src="assets/js/main.js?v=217b203b" defer></script>
-
+    <script src="assets/js/admission.js?v=c75030e6" defer></script>
   </body>
 </html>

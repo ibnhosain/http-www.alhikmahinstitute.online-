@@ -50,6 +50,7 @@
     />
     <link rel="preload" href="assets/fonts/solaimanlipi.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/css/style.css?v=b51dd29b" />
+    <link rel="stylesheet" href="assets/css/prayer-sky.css?v=001d3eac" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -76,6 +77,9 @@
   </head>
   <body>
     <a class="skip-link" href="#main">মূল লেখায় যান</a>
+
+    <!-- এখন কোন ওয়াক্ত — app-এর একই নামাজের পট্টি (assets/js/prayer-sky.js, mobile/-এর `npm run build:website-prayer` থেকে) -->
+    <div class="ahp" id="ahp-bar"></div>
 
     <div class="topbar">
       <div class="wrap">
@@ -378,6 +382,7 @@
     </div>
 
     <script src="assets/js/main.js?v=217b203b" defer></script>
+    <script src="assets/js/prayer-sky.js?v=a6ac022e" defer></script>
     <script src="assets/js/live.js?v=51024f85" defer></script>
   </body>
 </html>

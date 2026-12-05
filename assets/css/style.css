@@ -963,6 +963,10 @@ ul {
   color: var(--royal-900);
 }
 
+.nmodal-attach {
+  margin: 4px 0 4px;
+}
+
 .nmodal-more {
   margin-top: 16px;
   padding-top: 12px;

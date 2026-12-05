@@ -213,6 +213,16 @@
     });
     card.appendChild(body);
 
+    // সংযুক্তি (যেমন রুটিনের PDF) — নতুন ট্যাবে খোলে, সেখান থেকে নামানো যায়
+    if (typeof n.attachment === 'string' && /^https:\/\//.test(n.attachment)) {
+      var pdf = /\.pdf(\?|#|$)/i.test(n.attachment);
+      var link = el('a', 'btn btn-royal nmodal-attach', pdf ? 'PDF দেখুন ও নামান' : 'সংযুক্তি দেখুন');
+      link.href = n.attachment;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      card.appendChild(link);
+    }
+
     // অন্য নোটিশ — এক চাপে পড়া যায়
     var others = (window.__notices || []).filter(function (o) {
       return o.id !== n.id;

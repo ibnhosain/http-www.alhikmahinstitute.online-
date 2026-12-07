@@ -4758,3 +4758,215 @@ ul {
   margin: 0;
 }
 
+
+/* ---------- শিক্ষক নিয়োগ আবেদন (jobs.html, assets/js/jobs.js — Owner-এর অনুরোধ ২০২৬-১২-০৭) — ভর্তির ফর্মের ঘরগুলোই, সাথে ভাগ ও সারি ---------- */
+.job-form {
+  gap: 18px;
+}
+
+.jf-part {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  margin: 0;
+  padding: 18px 18px 20px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+}
+
+.jf-part legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 8px;
+  color: var(--royal-900);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.jf-no {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--royal-800);
+  color: var(--gold-400);
+  font-size: 1rem;
+}
+
+.rf-field small,
+.jf-small {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 0.85rem;
+}
+
+.jf-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.jf-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  line-height: 1.5;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.jf-check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--royal-700);
+}
+
+.jf-check:has(input:checked) {
+  border-color: var(--gold-500);
+  background: var(--gold-100);
+  color: var(--royal-900);
+}
+
+.jf-same,
+.jf-current {
+  justify-self: start;
+  border-radius: var(--r-sm);
+}
+
+.jf-declare {
+  align-items: flex-start;
+  border-radius: var(--r-sm);
+  line-height: 1.6;
+}
+
+.jf-declare input {
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.jf-rows {
+  display: grid;
+  gap: 12px;
+}
+
+.jf-row {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  padding: 14px 44px 14px 14px;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+}
+
+.jf-row-5 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.jf-row-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding-right: 14px;
+}
+
+.jf-row .rf-field {
+  font-size: 0.92rem;
+}
+
+.jf-row .rf-field input {
+  min-height: 44px;
+  font-size: 1rem;
+}
+
+.jf-row .rf-field input:disabled,
+.rf-field input:disabled {
+  opacity: 0.55;
+}
+
+.jf-remove {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--red-600);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.jf-remove:hover,
+.jf-remove:focus-visible {
+  background: #fdecec;
+}
+
+.jf-add {
+  justify-self: start;
+  padding: 8px 14px;
+  border: 1.5px dashed var(--gold-500);
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--royal-800);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.jf-add:hover,
+.jf-add:focus-visible {
+  background: var(--gold-100);
+}
+
+.jf-photo-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.jf-photo {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 96px;
+  height: 116px;
+  overflow: hidden;
+  border: 1.5px dashed var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--muted);
+}
+
+.jf-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.jf-photo-row .rf-field input[type='file'] {
+  min-height: 0;
+  padding: 8px;
+}
+
+@media (max-width: 760px) {
+  .jf-part {
+    padding: 14px 12px 16px;
+  }
+
+  .jf-row-5,
+  .jf-row-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .jf-photo-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

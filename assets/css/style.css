@@ -4955,7 +4955,192 @@ ul {
   padding: 8px;
 }
 
+/* ---------- নিয়োগ বিজ্ঞপ্তি (migration 0099, Owner-এর অনুরোধ ২০২৬-১২-১০) — app থেকে আসে; ছাপা বিজ্ঞপ্তির রঙে: নীল মাথা, সোনালি পদ সংখ্যা ---------- */
+.job-form [hidden],
+.jc-empty[hidden] {
+  display: none !important;
+}
+
+.jc-list {
+  display: grid;
+  gap: 28px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.jc-note {
+  margin: 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+.jc-empty {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.jc-empty > .icon {
+  width: 48px;
+  height: 48px;
+  color: var(--gold-500);
+}
+
+.jc-empty h3,
+.jc-empty p {
+  margin: 0;
+}
+
+.jc-card {
+  display: grid;
+  gap: 20px;
+  padding: 0 0 26px;
+  overflow: hidden;
+}
+
+.jc-card:hover {
+  transform: none;
+}
+
+.jc-head {
+  display: grid;
+  gap: 6px;
+  padding: 22px 26px;
+  background: var(--royal-800);
+  color: #fff;
+  border-bottom: 5px solid var(--gold-500);
+}
+
+.jc-head h3 {
+  margin: 0;
+  color: #fff;
+  font-size: 1.45rem;
+}
+
+.jc-deadline {
+  justify-self: start;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: #a3152d;
+  color: #fff;
+  font-weight: 700;
+}
+
+.jc-deadline small {
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.jc-card > :not(.jc-head) {
+  margin-left: 26px;
+  margin-right: 26px;
+}
+
+.jc-posts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.jc-post {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  overflow: hidden;
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+}
+
+.jc-post-head {
+  padding: 12px 14px;
+  background: var(--royal-700);
+  color: #fff;
+  text-align: center;
+}
+
+.jc-post-head b {
+  display: block;
+  font-size: 1.15rem;
+}
+
+.jc-post-head span {
+  color: var(--gold-400);
+  font-weight: 700;
+}
+
+.jc-seats {
+  padding: 6px 14px;
+  background: var(--gold-100);
+  color: var(--royal-900);
+  font-weight: 700;
+  text-align: center;
+}
+
+.jc-post ul,
+.jc-details ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 12px 14px;
+  list-style: none;
+}
+
+/* বুলেট — .card li-র সোনালি হীরা (উপরের সাধারণ নিয়ম) */
+.jc-post li,
+.jc-details li {
+  line-height: 1.6;
+}
+
+.jc-details {
+  display: grid;
+  gap: 8px;
+}
+
+.jc-details h4 {
+  margin: 10px 0 0;
+  padding-left: 10px;
+  border-left: 4px solid var(--gold-500);
+  color: var(--royal-800);
+  font-size: 1.1rem;
+}
+
+.jc-details p {
+  margin: 0;
+  line-height: 1.7;
+}
+
+.jc-details ul {
+  padding: 0 0 0 4px;
+}
+
+.jc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.jf-circular-one {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: var(--r-sm);
+  background: var(--gold-100);
+  color: var(--royal-900);
+  font-weight: 700;
+}
+
 @media (max-width: 760px) {
+  .jc-head {
+    padding: 18px 16px;
+  }
+
+  .jc-card > :not(.jc-head) {
+    margin-left: 16px;
+    margin-right: 16px;
+  }
+
   .jf-part {
     padding: 14px 12px 16px;
   }

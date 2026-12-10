@@ -2,6 +2,9 @@
    প্রিন্সিপাল app-এর "শিক্ষক নিয়োগ আবেদন" পাতায় দেখেন। পাতা খুললে server-এ কিছু যায় না — শুধু জমা দিলে।
    লম্বা ফর্ম, তাই লেখা ফোনেই খসড়া হিসেবে থাকে (localStorage, ছবি ছাড়া) — নেট কাটলে বা পাতা বন্ধ হলেও হারায় না; জমা হলে মুছে যায়।
    ছবি ব্রাউজারেই ছোট করা হয় (লম্বা দিক ৪৮০px, JPEG)। লুকানো ঘর আর পাতা খোলার সময় (openedAt) যন্ত্রের জমা আটকাতে।
+   ২০২৬-১২-১০ থেকে (migration 0099, Owner-এর অনুরোধ) আবেদন শুধু চালু নিয়োগ বিজ্ঞপ্তির বিষয়ে: পাতা খুললে app-এর server থেকে বিজ্ঞপ্তি আসে
+   (GET /api/public/job-circulars — server-এর memory থেকে, ডেটাবেস জাগে না), উপরে বিজ্ঞপ্তি দেখায়, ফর্মের বিষয়ের ঘর ঐ বিজ্ঞপ্তির পদ থেকেই;
+   চালু বিজ্ঞপ্তি না থাকলে ফর্মই দেখায় না। server-ও যাচাই করে।
    পুরনো ফোনের কথা মাথায় রেখে সাধারণ JavaScript। */
 (function () {
   'use strict';
@@ -22,6 +25,12 @@
   ];
   var ROWS = { education: 2, experience: 1, references: 2 };
   var photo = null;
+  var circulars = []; // চালু বিজ্ঞপ্তি (server থেকে)
+  var chosen = null; // যে বিজ্ঞপ্তিতে আবেদন
+  // শুধু কুরআন/কিতাবের পদ হলে "কোন শ্রেণিতে" ঘর লাগে না
+  var NO_CLASS = ['নূরানী', 'নাযেরা', 'হিফজ', 'কিতাব বিভাগ', 'হোস্টেল তত্ত্বাবধান', 'অফিস সহকারী'];
+  var MONTHS = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
+  var DAYS = ['রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার', 'শনিবার'];
 
   var $ = function (id) {
     return document.getElementById(id);
@@ -37,6 +46,26 @@
   };
   var each = function (list, fn) {
     for (var i = 0; i < list.length; i++) fn(list[i], i);
+  };
+  var el = function (tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined && text !== null) e.textContent = text;
+    return e;
+  };
+  // '2026-12-24' → "২৪ ডিসেম্বর ২০২৬, বৃহস্পতিবার" (দিনটা তারিখ থেকেই — ফোনের ঘড়ি নয়)
+  var dateText = function (iso) {
+    var p = iso.split('-');
+    var day = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).getUTCDay();
+    return toBn(+p[2]) + ' ' + MONTHS[+p[1] - 1] + ' ' + toBn(p[0]) + ', ' + DAYS[day];
+  };
+  var daysBetween = function (from, to) {
+    var a = from.split('-');
+    var b = to.split('-');
+    return Math.round((Date.UTC(+b[0], +b[1] - 1, +b[2]) - Date.UTC(+a[0], +a[1] - 1, +a[2])) / 86400000);
+  };
+  var postLabel = function (p) {
+    return p.subject + (p.post ? ' — ' + p.post : '') + (p.seats ? ' (' + toBn(p.seats) + ' জন)' : '');
   };
   var showError = function (text) {
     errBox.textContent = text;
@@ -173,7 +202,6 @@
 
   // ফর্মের সব লেখা একসাথে
   var FIELDS = {
-    otherSubject: 'jb-other-subject',
     jobType: 'jb-job-type',
     residential: 'jb-residential',
     expectedSalary: 'jb-salary',
@@ -209,6 +237,7 @@
     var body = {};
     for (var k in FIELDS) if (FIELDS.hasOwnProperty(k)) body[k] = val(FIELDS[k]) || null;
     if (same.checked) body.permanentAddress = body.presentAddress;
+    body.circularId = chosen ? chosen.id : null;
     body.subjects = checked('jb-subjects');
     body.classes = checked('jb-classes');
     body.education = rowsOf('education');
@@ -249,24 +278,190 @@
     }
     if (!d) return;
     for (var k in FIELDS) if (FIELDS.hasOwnProperty(k) && d[k]) $(FIELDS[k]).value = d[k];
-    each($('jb-subjects').querySelectorAll('input'), function (el) {
-      el.checked = (d.subjects || []).indexOf(el.value) >= 0;
-    });
+    // বিজ্ঞপ্তি ও বিষয় — খসড়ার বিজ্ঞপ্তি এখনো চালু থাকলে তবেই
+    if (d.circularId && circulars.length > 1) {
+      for (var c = 0; c < circulars.length; c++) if (circulars[c].id === d.circularId) chooseCircular(circulars[c]);
+    }
+    if (chosen && d.circularId === chosen.id && d.subjects && d.subjects.length) {
+      each($('jb-subjects').querySelectorAll('input'), function (el) {
+        el.checked = d.subjects.indexOf(el.value) >= 0;
+      });
+    }
     each($('jb-classes').querySelectorAll('input'), function (el) {
       el.checked = (d.classes || []).indexOf(el.value) >= 0;
     });
     same.checked = !!d.same;
     syncSame();
   }
-  loadDraft();
-  form.addEventListener('input', saveDraft);
-  form.addEventListener('change', saveDraft);
+  // ---------- নিয়োগ বিজ্ঞপ্তি ----------
+  function renderDetails(text) {
+    var box = el('div', 'jc-details');
+    var list = null;
+    each(String(text || '').split(/\r?\n/), function (line) {
+      var t = line.trim();
+      if (!t) {
+        list = null;
+        return;
+      }
+      if (/^#\s*/.test(t)) {
+        list = null;
+        box.appendChild(el('h4', '', t.replace(/^#\s*/, '')));
+      } else if (/^[-◆▪•*]\s*/.test(t)) {
+        if (!list) list = box.appendChild(el('ul'));
+        list.appendChild(el('li', '', t.replace(/^[-◆▪•*]\s*/, '')));
+      } else {
+        list = null;
+        box.appendChild(el('p', '', t));
+      }
+    });
+    return box;
+  }
+
+  function renderCircular(c, today) {
+    var card = el('article', 'card jc-card');
+    var head = card.appendChild(el('header', 'jc-head'));
+    head.appendChild(el('h3', '', c.title));
+    if (c.lastDate) {
+      var left = daysBetween(today, c.lastDate);
+      var dl = head.appendChild(el('span', 'jc-deadline', 'আবেদনের শেষ তারিখ: ' + dateText(c.lastDate) + ' '));
+      dl.appendChild(el('small', '', left <= 0 ? '(আজই শেষ দিন)' : '(আর ' + toBn(left) + ' দিন)'));
+    }
+    // বিস্তারিতের প্রথম শিরোনামের আগের অংশ (ভূমিকা) পদের আগে, বাকিটা পরে — ছাপা বিজ্ঞপ্তির ক্রমে
+    var lines = String(c.details || '').split(/\r?\n/);
+    var cut = 0;
+    while (cut < lines.length && !/^\s*#/.test(lines[cut])) cut++;
+    if (cut) card.appendChild(renderDetails(lines.slice(0, cut).join('\n')));
+    var posts = card.appendChild(el('div', 'jc-posts'));
+    each(c.posts, function (p) {
+      var box = posts.appendChild(el('div', 'jc-post'));
+      var ph = box.appendChild(el('div', 'jc-post-head'));
+      ph.appendChild(el('b', '', p.subject));
+      if (p.post) ph.appendChild(el('span', '', p.post));
+      box.appendChild(el('div', 'jc-seats', p.seats ? 'পদ সংখ্যা: ' + toBn(p.seats) + ' জন' : 'পদ সংখ্যা: —'));
+      var ul = box.appendChild(el('ul'));
+      each(String(p.note || '').split(/\n/), function (line) {
+        if (line.trim()) ul.appendChild(el('li', '', line.trim()));
+      });
+    });
+    if (cut < lines.length) card.appendChild(renderDetails(lines.slice(cut).join('\n')));
+    var actions = card.appendChild(el('div', 'jc-actions'));
+    var go = actions.appendChild(el('a', 'btn btn-gold', 'এই বিজ্ঞপ্তিতে অনলাইনে আবেদন করুন'));
+    go.href = '#apply';
+    go.addEventListener('click', function () {
+      chooseCircular(c);
+    });
+    if (c.attachment && /^https:\/\//.test(c.attachment)) {
+      var pdf = actions.appendChild(el('a', 'btn btn-outline', 'ছাপা বিজ্ঞপ্তি দেখুন / নামান'));
+      pdf.href = c.attachment;
+      pdf.target = '_blank';
+      pdf.rel = 'noopener';
+    }
+    return card;
+  }
+
+  // ফর্মে কোন বিজ্ঞপ্তি — বিষয়ের ঘর ঐ বিজ্ঞপ্তির পদ থেকে
+  function chooseCircular(c) {
+    if (chosen && chosen.id === c.id) return;
+    chosen = c;
+    each($('jb-circular').querySelectorAll('input'), function (r) {
+      r.checked = r.value === c.id;
+    });
+    var one = $('jb-circular-one');
+    one.textContent = 'নিয়োগ বিজ্ঞপ্তি: ' + c.title;
+    one.hidden = circulars.length > 1;
+    var box = $('jb-subjects');
+    box.innerHTML = '';
+    var needClass = false;
+    each(c.posts, function (p) {
+      var label = box.appendChild(el('label', 'jf-check'));
+      var input = el('input');
+      input.type = 'checkbox';
+      input.value = p.subject;
+      input.checked = c.posts.length === 1; // একটাই পদ হলে আগেই বাছাই
+      label.appendChild(input);
+      label.appendChild(document.createTextNode(postLabel(p)));
+      if (NO_CLASS.indexOf(p.subject) < 0) needClass = true;
+    });
+    $('jb-classes-field').hidden = !needClass;
+    if (!needClass)
+      each($('jb-classes').querySelectorAll('input'), function (i) {
+        i.checked = false;
+      });
+  }
+
+  function setupCirculars(list) {
+    circulars = list;
+    var field = $('jb-circular-field');
+    var box = $('jb-circular');
+    box.innerHTML = '';
+    field.hidden = list.length < 2;
+    each(list, function (c) {
+      var label = box.appendChild(el('label', 'jf-check'));
+      var r = el('input');
+      r.type = 'radio';
+      r.name = 'jb-circular';
+      r.value = c.id;
+      r.addEventListener('change', function () {
+        chooseCircular(c);
+        saveDraft();
+      });
+      label.appendChild(r);
+      label.appendChild(document.createTextNode(c.title));
+    });
+    chooseCircular(list[0]);
+  }
+
+  var listBox = $('job-circulars');
+  var started = false;
+  function loadCirculars() {
+    $('job-load-error').hidden = true;
+    var loading = $('jc-loading');
+    if (loading) loading.hidden = false;
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () {
+      if (ctrl) ctrl.abort();
+    }, 30000);
+    fetch(listBox.getAttribute('data-api'), { signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) {
+        return r.json();
+      })
+      .then(function (data) {
+        clearTimeout(timer);
+        if (!data || !data.ok) throw new Error('bad');
+        listBox.innerHTML = '';
+        var list = data.circulars || [];
+        if (!list.length) {
+          $('job-closed').hidden = false;
+          $('apply').hidden = true;
+          return;
+        }
+        each(list, function (c) {
+          listBox.appendChild(renderCircular(c, data.today));
+        });
+        setupCirculars(list);
+        $('apply').hidden = false;
+        if (!started) {
+          started = true;
+          loadDraft();
+          form.addEventListener('input', saveDraft);
+          form.addEventListener('change', saveDraft);
+        }
+      })
+      .catch(function () {
+        clearTimeout(timer);
+        if (loading) loading.hidden = true;
+        $('job-load-error').hidden = false;
+      });
+  }
+  $('jc-retry').addEventListener('click', loadCirculars);
+  loadCirculars();
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     showError('');
     var body = collect();
-    if (!body.subjects.length && !body.otherSubject) return showError('কোন বিষয়/বিভাগ পড়াতে চান — অন্তত একটা বাছাই করুন।');
+    if (!body.circularId) return showError('কোন নিয়োগ বিজ্ঞপ্তিতে আবেদন করছেন — বাছাই করুন।');
+    if (!body.subjects.length) return showError('কোন বিষয়/বিভাগে আবেদন করছেন — অন্তত একটা বাছাই করুন।');
     if (!body.fullName || body.fullName.length < 2) return showError('আপনার পূর্ণ নাম লিখুন।');
     if (!body.gender) return showError('পুরুষ / মহিলা বাছাই করুন।');
     if ((body.phone || '').replace(/[^0-9০-৯]/g, '').length < 10) return showError('মোবাইল নম্বর লিখুন — যেমন ০১৭১২৩৪৫৬৭৮।');

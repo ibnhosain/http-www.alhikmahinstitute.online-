@@ -49,7 +49,7 @@
       href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400..800&text=%E0%A7%A6%E0%A7%A7%E0%A7%A8%E0%A7%A9%E0%A7%AA%E0%A7%AB%E0%A7%AC%E0%A7%AD%E0%A7%AE%E0%A7%AF&display=swap"
     />
     <link rel="preload" href="assets/fonts/solaimanlipi.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/css/style.css?v=13db9403" />
+    <link rel="stylesheet" href="assets/css/style.css?v=17a459b0" />
     <link rel="stylesheet" href="assets/css/prayer-sky.css?v=001d3eac" />
     <script type="application/ld+json">
 {
@@ -212,6 +212,33 @@
               <div class="rf-field rf-wide">
                 <span>কোন বিষয়/বিভাগে আবেদন করছেন * <small>(বিজ্ঞপ্তির পদগুলো থেকে — একাধিক বাছাই করা যায়)</small></span>
                 <div class="jf-checks" id="jb-subjects"></div>
+              </div>
+              <!-- তিলাওয়াতের ভিডিও ও আরবি হাতের লেখা — বিজ্ঞপ্তির যে পদে লাগে সেটা বাছলে (jobs.js, Owner ২০২৬-১২-১২) -->
+              <div class="jf-samples" id="jb-samples" hidden>
+                <div class="jf-sample" id="jb-video-part" hidden>
+                  <b class="jf-sample-title">তিলাওয়াতের ভিডিও *</b>
+                  <p class="jf-small">আপনার কুরআন তিলাওয়াতের ১–৩ মিনিটের ভিডিও দিন — ফোনে রেকর্ড করা হলেই চলবে (১০০ MB-এর মধ্যে)। ভিডিও বড় হলে বা নেট দুর্বল হলে নিচে ভিডিওর লিংক দিন।</p>
+                  <label class="rf-field">
+                    <span>ভিডিও বাছাই করুন</span>
+                    <input id="jb-video" type="file" accept="video/*" />
+                  </label>
+                  <div class="jf-progress" id="jb-video-progress" hidden><span id="jb-video-bar"></span></div>
+                  <small class="jf-small jf-sample-note" id="jb-video-note"></small>
+                  <label class="rf-field">
+                    <span>অথবা ভিডিওর লিংক <small>(YouTube / Google Drive / Facebook)</small></span>
+                    <input id="jb-video-link" type="url" inputmode="url" maxlength="500" placeholder="https://…" />
+                  </label>
+                </div>
+                <div class="jf-sample" id="jb-hand-part" hidden>
+                  <b class="jf-sample-title">আরবি হাতের লেখা *</b>
+                  <p class="jf-small">সাদা কাগজে নিজের হাতে কয়েক লাইন আরবি লিখে ছবি তুলে দিন — ১ থেকে ৩টা ছবি। লেখা যেন স্পষ্ট পড়া যায়।</p>
+                  <label class="rf-field">
+                    <span>ছবি বাছাই করুন</span>
+                    <input id="jb-hand" type="file" accept="image/*" multiple />
+                  </label>
+                  <div class="jf-hand-list" id="jb-hand-list"></div>
+                  <small class="jf-small jf-sample-note" id="jb-hand-note"></small>
+                </div>
               </div>
               <div class="rf-grid">
                 <div class="rf-field rf-wide" id="jb-classes-field">
@@ -560,6 +587,6 @@
 
     <script src="assets/js/main.js?v=217b203b" defer></script>
     <script src="assets/js/prayer-sky.js?v=a6ac022e" defer></script>
-    <script src="assets/js/jobs.js?v=da5b12c4" defer></script>
+    <script src="assets/js/jobs.js?v=66be30e7" defer></script>
   </body>
 </html>

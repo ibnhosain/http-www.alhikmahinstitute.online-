@@ -5122,6 +5122,108 @@ ul {
   gap: 10px;
 }
 
+/* তিলাওয়াতের ভিডিও ও আরবি হাতের লেখা (Owner ২০২৬-১২-১২) */
+.jf-samples {
+  display: grid;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.jf-sample {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border: 1.5px solid var(--gold-400);
+  border-radius: var(--r-sm);
+  background: var(--gold-100);
+}
+
+.jf-sample-title {
+  color: var(--royal-900);
+  font-size: 1.05rem;
+}
+
+.jf-sample p {
+  margin: 0;
+}
+
+.jf-sample .rf-field input[type='file'] {
+  min-height: 0;
+  padding: 8px;
+  background: var(--surface);
+}
+
+.jf-sample-note:empty {
+  display: none;
+}
+
+.jf-sample-note.is-ok {
+  color: var(--green-600);
+  font-weight: 700;
+}
+
+.jf-sample-note.is-bad {
+  color: var(--red-600);
+  font-weight: 700;
+}
+
+.jf-progress {
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.jf-progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--green-600);
+  transition: width 0.3s;
+}
+
+.jf-hand-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.jf-hand-list:empty {
+  display: none;
+}
+
+.jf-hand-item {
+  position: relative;
+  width: 110px;
+  height: 110px;
+  overflow: hidden;
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+}
+
+.jf-hand-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.jf-hand-item button {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(12, 21, 71, 0.75);
+  color: #fff;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
 .jf-circular-one {
   margin: 0;
   padding: 10px 14px;

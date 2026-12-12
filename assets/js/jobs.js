@@ -200,6 +200,209 @@
     reader.readAsDataURL(file);
   });
 
+  // ---------- তিলাওয়াতের ভিডিও ও আরবি হাতের লেখা (Owner ২০২৬-১২-১২) ----------
+  // বিজ্ঞপ্তির যে পদে লাগে (needsVideo / needsHandwriting) সেটা বাছলে তবেই দেখায়, তখন না দিলে জমা হয় না (server-ও দেখে)।
+  // ভিডিও বড়, তাই server দিয়ে নয়: server থেকে একটা সই (video-ticket) নিয়ে ব্রাউজার সরাসরি Cloudinary-তে পাঠায়, বাছাই করার সাথে সাথেই —
+  // জমার সময় শুধু নামটা যায়। হাতের লেখার ছবি ফোনেই ছোট করে (লম্বা দিক ১৬০০px) জমার সাথে যায়।
+  var MAX_VIDEO = 100 * 1024 * 1024; // ফ্রি Cloudinary-র সীমা
+  var MAX_HAND = 3;
+  var needs = { video: false, handwriting: false };
+  var video = null; // { publicId } — Cloudinary-তে পৌঁছে গেছে
+  var videoXhr = null; // এখন যাচ্ছে
+  var hand = []; // ছোট করা ছবি (data URL)
+  var videoNote = $('jb-video-note');
+  var handNote = $('jb-hand-note');
+
+  function note(box, text, kind) {
+    box.textContent = text || '';
+    box.className = 'jf-small jf-sample-note' + (kind ? ' is-' + kind : '');
+  }
+
+  function syncSamples() {
+    var picked = checked('jb-subjects');
+    needs = { video: false, handwriting: false };
+    if (chosen)
+      each(chosen.posts, function (p) {
+        if (picked.indexOf(p.subject) < 0) return;
+        if (p.needsVideo) needs.video = true;
+        if (p.needsHandwriting) needs.handwriting = true;
+      });
+    $('jb-video-part').hidden = !needs.video;
+    $('jb-hand-part').hidden = !needs.handwriting;
+    $('jb-samples').hidden = !needs.video && !needs.handwriting;
+  }
+  $('jb-subjects').addEventListener('change', syncSamples);
+
+  function setProgress(part) {
+    $('jb-video-progress').hidden = part === null;
+    $('jb-video-bar').style.width = Math.round((part || 0) * 100) + '%';
+  }
+
+  function uploadVideo(file, ticket) {
+    var fd = new FormData();
+    for (var k in ticket.fields) if (ticket.fields.hasOwnProperty(k)) fd.append(k, ticket.fields[k]);
+    fd.append('file', file);
+    var xhr = new XMLHttpRequest();
+    videoXhr = xhr;
+    xhr.open('POST', ticket.uploadUrl);
+    xhr.upload.onprogress = function (e) {
+      if (!e.lengthComputable) return;
+      setProgress(e.loaded / e.total);
+      note(videoNote, 'ভিডিও যাচ্ছে… ' + toBn(Math.floor((e.loaded / e.total) * 100)) + '% — শেষ না হওয়া পর্যন্ত পাতা বন্ধ করবেন না');
+    };
+    xhr.onload = function () {
+      if (videoXhr !== xhr) return;
+      videoXhr = null;
+      var res = null;
+      try {
+        res = JSON.parse(xhr.responseText);
+      } catch (e) {
+        res = null;
+      }
+      if (xhr.status >= 200 && xhr.status < 300 && res && res.public_id === ticket.publicId) {
+        video = { publicId: ticket.publicId };
+        setProgress(1);
+        note(videoNote, '✓ ভিডিও পৌঁছে গেছে। বদলাতে আবার বাছাই করুন।', 'ok');
+      } else {
+        setProgress(null);
+        var why = res && res.error && res.error.message ? ' (' + res.error.message + ')' : '';
+        note(videoNote, 'ভিডিও পাঠানো যায়নি' + why + ' — আবার বাছাই করুন, বা ভিডিওর লিংক দিন।', 'bad');
+      }
+    };
+    xhr.onerror = function () {
+      if (videoXhr !== xhr) return;
+      videoXhr = null;
+      setProgress(null);
+      note(videoNote, 'নেট কেটে গেছে — ভিডিও আবার বাছাই করুন, বা ভিডিওর লিংক দিন।', 'bad');
+    };
+    xhr.send(fd);
+  }
+
+  $('jb-video').addEventListener('change', function () {
+    var input = this;
+    var file = input.files && input.files[0];
+    if (videoXhr) videoXhr.abort();
+    videoXhr = null;
+    video = null;
+    setProgress(null);
+    note(videoNote, '');
+    if (!file) return;
+    if (file.type && !/^video\//.test(file.type)) return note(videoNote, 'শুধু ভিডিও ফাইল দিন।', 'bad');
+    if (file.size > MAX_VIDEO) {
+      input.value = '';
+      return note(
+        videoNote,
+        'ভিডিওটা ' +
+          toBn(Math.round(file.size / 1048576)) +
+          ' MB — ১০০ MB-এর বেশি। ছোট ভিডিও দিন, বা ভিডিও YouTube/Google Drive-এ তুলে নিচে লিংক দিন।',
+        'bad',
+      );
+    }
+    setProgress(0);
+    note(videoNote, 'ভিডিও পাঠানোর প্রস্তুতি…');
+    fetch(api + '/video-ticket', { method: 'POST' })
+      .then(function (r) {
+        return r.json();
+      })
+      .then(function (data) {
+        if (!data || !data.ok) throw new Error((data && data.error && data.error.message) || '');
+        uploadVideo(file, data);
+      })
+      .catch(function (e) {
+        setProgress(null);
+        note(videoNote, (e && e.message) || 'ভিডিও পাঠানো যায়নি — নেট দেখে আবার বাছাই করুন, বা ভিডিওর লিংক দিন।', 'bad');
+      });
+  });
+
+  // ছবি ছোট করা — লম্বা দিক maxSide, data URL maxLength-এর মধ্যে (JPEG)
+  function shrinkImage(file, maxSide, maxLength, done) {
+    var reader = new FileReader();
+    reader.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+        var canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        var ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        var q = 0.85;
+        var data = canvas.toDataURL('image/jpeg', q);
+        while (data.length > maxLength && q > 0.4) {
+          q -= 0.15;
+          data = canvas.toDataURL('image/jpeg', q);
+        }
+        done(data.length <= maxLength ? data : null);
+      };
+      img.onerror = function () {
+        done(null);
+      };
+      img.src = reader.result;
+    };
+    reader.onerror = function () {
+      done(null);
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function renderHand() {
+    var list = $('jb-hand-list');
+    list.innerHTML = '';
+    each(hand, function (data, i) {
+      var item = list.appendChild(el('div', 'jf-hand-item'));
+      var img = item.appendChild(el('img'));
+      img.src = data;
+      img.alt = 'হাতের লেখা ' + toBn(i + 1);
+      var rm = item.appendChild(el('button', '', '✕'));
+      rm.type = 'button';
+      rm.setAttribute('aria-label', 'এই ছবি বাদ দিন');
+      rm.addEventListener('click', function () {
+        hand.splice(i, 1);
+        renderHand();
+        note(handNote, '');
+      });
+    });
+  }
+
+  $('jb-hand').addEventListener('change', function () {
+    var input = this;
+    var files = [];
+    each(input.files || [], function (f) {
+      files.push(f);
+    });
+    input.value = ''; // একই ছবি আবার বাছলেও যেন change আসে
+    var room = MAX_HAND - hand.length;
+    if (!files.length) return;
+    if (room <= 0) return note(handNote, 'বড়জোর ৩টা ছবি — আগে একটা বাদ দিন (✕)।', 'bad');
+    var take = files.slice(0, room);
+    var bad = 0;
+    var left = take.length;
+    note(handNote, 'ছবি তৈরি হচ্ছে…');
+    each(take, function (file) {
+      var finish = function (data) {
+        if (data) hand.push(data);
+        else bad++;
+        if (--left) return;
+        renderHand();
+        if (bad) note(handNote, toBn(bad) + 'টা ছবি খোলা যায়নি — অন্য ছবি দিন।', 'bad');
+        else if (files.length > take.length) note(handNote, 'বড়জোর ৩টা ছবি নেওয়া হলো।', 'bad');
+        else note(handNote, '✓ ' + toBn(hand.length) + 'টা ছবি নেওয়া হয়েছে।', 'ok');
+      };
+      if (!/^image\//.test(file.type)) finish(null);
+      else shrinkImage(file, 1600, 900000, finish);
+    });
+  });
+
+  // ভিডিওর লিংক — "youtu.be/…" লিখলেও https:// বসে
+  function videoLink() {
+    var v = val('jb-video-link');
+    if (!v) return null;
+    if (/^http:\/\//i.test(v)) return 'https://' + v.slice(7);
+    return /^https:\/\//i.test(v) ? v : 'https://' + v;
+  }
+
   // ফর্মের সব লেখা একসাথে
   var FIELDS = {
     jobType: 'jb-job-type',
@@ -225,6 +428,7 @@
     computer: 'jb-computer',
     training: 'jb-training',
     about: 'jb-about',
+    videoLink: 'jb-video-link',
   };
   function checked(id) {
     var out = [];
@@ -286,6 +490,7 @@
       each($('jb-subjects').querySelectorAll('input'), function (el) {
         el.checked = d.subjects.indexOf(el.value) >= 0;
       });
+      syncSamples();
     }
     each($('jb-classes').querySelectorAll('input'), function (el) {
       el.checked = (d.classes || []).indexOf(el.value) >= 0;
@@ -387,6 +592,7 @@
       each($('jb-classes').querySelectorAll('input'), function (i) {
         i.checked = false;
       });
+    syncSamples();
   }
 
   function setupCirculars(list) {
@@ -470,6 +676,13 @@
       if (r.exam) hasExam = true;
     });
     if (!hasExam) return showError('শিক্ষাগত যোগ্যতায় অন্তত একটা পরীক্ষা/ডিগ্রি লিখুন।');
+    // তিলাওয়াতের ভিডিও ও আরবি হাতের লেখা — যে পদে লাগে
+    body.videoLink = needs.video ? videoLink() : null;
+    body.video = needs.video && video ? video.publicId : null;
+    body.handwriting = needs.handwriting ? hand : [];
+    if (needs.video && videoXhr) return showError('তিলাওয়াতের ভিডিও এখনো যাচ্ছে — শেষ হওয়া পর্যন্ত একটু অপেক্ষা করুন।');
+    if (needs.video && !body.video && !body.videoLink) return showError('তিলাওয়াতের ভিডিও দিন — ভিডিও বাছাই করুন, বা ভিডিওর লিংক দিন।');
+    if (needs.handwriting && !hand.length) return showError('আরবি হাতের লেখার ছবি দিন — কাগজে লিখে ছবি তুলে দিন।');
     if (!body.declaration) return showError('শেষের ঘোষণায় টিক দিন।');
     body.photo = photo;
     body.website = val('jb-website');
@@ -481,7 +694,7 @@
     var ctrl = window.AbortController ? new AbortController() : null;
     var timer = setTimeout(function () {
       if (ctrl) ctrl.abort();
-    }, 60000);
+    }, 120000); // হাতের লেখার ছবি থাকলে server Cloudinary-তে তোলে — সময় লাগে
     fetch(api, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },

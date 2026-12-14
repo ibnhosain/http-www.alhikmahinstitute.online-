@@ -49,7 +49,7 @@
       href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400..800&text=%E0%A7%A6%E0%A7%A7%E0%A7%A8%E0%A7%A9%E0%A7%AA%E0%A7%AB%E0%A7%AC%E0%A7%AD%E0%A7%AE%E0%A7%AF&display=swap"
     />
     <link rel="preload" href="assets/fonts/solaimanlipi.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/css/style.css?v=ec61649a" />
+    <link rel="stylesheet" href="assets/css/style.css?v=56ab28f6" />
     <link rel="stylesheet" href="assets/css/prayer-sky.css?v=001d3eac" />
     <script type="application/ld+json">
 {
@@ -272,9 +272,11 @@
                     <option value="maybe">আলোচনা সাপেক্ষে</option>
                   </select>
                 </label>
-                <label class="rf-field">
-                  <span>প্রত্যাশিত মাসিক বেতন</span>
+                <!-- বেতন নির্ধারিত পদ বাছলে ঘরটা আটকানো; বদলাতে গেলে popup (jobs.js, Owner ২০২৬-১২-১৪) -->
+                <label class="rf-field" id="jb-salary-field">
+                  <span id="jb-salary-label">প্রত্যাশিত মাসিক বেতন</span>
                   <input id="jb-salary" maxlength="60" placeholder="যেমন: ১২,০০০ টাকা / আলোচনা সাপেক্ষে" />
+                  <small class="jf-small" id="jb-salary-note" hidden>এই পদের বেতন নির্ধারিত। আবেদন জমা দিলে এই বেতনে আপনি রাজি বলে ধরা হবে।</small>
                 </label>
                 <label class="rf-field">
                   <span>কবে থেকে যোগদান করতে পারবেন</span>
@@ -437,6 +439,13 @@
             </button>
             <p class="rf-error" id="jb-error" role="alert" hidden></p>
           </form>
+          <!-- নির্ধারিত বেতনে রাজি না হয়ে "ক্যান্সেল" চাপলে ফর্মের জায়গায় (jobs.js) — কিছুই জমা হয় না -->
+          <div class="card apply-done" id="job-cancelled" hidden>
+            <h2>আবেদনটি বাতিল করা হলো</h2>
+            <p>কোনো তথ্য আমাদের কাছে জমা হয়নি। আপনার আগ্রহের জন্য জাযাকাল্লাহু খাইরান — আল্লাহ তাআলা আপনার জন্য উত্তম রিযিকের ব্যবস্থা করুন।</p>
+            <p>বেতন বা নিয়োগে নতুন সুযোগ হলে আমাদের <a href="https://www.facebook.com/profile.php?id=61571009259680" target="_blank" rel="noopener">Facebook পেজ</a> ও এই ওয়েবসাইটে জানানো হবে, ইনশাআল্লাহ।</p>
+            <button type="button" class="btn btn-outline" id="job-reopen">মত বদলেছি — আবার আবেদন করতে চাই</button>
+          </div>
           <div class="card apply-done" id="job-done" hidden>
             <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-check-circle" /></svg>
             <h2>জাযাকাল্লাহ খাইরান!</h2>
@@ -587,6 +596,6 @@
 
     <script src="assets/js/main.js?v=217b203b" defer></script>
     <script src="assets/js/prayer-sky.js?v=a6ac022e" defer></script>
-    <script src="assets/js/jobs.js?v=66be30e7" defer></script>
+    <script src="assets/js/jobs.js?v=c74e7f4d" defer></script>
   </body>
 </html>

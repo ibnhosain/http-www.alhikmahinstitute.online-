@@ -60,6 +60,12 @@
   box-sizing: border-box;
 }
 
+/* `hidden` দেওয়া জিনিস সবসময় লুকানো — display: grid/flex দেওয়া কার্ড ও ফর্মে নইলে কাজ করত না
+   (নিয়োগ ও ভর্তির ফর্ম জমার পরেও দেখা যেত, ২০২৬-১২-১৪) */
+[hidden] {
+  display: none !important;
+}
+
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
@@ -4853,6 +4859,10 @@ ul {
   gap: 8px;
 }
 
+.jf-checks .jf-check {
+  min-height: 42px;
+}
+
 .jf-check {
   display: inline-flex;
   align-items: center;
@@ -4867,9 +4877,14 @@ ul {
   cursor: pointer;
 }
 
-.jf-check input {
+/* .rf-field input-এর বড় ঘরের মাপ টিকের ঘরে নয় (আগে টিকওয়ালা বিষয় দ্বিগুণ উঁচু হতো) */
+.jf-check input,
+.rf-field .jf-check input {
+  flex: none;
   width: 18px;
   height: 18px;
+  min-height: 0;
+  padding: 0;
   accent-color: var(--royal-700);
 }
 
@@ -5090,8 +5105,8 @@ ul {
 }
 
 .jc-post {
-  display: grid;
-  grid-template-rows: auto auto 1fr;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   border: 1.5px solid var(--line);
   border-radius: var(--r-sm);
@@ -5121,6 +5136,112 @@ ul {
   color: var(--royal-900);
   font-weight: 700;
   text-align: center;
+}
+
+/* নির্ধারিত বেতন, আর নিয়োগ হয়ে যাওয়া পদ — ধূসর, চাপ দিলে popup (Owner ২০২৬-১২-১৪) */
+.jc-salary {
+  padding: 6px 14px;
+  background: var(--green-100);
+  color: #0c6b3b;
+  font-weight: 700;
+  text-align: center;
+}
+
+.jc-post.is-closed {
+  cursor: pointer;
+  background: var(--surface-2);
+}
+
+.jc-post.is-closed .jc-post-head {
+  background: #6b7185;
+}
+
+.jc-post.is-closed .jc-post-head span {
+  color: #fff;
+}
+
+.jc-post.is-closed .jc-filled {
+  background: #e4e6ee;
+  color: #454b63;
+}
+
+.jc-post.is-closed ul {
+  opacity: 0.65;
+}
+
+.jc-post.is-closed:hover,
+.jc-post.is-closed:focus-visible {
+  border-color: var(--gold-500);
+  outline: none;
+}
+
+.jc-pdf-note {
+  margin: -8px 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.jf-check.is-closed {
+  border-style: dashed;
+  background: #eceef4;
+  color: #5b6178;
+  font-family: inherit;
+  font-size: inherit;
+  text-align: left;
+}
+
+.jf-check.is-closed small {
+  padding: 1px 9px;
+  border-radius: 999px;
+  background: #5b6178;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+.rf-field.is-fixed input {
+  border-color: var(--green-600);
+  background: var(--green-100);
+  color: #0c6b3b;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ফর্মের ছোট বার্তা — .pmodal-এর কার্ডেই */
+.jmodal-icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: linear-gradient(150deg, var(--royal-700), var(--royal-950));
+  color: var(--gold-400);
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow:
+    0 0 0 4px var(--gold-100),
+    0 0 0 6px var(--gold-400);
+}
+
+.jmodal .pmodal-body p {
+  margin: 12px 0 0;
+  color: var(--ink-2);
+  line-height: 1.75;
+}
+
+.jmodal .pmodal-body .jmodal-ask {
+  padding: 10px 14px;
+  border-radius: var(--r-sm);
+  background: var(--gold-100);
+  color: var(--royal-900);
+  font-weight: 600;
+}
+
+.jmodal .pmodal-body .jmodal-thanks {
+  color: #0c6b3b;
+  font-weight: 600;
 }
 
 .jc-post ul,

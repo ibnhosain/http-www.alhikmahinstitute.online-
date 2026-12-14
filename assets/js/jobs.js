@@ -5,6 +5,8 @@
    ২০২৬-১২-১০ থেকে (migration 0099, Owner-এর অনুরোধ) আবেদন শুধু চালু নিয়োগ বিজ্ঞপ্তির বিষয়ে: পাতা খুললে app-এর server থেকে বিজ্ঞপ্তি আসে
    (GET /api/public/job-circulars — server-এর memory থেকে, ডেটাবেস জাগে না), উপরে বিজ্ঞপ্তি দেখায়, ফর্মের বিষয়ের ঘর ঐ বিজ্ঞপ্তির পদ থেকেই;
    চালু বিজ্ঞপ্তি না থাকলে ফর্মই দেখায় না। server-ও যাচাই করে।
+   ২০২৬-১২-১৪ (Owner): বিজ্ঞপ্তির কোনো পদে নিয়োগ হয়ে গেলে (`closed`) সেটা দেখায় কিন্তু বাছা যায় না — চাপ দিলে popup; বেতন নির্ধারিত (`salary`) পদে
+   বেতনের ঘর আটকানো — বদলাতে গেলে popup: রাজি থাকলে চালিয়ে যান, নইলে ক্যান্সেল (ফর্ম সরে যায়, লেখা ফোনে থাকে)। দুটোই app-এর বিজ্ঞপ্তি থেকে।
    পুরনো ফোনের কথা মাথায় রেখে সাধারণ JavaScript। */
 (function () {
   'use strict';
@@ -67,6 +69,98 @@
   var postLabel = function (p) {
     return p.subject + (p.post ? ' — ' + p.post : '') + (p.seats ? ' (' + toBn(p.seats) + ' জন)' : '');
   };
+  // 10000 → "১০,০০০ টাকা"
+  var taka = function (n) {
+    return toBn(String(n).replace(/(\d)(?=(\d\d)+\d$)/g, '$1,')) + ' টাকা';
+  };
+  var openPosts = function (c) {
+    return c.posts.filter(function (p) {
+      return !p.closed;
+    });
+  };
+
+  // ---------- ছোট বার্তা (popup) — people.js/notices.js-এর একই .pmodal, <dialog> নয় ----------
+  // actions: [{ text, cls, href | run }] — প্রতিটায় চাপ দিলে বন্ধ হয়
+  var FACEBOOK = 'https://www.facebook.com/profile.php?id=61571009259680';
+  function popup(icon, title, paras, actions) {
+    var back = document.activeElement;
+    var root = document.createElement('div');
+    root.className = 'pmodal jmodal';
+    root.setAttribute('role', 'dialog');
+    root.setAttribute('aria-modal', 'true');
+    root.setAttribute('aria-labelledby', 'jmodal-title');
+    var card = root.appendChild(el('div', 'pmodal-card'));
+    var x = card.appendChild(el('button', 'pmodal-close'));
+    x.innerHTML = '<svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-close" /></svg>';
+    x.type = 'button';
+    x.setAttribute('aria-label', 'বন্ধ করুন');
+    var mark = card.appendChild(el('div', 'jmodal-icon', icon));
+    mark.setAttribute('aria-hidden', 'true');
+    var body = card.appendChild(el('div', 'pmodal-body'));
+    body.appendChild(el('h3', '', title)).id = 'jmodal-title';
+    each(paras, function (t) {
+      body.appendChild(el('p', t.cls || '', t.text || t));
+    });
+    var bar = card.appendChild(el('div', 'pmodal-actions'));
+    function close() {
+      document.removeEventListener('keydown', onKey, true);
+      document.documentElement.classList.remove('pmodal-open');
+      if (root.parentNode) root.parentNode.removeChild(root);
+      if (back && back.focus) back.focus({ preventScroll: true });
+    }
+    function onKey(e) {
+      if (e.key === 'Escape' || e.key === 'Esc') return close();
+      if (e.key !== 'Tab') return;
+      // ট্যাব popup-এর বোতামগুলোর ভেতরেই ঘোরে
+      var f = card.querySelectorAll('button, a[href]');
+      var last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === f[0]) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        f[0].focus();
+      }
+    }
+    var first = null;
+    each(actions, function (a) {
+      var b = bar.appendChild(el(a.href ? 'a' : 'button', 'btn ' + a.cls, a.text));
+      if (a.href) {
+        b.href = a.href;
+        b.target = '_blank';
+        b.rel = 'noopener';
+      } else b.type = 'button';
+      b.addEventListener('click', function () {
+        close();
+        if (a.run) a.run();
+      });
+      first = first || b;
+    });
+    x.addEventListener('click', close);
+    root.addEventListener('click', function (e) {
+      if (e.target === root) close();
+    });
+    document.body.appendChild(root);
+    document.documentElement.classList.add('pmodal-open');
+    document.addEventListener('keydown', onKey, true);
+    if (first) first.focus({ preventScroll: true });
+  }
+
+  function closedPopup(p) {
+    popup(
+      '✓',
+      'এই পদে নিয়োগ সম্পন্ন হয়েছে',
+      [
+        'আলহামদুলিল্লাহ, “' + p.subject + (p.post ? ' — ' + p.post : '') + '” পদে আমাদের নিয়োগ হয়ে গেছে। তাই এই পদে আবেদন আপাতত বন্ধ আছে।',
+        'সামনে আবার নিয়োগ চালু হলে আমাদের Facebook পেজ ও এই ওয়েবসাইটে জানতে পারবেন, ইনশাআল্লাহ। নিয়মিত ফলো করে রাখুন।',
+        { cls: 'jmodal-thanks', text: 'আমাদের সাথে কাজ করার আগ্রহের জন্য জাযাকাল্লাহু খাইরান।' },
+      ],
+      [
+        { text: 'Facebook পেজ ফলো করুন', cls: 'btn-facebook', href: FACEBOOK },
+        { text: 'ঠিক আছে', cls: 'btn-outline' },
+      ],
+    );
+  }
   var showError = function (text) {
     errBox.textContent = text;
     errBox.hidden = !text;
@@ -230,7 +324,80 @@
     $('jb-video-part').hidden = !needs.video;
     $('jb-hand-part').hidden = !needs.handwriting;
     $('jb-samples').hidden = !needs.video && !needs.handwriting;
+    syncSalary(picked);
   }
+
+  // ---------- নির্ধারিত বেতন ----------
+  var salaryBox = $('jb-salary');
+  var fixed = []; // বাছাই করা যে পদগুলোর বেতন নির্ধারিত
+  var ownSalary = ''; // আটকানোর আগে নিজে যা লিখেছিলেন — নির্ধারিত বেতনের পদ তুলে দিলে ফিরে আসে
+  function syncSalary(picked) {
+    var was = fixed.length > 0;
+    fixed = !chosen
+      ? []
+      : chosen.posts.filter(function (p) {
+          return p.salary && picked.indexOf(p.subject) >= 0;
+        });
+    var lock = fixed.length > 0;
+    if (lock && !was) ownSalary = salaryBox.value;
+    if (!lock && was) salaryBox.value = ownSalary;
+    if (lock)
+      salaryBox.value = fixed
+        .map(function (p) {
+          return (picked.length > 1 ? p.subject + ': ' : '') + taka(p.salary);
+        })
+        .join(' · ');
+    salaryBox.readOnly = lock;
+    $('jb-salary-field').classList.toggle('is-fixed', lock);
+    $('jb-salary-label').textContent = lock ? 'মাসিক বেতন (নির্ধারিত)' : 'প্রত্যাশিত মাসিক বেতন';
+    $('jb-salary-note').hidden = !lock;
+  }
+  function salaryPopup() {
+    var names = fixed
+      .map(function (p) {
+        return '“' + p.subject + (p.post ? ' ' + p.post : '') + '” পদের মাসিক বেতন ' + taka(p.salary);
+      })
+      .join(', ');
+    popup(
+      '৳',
+      'বেতন নিয়ে আমাদের আন্তরিক কথা',
+      [
+        names + ' নির্ধারিত আছে।',
+        'আপাতত আমাদের সাধ্যের মধ্যে এর চাইতে বাড়িয়ে দিতে পারছি না। সামনে সুযোগ হলে বাড়ানো হবে, ইনশাআল্লাহ।',
+        { cls: 'jmodal-ask', text: 'আপনি এই বেতনে রাজি থাকলে আবেদন চালিয়ে যান, না থাকলে ক্যান্সেল করুন।' },
+      ],
+      [
+        { text: 'রাজি আছি — আবেদন চালিয়ে যান', cls: 'btn-green' },
+        { text: 'ক্যান্সেল করুন', cls: 'btn-outline', run: cancelForm },
+      ],
+    );
+  }
+  salaryBox.addEventListener('click', function () {
+    if (fixed.length) salaryPopup();
+  });
+  salaryBox.addEventListener('keydown', function (e) {
+    var key = e.key || '';
+    if (fixed.length && !e.ctrlKey && !e.metaKey && (key.length === 1 || key === 'Backspace' || key === 'Delete')) {
+      e.preventDefault();
+      salaryPopup();
+    }
+  });
+  // বেতনে রাজি নন — কিছুই জমা হয় না; লেখা ফোনে থাকে, মত বদলালে এখান থেকেই আবার
+  function cancelForm() {
+    showError('');
+    form.hidden = true;
+    var box = $('job-cancelled');
+    box.hidden = false;
+    if (box.scrollIntoView) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  function reopenForm() {
+    $('job-cancelled').hidden = true;
+    if (!submitted) form.hidden = false;
+  }
+  $('job-reopen').addEventListener('click', function () {
+    reopenForm();
+    if (form.scrollIntoView) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
   $('jb-subjects').addEventListener('change', syncSamples);
 
   function setProgress(part) {
@@ -441,6 +608,7 @@
     var body = {};
     for (var k in FIELDS) if (FIELDS.hasOwnProperty(k)) body[k] = val(FIELDS[k]) || null;
     if (same.checked) body.permanentAddress = body.presentAddress;
+    body.salaryAgreed = fixed.length > 0; // নির্ধারিত বেতন দেখে জমা দিচ্ছেন — server-ও মেলায়
     body.circularId = chosen ? chosen.id : null;
     body.subjects = checked('jb-subjects');
     body.classes = checked('jb-classes');
@@ -461,6 +629,7 @@
       try {
         var d = collect();
         d.same = same.checked;
+        if (fixed.length) d.expectedSalary = ownSalary || null;
         localStorage.setItem(DRAFT_KEY, JSON.stringify(d));
       } catch (e) {
         /* storage বন্ধ থাকলেও ফর্ম চলে */
@@ -490,13 +659,15 @@
       each($('jb-subjects').querySelectorAll('input'), function (el) {
         el.checked = d.subjects.indexOf(el.value) >= 0;
       });
-      syncSamples();
     }
     each($('jb-classes').querySelectorAll('input'), function (el) {
       el.checked = (d.classes || []).indexOf(el.value) >= 0;
     });
     same.checked = !!d.same;
     syncSame();
+    // খসড়ার বেতন এইমাত্র বসল — নির্ধারিত বেতনের পদ বাছা থাকলে আবার আটকাও
+    if (fixed.length) ownSalary = d.expectedSalary || '';
+    syncSamples();
   }
   // ---------- নিয়োগ বিজ্ঞপ্তি ----------
   function renderDetails(text) {
@@ -538,11 +709,27 @@
     if (cut) card.appendChild(renderDetails(lines.slice(0, cut).join('\n')));
     var posts = card.appendChild(el('div', 'jc-posts'));
     each(c.posts, function (p) {
-      var box = posts.appendChild(el('div', 'jc-post'));
+      var box = posts.appendChild(el('div', 'jc-post' + (p.closed ? ' is-closed' : '')));
       var ph = box.appendChild(el('div', 'jc-post-head'));
       ph.appendChild(el('b', '', p.subject));
       if (p.post) ph.appendChild(el('span', '', p.post));
-      box.appendChild(el('div', 'jc-seats', p.seats ? 'পদ সংখ্যা: ' + toBn(p.seats) + ' জন' : 'পদ সংখ্যা: —'));
+      if (p.closed) {
+        box.appendChild(el('div', 'jc-seats jc-filled', '✓ নিয়োগ সম্পন্ন — আপাতত বন্ধ'));
+        box.setAttribute('role', 'button');
+        box.setAttribute('aria-label', postLabel(p) + ' — নিয়োগ সম্পন্ন, আপাতত বন্ধ');
+        box.tabIndex = 0;
+        box.addEventListener('click', function () {
+          closedPopup(p);
+        });
+        box.addEventListener('keydown', function (e) {
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          e.preventDefault();
+          closedPopup(p);
+        });
+      } else {
+        box.appendChild(el('div', 'jc-seats', p.seats ? 'পদ সংখ্যা: ' + toBn(p.seats) + ' জন' : 'পদ সংখ্যা: —'));
+        if (p.salary) box.appendChild(el('div', 'jc-salary', 'মাসিক বেতন: ' + taka(p.salary)));
+      }
       var ul = box.appendChild(el('ul'));
       each(String(p.note || '').split(/\n/), function (line) {
         if (line.trim()) ul.appendChild(el('li', '', line.trim()));
@@ -550,16 +737,38 @@
     });
     if (cut < lines.length) card.appendChild(renderDetails(lines.slice(cut).join('\n')));
     var actions = card.appendChild(el('div', 'jc-actions'));
-    var go = actions.appendChild(el('a', 'btn btn-gold', 'এই বিজ্ঞপ্তিতে অনলাইনে আবেদন করুন'));
-    go.href = '#apply';
-    go.addEventListener('click', function () {
-      chooseCircular(c);
-    });
+    var open = openPosts(c);
+    // কিছু পদ বন্ধ থাকলে বোতামেই লেখা থাকে কোন পদে আবেদন চলছে; সব বন্ধ হলে বোতাম নেই
+    if (open.length) {
+      var names = open
+        .map(function (p) {
+          return p.subject;
+        })
+        .join(', ');
+      var go = actions.appendChild(
+        el('a', 'btn btn-gold', open.length < c.posts.length ? names + ' পদে অনলাইনে আবেদন করুন' : 'এই বিজ্ঞপ্তিতে অনলাইনে আবেদন করুন'),
+      );
+      go.href = '#apply';
+      go.addEventListener('click', function () {
+        reopenForm();
+        chooseCircular(c);
+      });
+    }
     if (c.attachment && /^https:\/\//.test(c.attachment)) {
       var pdf = actions.appendChild(el('a', 'btn btn-outline', 'ছাপা বিজ্ঞপ্তি দেখুন / নামান'));
       pdf.href = c.attachment;
       pdf.target = '_blank';
       pdf.rel = 'noopener';
+      // ছাপা কাগজ আগের — পরে পদ বন্ধ বা বেতন নির্ধারিত হলে সেটা ওখানে থাকে না
+      var changed =
+        open.length < c.posts.length ||
+        open.some(function (p) {
+          return p.salary;
+        });
+      if (changed)
+        card.appendChild(
+          el('p', 'jc-pdf-note', 'ছাপা বিজ্ঞপ্তিটি আগের — কোন পদ চালু আছে আর বেতন কত, তাতে এই পাতার লেখাই চূড়ান্ত।'),
+        );
     }
     return card;
   }
@@ -578,6 +787,16 @@
     box.innerHTML = '';
     var needClass = false;
     each(c.posts, function (p) {
+      if (p.closed) {
+        // বাছা যায় না — চাপ দিলে কেন, আর সামনে কোথায় জানা যাবে
+        var shut = box.appendChild(el('button', 'jf-check is-closed', p.subject + (p.post ? ' — ' + p.post : '')));
+        shut.type = 'button';
+        shut.appendChild(el('small', '', 'নিয়োগ সম্পন্ন'));
+        shut.addEventListener('click', function () {
+          closedPopup(p);
+        });
+        return;
+      }
       var label = box.appendChild(el('label', 'jf-check'));
       var input = el('input');
       input.type = 'checkbox';
@@ -644,8 +863,13 @@
         each(list, function (c) {
           listBox.appendChild(renderCircular(c, data.today));
         });
-        setupCirculars(list);
-        $('apply').hidden = false;
+        // সব পদে নিয়োগ হয়ে গেছে এমন বিজ্ঞপ্তি দেখায়, কিন্তু ফর্মে নয়
+        var usable = list.filter(function (c) {
+          return openPosts(c).length > 0;
+        });
+        $('apply').hidden = !usable.length;
+        if (!usable.length) return;
+        setupCirculars(usable);
         if (!started) {
           started = true;
           loadDraft();

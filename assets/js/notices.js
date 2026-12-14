@@ -50,7 +50,10 @@
       })
       .then(function (data) {
         clearTimeout(timer);
-        if (data && data.ok && data.notices && data.notices.length) show(data.notices);
+        if (data && data.ok && data.notices && data.notices.length) {
+          show(data.notices);
+          openFromHash();
+        }
       })
       .catch(function () {
         clearTimeout(timer); // server না পেলে নোটিশ ছাড়াই পাতা যেমন ছিল
@@ -249,6 +252,18 @@
     roll.classList.add('paused');
     close.focus();
   }
+
+  // "#notice-389" — ঢোকার পপ-আপ (announce.js) বা অন্য পাতার লিংক থেকে এলে ঐ নোটিশ সরাসরি খোলে
+  function openFromHash() {
+    var m = /^#notice-(\d+)$/.exec(location.hash || '');
+    if (!m) return false;
+    var found = (window.__notices || []).filter(function (n) {
+      return String(n.id) === m[1];
+    })[0];
+    if (found) openModal(found);
+    return !!found;
+  }
+  window.addEventListener('hashchange', openFromHash);
 
   load();
 })();

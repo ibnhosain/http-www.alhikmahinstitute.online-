@@ -49,7 +49,7 @@
       href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400..800&text=%E0%A7%A6%E0%A7%A7%E0%A7%A8%E0%A7%A9%E0%A7%AA%E0%A7%AB%E0%A7%AC%E0%A7%AD%E0%A7%AE%E0%A7%AF&display=swap"
     />
     <link rel="preload" href="assets/fonts/solaimanlipi.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/css/style.css?v=56ab28f6" />
+    <link rel="stylesheet" href="assets/css/style.css?v=57b051a6" />
     <link rel="stylesheet" href="assets/css/prayer-sky.css?v=001d3eac" />
     <script type="application/ld+json">
 {
@@ -366,11 +366,138 @@
               </div>
             </fieldset>
 
-            <fieldset class="jf-part">
+            <!-- শিক্ষা — কওমি ধাঁচে (Owner-এর অনুরোধ ২০২৬-১২-১৪): হিফজ · কিতাব বিভাগ (দাওরা হলে আল-হাইআতুল উলয়া) · তাখাসসুসাত · জেনারেল/আলিয়া;
+                 যেটা বাছা হয় শুধু তার ঘর খোলে (jobs.js-এর syncEdu)। অন্তত একটা লাগে — server-ও দেখে -->
+            <fieldset class="jf-part" id="jb-edu">
               <legend><span class="jf-no">৪</span>শিক্ষাগত যোগ্যতা *</legend>
-              <p class="rf-hint">সবচেয়ে উচ্চতর পরীক্ষা আগে লিখুন। ঘরে লিখতে শুরু করলে পছন্দের তালিকা আসবে।</p>
-              <div class="jf-rows" id="jb-education"></div>
-              <button type="button" class="jf-add" data-add="education">+ আরেকটি পরীক্ষা যোগ করুন</button>
+              <p class="rf-hint">যেগুলো আপনার আছে শুধু সেগুলো পূরণ করুন — হিফজ, কিতাব বিভাগ বা জেনারেল, অন্তত একটা।</p>
+
+              <div class="jf-edu">
+                <h3><span>ক</span>হিফজুল কুরআন</h3>
+                <div class="rf-grid">
+                  <label class="rf-field">
+                    <span>হিফজ</span>
+                    <select id="jb-hafiz">
+                      <option value="">— বাছাই করুন —</option>
+                      <option value="yes">হাফেজ (সম্পন্ন)</option>
+                      <option value="partial">আংশিক হিফজ</option>
+                      <option value="no">হাফেজ নই</option>
+                    </select>
+                  </label>
+                  <label class="rf-field" id="jb-hifz-paras-f" hidden>
+                    <span>কত পাড়া হিফজ হয়েছে</span>
+                    <input id="jb-hifz-paras" inputmode="numeric" maxlength="10" placeholder="যেমন: ১৫" />
+                  </label>
+                  <label class="rf-field" id="jb-hifz-year-f" hidden>
+                    <span>হিফজ শেষের সাল</span>
+                    <input id="jb-hifz-year" inputmode="numeric" maxlength="10" placeholder="যেমন: ২০১৮" />
+                  </label>
+                  <label class="rf-field" id="jb-hifz-result-f" hidden>
+                    <span>রেজাল্ট</span>
+                    <select id="jb-hifz-result" class="jf-result"></select>
+                  </label>
+                  <label class="rf-field" id="jb-hifz-madrasa-f" hidden>
+                    <span>মাদরাসার নাম</span>
+                    <input id="jb-hifz-madrasa" maxlength="150" />
+                  </label>
+                </div>
+              </div>
+
+              <div class="jf-edu">
+                <h3><span>খ</span>কিতাব বিভাগ (কওমি)</h3>
+                <div class="rf-grid">
+                  <label class="rf-field">
+                    <span>কোন জামাত পর্যন্ত পড়েছেন</span>
+                    <select id="jb-jamat">
+                      <option value="">— বাছাই করুন —</option>
+                      <option value="none">কিতাব বিভাগে পড়িনি</option>
+                      <option value="তাইসীর জামাত">তাইসীর জামাত</option>
+                      <option value="মীযান জামাত">মীযান জামাত</option>
+                      <option value="নাহবেমীর জামাত">নাহবেমীর জামাত</option>
+                      <option value="হেদায়াতুন্নাহু জামাত">হেদায়াতুন্নাহু জামাত</option>
+                      <option value="কাফিয়া জামাত">কাফিয়া জামাত</option>
+                      <option value="শরহে জামী জামাত">শরহে জামী জামাত</option>
+                      <option value="শরহে বেকায়া জামাত (সানাবিয়া উলইয়া)">শরহে বেকায়া জামাত (সানাবিয়া উলইয়া)</option>
+                      <option value="জালালাইন জামাত">জালালাইন জামাত</option>
+                      <option value="মেশকাত জামাত (ফযীলত)">মেশকাত জামাত (ফযীলত)</option>
+                      <option value="দাওরায়ে হাদীস (তাকমীল)">দাওরায়ে হাদীস (তাকমীল)</option>
+                      <option value="other">অন্য জামাত (নিজে লিখুন)</option>
+                    </select>
+                  </label>
+                  <label class="rf-field" id="jb-jamat-other-f" hidden>
+                    <span>জামাতের নাম *</span>
+                    <input id="jb-jamat-other" maxlength="60" />
+                  </label>
+                  <label class="rf-field" id="jb-kitab-madrasa-f" hidden>
+                    <span>মাদরাসার নাম</span>
+                    <input id="jb-kitab-madrasa" maxlength="150" />
+                  </label>
+                  <label class="rf-field" id="jb-kitab-year-f" hidden>
+                    <span>সাল</span>
+                    <input id="jb-kitab-year" inputmode="numeric" maxlength="10" placeholder="যেমন: ২০২২" />
+                  </label>
+                  <label class="rf-field" id="jb-ulya-f" hidden>
+                    <span>আল-হাইআতুল উলয়ার পরীক্ষায় অংশ নিয়েছেন? *</span>
+                    <select id="jb-ulya">
+                      <option value="">— বাছাই করুন —</option>
+                      <option value="yes">হ্যাঁ, অংশ নিয়েছি</option>
+                      <option value="no">না</option>
+                    </select>
+                  </label>
+                  <label class="rf-field" id="jb-kitab-result-f" hidden>
+                    <span id="jb-kitab-result-label">বার্ষিক পরীক্ষার রেজাল্ট</span>
+                    <select id="jb-kitab-result" class="jf-result"></select>
+                  </label>
+                  <label class="rf-field" id="jb-kitab-board-f" hidden>
+                    <span>বোর্ড <small>(কেন্দ্রীয় পরীক্ষা দিয়ে থাকলে)</small></span>
+                    <input id="jb-kitab-board" list="jb-boards" maxlength="100" placeholder="যেমন: বেফাক" />
+                  </label>
+                </div>
+              </div>
+
+              <div class="jf-edu">
+                <h3><span>গ</span>তাখাসসুসাত</h3>
+                <label class="rf-field">
+                  <span>কোনো বিষয়ে তাখাসসুস করেছেন? <small>(ইফতা, আদব, হাদীস …)</small></span>
+                  <select id="jb-takhassus-done">
+                    <option value="">— বাছাই করুন —</option>
+                    <option value="yes">হ্যাঁ, করেছি</option>
+                    <option value="no">না</option>
+                  </select>
+                </label>
+                <div class="jf-rows" id="jb-takhassus-box" hidden>
+                  <div class="jf-rows" id="jb-takhassus"></div>
+                  <button type="button" class="jf-add" data-add="takhassus">+ আরেকটি তাখাসসুস যোগ করুন</button>
+                </div>
+              </div>
+
+              <div class="jf-edu">
+                <h3><span>ঘ</span>জেনারেল / আলিয়া</h3>
+                <label class="rf-field">
+                  <span>সর্বোচ্চ কোন শ্রেণি বা ডিগ্রি পর্যন্ত পড়েছেন</span>
+                  <select id="jb-general">
+                    <option value="">— বাছাই করুন —</option>
+                    <option value="none">জেনারেল / আলিয়ায় পড়িনি</option>
+                    <option value="৫ম শ্রেণি">৫ম শ্রেণি</option>
+                    <option value="৬ষ্ঠ শ্রেণি">৬ষ্ঠ শ্রেণি</option>
+                    <option value="৭ম শ্রেণি">৭ম শ্রেণি</option>
+                    <option value="৮ম শ্রেণি">৮ম শ্রেণি</option>
+                    <option value="৯ম শ্রেণি">৯ম শ্রেণি</option>
+                    <option value="১০ম শ্রেণি">১০ম শ্রেণি</option>
+                    <option value="এসএসসি / দাখিল" data-rows="1">এসএসসি / দাখিল</option>
+                    <option value="এইচএসসি / আলিম" data-rows="1">এইচএসসি / আলিম</option>
+                    <option value="ডিপ্লোমা" data-rows="1">ডিপ্লোমা</option>
+                    <option value="ডিগ্রি (পাস) / ফাযিল" data-rows="1">ডিগ্রি (পাস) / ফাযিল</option>
+                    <option value="অনার্স" data-rows="1">অনার্স</option>
+                    <option value="মাস্টার্স / কামিল" data-rows="1">মাস্টার্স / কামিল</option>
+                  </select>
+                </label>
+                <div class="jf-rows" id="jb-general-box" hidden>
+                  <p class="rf-hint">পরীক্ষাগুলোর বিস্তারিত দিন — সবচেয়ে উচ্চতর পরীক্ষা আগে।</p>
+                  <div class="jf-rows" id="jb-education"></div>
+                  <button type="button" class="jf-add" data-add="education">+ আরেকটি পরীক্ষা যোগ করুন</button>
+                </div>
+              </div>
             </fieldset>
 
             <fieldset class="jf-part">
@@ -381,17 +508,31 @@
             </fieldset>
 
             <fieldset class="jf-part">
-              <legend><span class="jf-no">৬</span>দক্ষতা</legend>
+              <legend><span class="jf-no">৬</span>দক্ষতা ও অতিরিক্ত যোগ্যতা</legend>
               <div class="rf-grid">
-                <label class="rf-field">
-                  <span>হিফজ</span>
-                  <select id="jb-hafiz">
-                    <option value="">— বাছাই করুন —</option>
-                    <option value="yes">হাফেজ</option>
-                    <option value="partial">আংশিক হিফজ</option>
-                    <option value="no">হাফেজ নই</option>
-                  </select>
-                </label>
+                <div class="rf-field rf-wide">
+                  <span>যেগুলো আপনি পারেন, টিক দিন</span>
+                  <div class="jf-checks" id="jb-extras">
+                    <label class="jf-check"><input type="checkbox" value="সুন্দর আরবি হাতের লেখা" />সুন্দর আরবি হাতের লেখা</label>
+                    <label class="jf-check"><input type="checkbox" value="সুন্দর বাংলা হাতের লেখা" />সুন্দর বাংলা হাতের লেখা</label>
+                    <label class="jf-check"><input type="checkbox" value="সুন্দর ইংরেজি হাতের লেখা" />সুন্দর ইংরেজি হাতের লেখা</label>
+                    <label class="jf-check"><input type="checkbox" value="ক্যালিগ্রাফি" />ক্যালিগ্রাফি</label>
+                    <label class="jf-check"><input type="checkbox" value="কেরাত" />কেরাত</label>
+                    <label class="jf-check"><input type="checkbox" value="হামদ-নাত" />হামদ-নাত</label>
+                    <label class="jf-check"><input type="checkbox" value="আযান" />আযান</label>
+                    <label class="jf-check"><input type="checkbox" value="ইমামতি" />ইমামতি</label>
+                    <label class="jf-check"><input type="checkbox" value="জুমার খুতবা ও বয়ান" />জুমার খুতবা ও বয়ান</label>
+                    <label class="jf-check"><input type="checkbox" value="তারাবীহ পড়ানো" />তারাবীহ পড়ানো</label>
+                    <label class="jf-check"><input type="checkbox" value="বক্তৃতা ও উপস্থাপনা" />বক্তৃতা ও উপস্থাপনা</label>
+                    <label class="jf-check"><input type="checkbox" value="আরবিতে কথা বলা" />আরবিতে কথা বলা</label>
+                    <label class="jf-check"><input type="checkbox" value="নূরানী প্রশিক্ষণপ্রাপ্ত" />নূরানী প্রশিক্ষণপ্রাপ্ত</label>
+                    <label class="jf-check"><input type="checkbox" value="হুফফাজ ট্রেনিংপ্রাপ্ত" />হুফফাজ ট্রেনিংপ্রাপ্ত</label>
+                    <label class="jf-check"><input type="checkbox" value="শিশুদের গল্প বলা" />শিশুদের গল্প বলা</label>
+                    <label class="jf-check"><input type="checkbox" value="আর্ট ও কারুকাজ" />আর্ট ও কারুকাজ</label>
+                    <label class="jf-check"><input type="checkbox" value="খেলাধুলা ও শরীরচর্চা" />খেলাধুলা ও শরীরচর্চা</label>
+                    <label class="jf-check"><input type="checkbox" value="আরবি টাইপিং" />আরবি টাইপিং</label>
+                  </div>
+                </div>
                 <label class="rf-field">
                   <span>তিলাওয়াত ও তাজভীদ</span>
                   <select id="jb-tajweed" class="jf-level"></select>
@@ -411,6 +552,14 @@
                 <label class="rf-field rf-wide">
                   <span>প্রশিক্ষণ / কোর্স</span>
                   <textarea id="jb-training" rows="2" maxlength="500" placeholder="যেমন: শিক্ষক প্রশিক্ষণ, নূরানী প্রশিক্ষণ, তাজভীদ কোর্স …"></textarea>
+                </label>
+                <label class="rf-field rf-wide">
+                  <span>পুরস্কার / মেধাস্থান <small>(থাকলে)</small></span>
+                  <input id="jb-awards" maxlength="300" placeholder="যেমন: জেলা পর্যায়ে হিফজ প্রতিযোগিতায় ২য়" />
+                </label>
+                <label class="rf-field rf-wide">
+                  <span>আর কোনো যোগ্যতা থাকলে লিখুন</span>
+                  <input id="jb-extra-note" maxlength="300" />
                 </label>
               </div>
             </fieldset>
@@ -462,14 +611,37 @@
           <label class="rf-field"><span>প্রতিষ্ঠান</span><input data-k="institution" maxlength="150" /></label>
           <label class="rf-field"><span>বোর্ড/বিশ্ববিদ্যালয়</span><input data-k="board" maxlength="100" /></label>
           <label class="rf-field"><span>পাসের সাল</span><input data-k="year" inputmode="numeric" maxlength="10" /></label>
-          <label class="rf-field"><span>ফলাফল</span><input data-k="result" maxlength="40" placeholder="GPA / বিভাগ / মুমতায" /></label>
+          <label class="rf-field"><span>ফলাফল</span><input data-k="result" maxlength="40" placeholder="GPA / বিভাগ" /></label>
+          <button type="button" class="jf-remove" aria-label="এই সারি মুছুন">✕</button>
+        </div>
+      </template>
+      <template id="tpl-takhassus">
+        <div class="jf-row jf-row-5">
+          <label class="rf-field"
+            ><span>বিষয়</span
+            ><select data-k="subject">
+              <option value="">— বাছাই করুন —</option>
+              <option value="ইফতা (ফিকহ)">ইফতা (ফিকহ)</option>
+              <option value="আদব (আরবি সাহিত্য)">আদব (আরবি সাহিত্য)</option>
+              <option value="উলূমুল হাদীস">উলূমুল হাদীস</option>
+              <option value="তাফসীর / উলূমুল কুরআন">তাফসীর / উলূমুল কুরআন</option>
+              <option value="কিরাআত ও তাজভীদ">কিরাআত ও তাজভীদ</option>
+              <option value="দাওয়াহ ও ইরশাদ">দাওয়াহ ও ইরশাদ</option>
+              <option value="ইসলামী অর্থনীতি">ইসলামী অর্থনীতি</option>
+              <option value="other">অন্য বিষয় (নিজে লিখুন)</option>
+            </select></label
+          >
+          <label class="rf-field" hidden><span>বিষয়ের নাম</span><input data-k="other" maxlength="80" /></label>
+          <label class="rf-field"><span>প্রতিষ্ঠানের নাম</span><input data-k="institution" maxlength="150" /></label>
+          <label class="rf-field"><span>সাল</span><input data-k="year" inputmode="numeric" maxlength="10" /></label>
+          <label class="rf-field"><span>রেজাল্ট</span><select data-k="result" class="jf-result"></select></label>
           <button type="button" class="jf-remove" aria-label="এই সারি মুছুন">✕</button>
         </div>
       </template>
       <template id="tpl-experience">
         <div class="jf-row jf-row-5">
           <label class="rf-field"><span>প্রতিষ্ঠানের নাম</span><input data-k="institution" maxlength="150" /></label>
-          <label class="rf-field"><span>পদ</span><input data-k="post" maxlength="80" placeholder="যেমন: সহকারী শিক্ষক" /></label>
+          <label class="rf-field"><span>পদ</span><input data-k="post" maxlength="80" placeholder="যেমন: উস্তাদ, সহকারী শিক্ষক" /></label>
           <label class="rf-field"><span>বিষয়/শ্রেণি</span><input data-k="subjects" maxlength="150" /></label>
           <label class="rf-field"><span>কবে থেকে</span><input data-k="from" maxlength="20" placeholder="যেমন: ২০২২" /></label>
           <label class="rf-field"><span>কবে পর্যন্ত</span><input data-k="to" maxlength="20" placeholder="যেমন: ২০২৫" /></label>
@@ -493,9 +665,13 @@
         <option value="স্নাতক (অনার্স/পাস)"></option>
         <option value="কামিল"></option>
         <option value="স্নাতকোত্তর"></option>
-        <option value="দাওরায়ে হাদীস (তাকমীল)"></option>
-        <option value="হিফজুল কুরআন"></option>
-        <option value="নূরানী প্রশিক্ষণ"></option>
+      </datalist>
+      <datalist id="jb-boards">
+        <option value="বেফাকুল মাদারিসিল আরাবিয়া বাংলাদেশ"></option>
+        <option value="ইত্তেহাদুল মাদারিস"></option>
+        <option value="আযাদ দ্বীনী এদারা"></option>
+        <option value="তানযীমুল মাদারিস"></option>
+        <option value="জাতীয় দ্বীনি মাদরাসা শিক্ষা বোর্ড"></option>
       </datalist>
     </main>
 
@@ -596,6 +772,6 @@
 
     <script src="assets/js/main.js?v=217b203b" defer></script>
     <script src="assets/js/prayer-sky.js?v=a6ac022e" defer></script>
-    <script src="assets/js/jobs.js?v=c74e7f4d" defer></script>
+    <script src="assets/js/jobs.js?v=47149488" defer></script>
   </body>
 </html>

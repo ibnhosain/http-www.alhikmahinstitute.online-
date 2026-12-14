@@ -25,7 +25,17 @@
     ['fair', 'মোটামুটি'],
     ['weak', 'দুর্বল'],
   ];
-  var ROWS = { education: 2, experience: 1, references: 2 };
+  var ROWS = { takhassus: 1, education: 1, experience: 1, references: 2 };
+  // কওমি মাদরাসার ফলাফল — [জমা হওয়া লেখা, দেখানো লেখা]
+  var RESULTS = [
+    ['', '— বাছাই করুন —'],
+    ['মুমতায', 'মুমতায (স্টার)'],
+    ['জায়্যিদ জিদ্দান', 'জায়্যিদ জিদ্দান (১ম বিভাগ)'],
+    ['জায়্যিদ', 'জায়্যিদ (২য় বিভাগ)'],
+    ['মাকবুল', 'মাকবুল (৩য় বিভাগ)'],
+    ['ফল এখনো বের হয়নি', 'ফল এখনো বের হয়নি'],
+    ['পরীক্ষা দেওয়া হয়নি', 'পরীক্ষা দেওয়া হয়নি'],
+  ];
   var photo = null;
   var circulars = []; // চালু বিজ্ঞপ্তি (server থেকে)
   var chosen = null; // যে বিজ্ঞপ্তিতে আবেদন
@@ -167,15 +177,64 @@
     if (text && errBox.scrollIntoView) errBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
 
-  // দক্ষতার মাপকাঠি
-  each(form.querySelectorAll('.jf-level'), function (sel) {
-    each(LEVELS, function (l) {
-      var o = document.createElement('option');
-      o.value = l[0];
-      o.textContent = l[1];
-      sel.appendChild(o);
+  // দক্ষতার মাপকাঠি, কওমি ফলাফল
+  function fillOptions(list, options) {
+    each(list, function (sel) {
+      each(options, function (l) {
+        var o = document.createElement('option');
+        o.value = l[0];
+        o.textContent = l[1];
+        sel.appendChild(o);
+      });
     });
+  }
+  fillOptions(form.querySelectorAll('.jf-level'), LEVELS);
+  fillOptions(form.querySelectorAll('.jf-result'), RESULTS);
+
+  // ---------- শিক্ষাগত যোগ্যতা (Owner ২০২৬-১২-১৪) — যা বাছা হয় শুধু তার ঘর খোলে; বন্ধ ঘরের লেখা জমায় যায় না ----------
+  var edu = $('jb-edu');
+  function show(id, on) {
+    $(id).hidden = !on;
+  }
+  function syncEdu() {
+    var hz = val('jb-hafiz');
+    show('jb-hifz-paras-f', hz === 'partial');
+    show('jb-hifz-year-f', hz === 'yes');
+    show('jb-hifz-result-f', hz === 'yes');
+    show('jb-hifz-madrasa-f', hz === 'yes' || hz === 'partial');
+    // কিতাব: দাওরা শেষ হলে আগে উলয়ায় অংশ নিয়েছেন কিনা — হ্যাঁ হলে উলয়ার রেজাল্ট, না হলে মাদরাসার বার্ষিক পরীক্ষার
+    var jamat = val('jb-jamat');
+    var on = !!jamat && jamat !== 'none';
+    var dawra = jamat.indexOf('দাওরায়ে হাদীস') === 0;
+    var ulya = val('jb-ulya');
+    show('jb-jamat-other-f', jamat === 'other');
+    show('jb-kitab-madrasa-f', on);
+    show('jb-kitab-year-f', on);
+    show('jb-ulya-f', dawra);
+    show('jb-kitab-result-f', on && (!dawra || !!ulya));
+    show('jb-kitab-board-f', on && !dawra);
+    var label = 'বার্ষিক পরীক্ষার রেজাল্ট';
+    if (dawra) label = ulya === 'yes' ? 'আল-হাইআতুল উলয়ার রেজাল্ট' : 'মাদরাসার বার্ষিক পরীক্ষার রেজাল্ট';
+    $('jb-kitab-result-label').textContent = label;
+    show('jb-takhassus-box', val('jb-takhassus-done') === 'yes');
+    var g = $('jb-general');
+    show('jb-general-box', !!(g.value && g.options[g.selectedIndex].getAttribute('data-rows')));
+  }
+  edu.addEventListener('change', function (e) {
+    syncEdu();
+    if (e.target.getAttribute('data-k') === 'subject') syncOther(e.target.parentNode.parentNode);
   });
+  // তাখাসসুসের "অন্য বিষয়" বাছলে নাম লেখার ঘর
+  function syncOther(row) {
+    var other = row.querySelector('[data-k="other"]');
+    if (other) other.parentNode.hidden = row.querySelector('[data-k="subject"]').value !== 'other';
+  }
+  // শিক্ষার অংশের এখন বন্ধ থাকা ঘর কিনা
+  function closedField(node) {
+    if (!edu.contains(node)) return false;
+    for (; node !== edu; node = node.parentNode) if (node.hidden) return true;
+    return false;
+  }
 
   // সারি (শিক্ষা, অভিজ্ঞতা, রেফারেন্স) — <template> নকল
   function addRow(kind, values) {
@@ -183,6 +242,7 @@
     var box = $('jb-' + kind);
     if (!tpl || !box || !tpl.content) return;
     var row = tpl.content.firstElementChild.cloneNode(true);
+    fillOptions(row.querySelectorAll('.jf-result'), RESULTS);
     if (values) {
       each(row.querySelectorAll('[data-k]'), function (el) {
         var v = values[el.getAttribute('data-k')];
@@ -192,6 +252,7 @@
     }
     box.appendChild(row);
     syncCurrent(row);
+    syncOther(row);
   }
   function rowsOf(kind) {
     var out = [];
@@ -225,11 +286,13 @@
       var row = t.parentNode;
       var box = row.parentNode;
       if (box.children.length > 1) box.removeChild(row);
-      else
+      else {
         each(row.querySelectorAll('[data-k]'), function (el) {
           if (el.type === 'checkbox') el.checked = false;
           else el.value = '';
         });
+        syncOther(row);
+      }
       saveDraft();
     }
   });
@@ -589,6 +652,21 @@
     presentAddress: 'jb-present',
     permanentAddress: 'jb-permanent',
     hafiz: 'jb-hafiz',
+    hifzParas: 'jb-hifz-paras',
+    hifzYear: 'jb-hifz-year',
+    hifzResult: 'jb-hifz-result',
+    hifzMadrasa: 'jb-hifz-madrasa',
+    jamat: 'jb-jamat',
+    jamatOther: 'jb-jamat-other',
+    kitabMadrasa: 'jb-kitab-madrasa',
+    kitabYear: 'jb-kitab-year',
+    ulya: 'jb-ulya',
+    kitabResult: 'jb-kitab-result',
+    kitabBoard: 'jb-kitab-board',
+    takhassusDone: 'jb-takhassus-done',
+    generalHighest: 'jb-general',
+    awards: 'jb-awards',
+    extraNote: 'jb-extra-note',
     tajweed: 'jb-tajweed',
     arabic: 'jb-arabic',
     english: 'jb-english',
@@ -606,13 +684,15 @@
   }
   function collect() {
     var body = {};
-    for (var k in FIELDS) if (FIELDS.hasOwnProperty(k)) body[k] = val(FIELDS[k]) || null;
+    for (var k in FIELDS) if (FIELDS.hasOwnProperty(k)) body[k] = (!closedField($(FIELDS[k])) && val(FIELDS[k])) || null;
     if (same.checked) body.permanentAddress = body.presentAddress;
     body.salaryAgreed = fixed.length > 0; // নির্ধারিত বেতন দেখে জমা দিচ্ছেন — server-ও মেলায়
     body.circularId = chosen ? chosen.id : null;
     body.subjects = checked('jb-subjects');
     body.classes = checked('jb-classes');
-    body.education = rowsOf('education');
+    body.extras = checked('jb-extras');
+    body.education = $('jb-general-box').hidden ? [] : rowsOf('education');
+    body.takhassus = $('jb-takhassus-box').hidden ? [] : rowsOf('takhassus');
     body.experience = rowsOf('experience');
     body.references = rowsOf('references');
     body.declaration = $('jb-declare').checked;
@@ -649,7 +729,7 @@
       var n = Math.max(ROWS[kind], saved.length);
       for (var i = 0; i < n; i++) addRow(kind, saved[i]);
     }
-    if (!d) return;
+    if (!d) return syncEdu();
     for (var k in FIELDS) if (FIELDS.hasOwnProperty(k) && d[k]) $(FIELDS[k]).value = d[k];
     // বিজ্ঞপ্তি ও বিষয় — খসড়ার বিজ্ঞপ্তি এখনো চালু থাকলে তবেই
     if (d.circularId && circulars.length > 1) {
@@ -663,6 +743,10 @@
     each($('jb-classes').querySelectorAll('input'), function (el) {
       el.checked = (d.classes || []).indexOf(el.value) >= 0;
     });
+    each($('jb-extras').querySelectorAll('input'), function (el) {
+      el.checked = (d.extras || []).indexOf(el.value) >= 0;
+    });
+    syncEdu();
     same.checked = !!d.same;
     syncSame();
     // খসড়ার বেতন এইমাত্র বসল — নির্ধারিত বেতনের পদ বাছা থাকলে আবার আটকাও
@@ -895,11 +979,18 @@
     if (!body.fullName || body.fullName.length < 2) return showError('আপনার পূর্ণ নাম লিখুন।');
     if (!body.gender) return showError('পুরুষ / মহিলা বাছাই করুন।');
     if ((body.phone || '').replace(/[^0-9০-৯]/g, '').length < 10) return showError('মোবাইল নম্বর লিখুন — যেমন ০১৭১২৩৪৫৬৭৮।');
-    var hasExam = false;
-    each(body.education, function (r) {
-      if (r.exam) hasExam = true;
+    var chose = function (v) {
+      return !!v && v !== 'none' && v !== 'no';
+    };
+    if (!chose(body.hafiz) && !chose(body.jamat) && !chose(body.generalHighest))
+      return showError('শিক্ষাগত যোগ্যতায় হিফজ, কিতাব বিভাগ বা জেনারেল — অন্তত একটা বাছাই করে পূরণ করুন।');
+    if (body.jamat === 'other' && !body.jamatOther) return showError('কিতাব বিভাগে কোন জামাত পর্যন্ত পড়েছেন — জামাতের নাম লিখুন।');
+    if (!$('jb-ulya-f').hidden && !body.ulya) return showError('দাওরায়ে হাদীসে আল-হাইআতুল উলয়ার পরীক্ষায় অংশ নিয়েছেন কিনা বাছাই করুন।');
+    var hasTakhassus = false;
+    each(body.takhassus, function (r) {
+      if (r.subject && (r.subject !== 'other' || r.other)) hasTakhassus = true;
     });
-    if (!hasExam) return showError('শিক্ষাগত যোগ্যতায় অন্তত একটা পরীক্ষা/ডিগ্রি লিখুন।');
+    if (body.takhassusDone === 'yes' && !hasTakhassus) return showError('তাখাসসুসের বিষয় বাছাই করুন।');
     // তিলাওয়াতের ভিডিও ও আরবি হাতের লেখা — যে পদে লাগে
     body.videoLink = needs.video ? videoLink() : null;
     body.video = needs.video && video ? video.publicId : null;

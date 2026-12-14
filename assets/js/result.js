@@ -1,5 +1,5 @@
 /* পরীক্ষার ফলাফল (Owner-এর অনুরোধ ২০২৬-১১-৩০) — শ্রেণি + রোল + আইডি দিলে app-এর server থেকে (GET /api/public/results, login নেই)
-   শিক্ষার্থীর এ বছরের প্রকাশিত পরীক্ষার ফল, মার্কশিটের মতো; কোন পরীক্ষা তা ফর্মেই বাছাই (শ্রেণি বাছলে শুধু ঐ শ্রেণির পরীক্ষা), পরেও বদলানো যায়;
+   শিক্ষার্থীর প্রকাশিত পরীক্ষার ফল, মার্কশিটের মতো — একটার বেশি শিক্ষাবর্ষে ফল থাকলে ফর্মে শিক্ষাবর্ষও বাছাই (শ্রেণি ও রোল তখন ঐ বছরের); কোন পরীক্ষা তা ফর্মেই বাছাই (শ্রেণি বাছলে শুধু ঐ শ্রেণির পরীক্ষা), পরেও বদলানো যায়;
    "প্রিন্ট / PDF" — শুধু মার্কশিট ছাপে।
    লেখা সবসময় textContent দিয়ে (HTML হিসেবে নয়)। পুরনো ফোনের কথা মাথায় রেখে সাধারণ JavaScript। */
 (function () {
@@ -10,6 +10,10 @@
   var api = form.getAttribute('data-api');
   var sel = document.getElementById('rf-class');
   var examSel = document.getElementById('rf-exam');
+  var yearField = document.getElementById('rf-year-field');
+  var yearSel = document.getElementById('rf-year');
+  var yearHint = document.getElementById('rf-year-hint');
+  var years = []; // যে শিক্ষাবর্ষগুলোতে ফল প্রকাশ হয়েছে, নতুনটা আগে
   var exams = [];
   var roll = document.getElementById('rf-roll');
   var sid = document.getElementById('rf-id');
@@ -91,6 +95,20 @@
   }
   sel.addEventListener('change', fillExams);
 
+  // শিক্ষাবর্ষ বদলালে ঐ বছরের পরীক্ষা; আগের বছর হলে বলে দেওয়া — শ্রেণি ও রোল তখনকার (নতুন বছরে শ্রেণি-রোল বদলে যায়)
+  function pickYear() {
+    var year = years.filter(function (y) {
+      return y.id === yearSel.value;
+    })[0];
+    if (!year) return;
+    exams = year.exams || [];
+    fillExams();
+    if (!yearHint) return;
+    yearHint.textContent = bn(year.name) + ' শিক্ষাবর্ষে শিক্ষার্থী যে শ্রেণিতে ছিল, সেই শ্রেণি ও সেই বছরের রোল দিন।';
+    yearHint.hidden = year.isCurrent !== false;
+  }
+  if (yearSel) yearSel.addEventListener('change', pickYear);
+
   // শ্রেণি ও পরীক্ষার তালিকা
   get(api + '/options')
     .then(function (data) {
@@ -101,6 +119,17 @@
         sel.appendChild(o);
       });
       exams = data.exams || [];
+      years = data.years || [];
+      // নতুন শিক্ষাবর্ষ চালুর পরে প্রথম ফল না আসা পর্যন্ত শুধু আগের বছর থাকে — তখনও দেখানো, কারণ শ্রেণি-রোল আগেরটা লাগবে
+      if (yearSel && (years.length > 1 || (years[0] && years[0].isCurrent === false))) {
+        years.forEach(function (y) {
+          var o = el('option', null, bn(y.name));
+          o.value = y.id;
+          yearSel.appendChild(o);
+        });
+        yearField.hidden = false;
+        pickYear();
+      }
       fillExams();
     })
     .catch(function () {
@@ -120,6 +149,7 @@
     btn.firstChild.textContent = 'খোঁজা হচ্ছে… ';
     out.innerHTML = '';
     var url = api + '?classSectionId=' + encodeURIComponent(sel.value) + '&roll=' + encodeURIComponent(r) + '&studentId=' + encodeURIComponent(i);
+    if (yearSel && yearSel.value) url += '&yearId=' + encodeURIComponent(yearSel.value);
     get(url)
       .then(function (data) {
         if (!data.ok) return showError(data.error && data.error.message ? data.error.message : 'ফলাফল পাওয়া যায়নি।');
@@ -151,7 +181,7 @@
     if (!data.results.length) {
       var none = el('div', 'card rs-none');
       none.appendChild(el('h3', null, data.student.name));
-      none.appendChild(el('p', null, 'এ শিক্ষাবর্ষে এখনো কোনো পরীক্ষার ফল প্রকাশ হয়নি। ফল প্রকাশ হলে এখানেই দেখা যাবে।'));
+      none.appendChild(el('p', null, bn(data.student.year) + ' শিক্ষাবর্ষে এই শিক্ষার্থীর কোনো পরীক্ষার ফল প্রকাশ হয়নি। ফল প্রকাশ হলে এখানেই দেখা যাবে।'));
       out.appendChild(none);
       return;
     }

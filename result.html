@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>পরীক্ষার ফলাফল | আল হিকমাহ ইনস্টিটিউট, ত্রিশাল</title>
-    <meta name="description" content="আল হিকমাহ ইনস্টিটিউট, ত্রিশালের প্রকাশিত পরীক্ষার ফলাফল — শ্রেণি, রোল ও আইডি দিয়ে দেখুন ও প্রিন্ট করুন।" />
+    <meta name="description" content="আল হিকমাহ ইনস্টিটিউট, ত্রিশালের প্রকাশিত পরীক্ষার ফলাফল — শ্রেণি, রোল ও আইডি দিয়ে দেখুন ও প্রিন্ট করুন; আগের শিক্ষাবর্ষের ফলও।" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <link rel="canonical" href="https://www.alhikmahinstitute.online/result.html" />
     <meta name="author" content="আল হিকমাহ ইনস্টিটিউট, ত্রিশাল" />
@@ -16,7 +16,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="আল-হিকমাহ্ ইনস্টিটিউট" />
     <meta property="og:title" content="পরীক্ষার ফলাফল | আল হিকমাহ ইনস্টিটিউট, ত্রিশাল" />
-    <meta property="og:description" content="আল হিকমাহ ইনস্টিটিউট, ত্রিশালের প্রকাশিত পরীক্ষার ফলাফল — শ্রেণি, রোল ও আইডি দিয়ে দেখুন ও প্রিন্ট করুন।" />
+    <meta property="og:description" content="আল হিকমাহ ইনস্টিটিউট, ত্রিশালের প্রকাশিত পরীক্ষার ফলাফল — শ্রেণি, রোল ও আইডি দিয়ে দেখুন ও প্রিন্ট করুন; আগের শিক্ষাবর্ষের ফলও।" />
     <meta property="og:url" content="https://www.alhikmahinstitute.online/result.html" />
     <meta property="og:image" content="https://www.alhikmahinstitute.online/assets/img/og-image.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
@@ -26,7 +26,7 @@
     <meta property="og:locale" content="bn_BD" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="পরীক্ষার ফলাফল | আল হিকমাহ ইনস্টিটিউট, ত্রিশাল" />
-    <meta name="twitter:description" content="আল হিকমাহ ইনস্টিটিউট, ত্রিশালের প্রকাশিত পরীক্ষার ফলাফল — শ্রেণি, রোল ও আইডি দিয়ে দেখুন ও প্রিন্ট করুন।" />
+    <meta name="twitter:description" content="আল হিকমাহ ইনস্টিটিউট, ত্রিশালের প্রকাশিত পরীক্ষার ফলাফল — শ্রেণি, রোল ও আইডি দিয়ে দেখুন ও প্রিন্ট করুন; আগের শিক্ষাবর্ষের ফলও।" />
     <meta name="twitter:image" content="https://www.alhikmahinstitute.online/assets/img/og-image.jpg" />
 
     <!-- আইকন: ছোটগুলো লোগোর মাঝের চিহ্ন (ট্যাব ও Google-এর খোঁজের ফল), বড়গুলো পুরো লোগো (ফোনের হোম স্ক্রিন) — tools/make_icons.py -->
@@ -49,7 +49,7 @@
       href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400..800&text=%E0%A7%A6%E0%A7%A7%E0%A7%A8%E0%A7%A9%E0%A7%AA%E0%A7%AB%E0%A7%AC%E0%A7%AD%E0%A7%AE%E0%A7%AF&display=swap"
     />
     <link rel="preload" href="assets/fonts/solaimanlipi.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/css/style.css?v=17a459b0" />
+    <link rel="stylesheet" href="assets/css/style.css?v=ec61649a" />
     <link rel="stylesheet" href="assets/css/prayer-sky.css?v=001d3eac" />
     <script type="application/ld+json">
 {
@@ -146,6 +146,11 @@
           <form class="card result-form" id="result-form" data-api="https://al-hikmah-api.onrender.com/api/public/results" novalidate>
             <h2><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-award" /></svg>ফলাফল খুঁজুন</h2>
             <div class="rf-grid">
+              <!-- একটার বেশি শিক্ষাবর্ষে ফল থাকলে, বা শুধু আগের বছরের ফল থাকলে তবেই দেখায় (assets/js/result.js) -->
+              <label class="rf-field rf-year" id="rf-year-field" hidden>
+                <span>শিক্ষাবর্ষ</span>
+                <select id="rf-year"></select>
+              </label>
               <label class="rf-field">
                 <span>শ্রেণি</span>
                 <select id="rf-class" required>
@@ -167,6 +172,7 @@
                 <input id="rf-id" autocomplete="off" maxlength="30" placeholder="যেমন: AH-2025-0047" required />
               </label>
             </div>
+            <p class="rf-hint rf-year-hint" id="rf-year-hint" hidden></p>
             <p class="rf-hint">আইডি শিক্ষার্থীর আইডি কার্ড ও অ্যাপের লগইন কাগজে লেখা আছে — হাইফেন ছাড়া (20250047) লিখলেও চলবে।</p>
             <button class="btn btn-gold" type="submit" id="rf-submit">
               ফলাফল দেখুন <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-arrow" /></svg>
@@ -180,7 +186,7 @@
           <section class="result-stats" id="result-stats" data-api="https://al-hikmah-api.onrender.com/api/public" aria-labelledby="rsx-title" hidden>
             <div class="rsx-head">
               <div>
-                <h2 id="rsx-title">এ বছরের পরীক্ষায় আমাদের সাফল্য</h2>
+                <h2 id="rsx-title">পরীক্ষায় আমাদের সাফল্য</h2>
                 <p>সব শ্রেণি মিলিয়ে — অ্যাপ থেকে সরাসরি।</p>
               </div>
               <div class="rsx-pick" id="rsx-pick"></div>
@@ -288,7 +294,7 @@
 
     <script src="assets/js/main.js?v=217b203b" defer></script>
     <script src="assets/js/prayer-sky.js?v=a6ac022e" defer></script>
-    <script src="assets/js/result.js?v=1662c46b" defer></script>
-    <script src="assets/js/live.js?v=51024f85" defer></script>
+    <script src="assets/js/result.js?v=fac9e572" defer></script>
+    <script src="assets/js/live.js?v=f1ac9b0f" defer></script>
   </body>
 </html>

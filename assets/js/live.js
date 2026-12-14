@@ -173,7 +173,7 @@
       });
       if (others.length) {
         var box = el('div', 'live-others');
-        box.appendChild(el('span', 'live-card-kicker', 'এ বছরের অন্য পরীক্ষায় A+'));
+        box.appendChild(el('span', 'live-card-kicker', yearText(r) + ' অন্য পরীক্ষায় A+'));
         var ul = el('ul');
         others.slice(0, 4).forEach(function (x) {
           var li = el('li');
@@ -443,9 +443,15 @@
     return true;
   }
 
+  // নতুন শিক্ষাবর্ষ চালুর পরে প্রথম ফল না আসা পর্যন্ত আগের বছরের সাফল্যই দেখায় — তখন "এ বছরের" নয়, বছরের নাম
+  function yearText(r) {
+    return r && r.currentYear === false && r.yearName ? bn(r.yearName) + ' শিক্ষাবর্ষের' : 'এ বছরের';
+  }
+
   // ফলাফল পাতার "এ বছরের সাফল্য" — পরীক্ষা বাছাই করে
   function renderResultStats(stats) {
     if (!stats.results || !stats.results.length) return;
+    document.getElementById('rsx-title').textContent = yearText(stats.results[0]) + ' পরীক্ষায় আমাদের সাফল্য';
     var pickWrap = document.getElementById('rsx-pick');
     var body = document.getElementById('rsx-body');
     var sel = el('select');

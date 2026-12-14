@@ -3734,6 +3734,24 @@ ul {
   font-size: 0.92rem;
 }
 
+/* শিক্ষাবর্ষ বাছাই — একটার বেশি বছরে ফল প্রকাশ হলে */
+.rf-year {
+  grid-column: 1 / -1;
+}
+
+.rf-year[hidden],
+.rf-year-hint[hidden] {
+  display: none;
+}
+
+.rf-year-hint {
+  padding: 10px 14px;
+  border-left: 4px solid var(--gold-500);
+  border-radius: var(--r-sm);
+  background: rgba(212, 165, 55, 0.12);
+  color: var(--ink);
+}
+
 .result-form .btn {
   justify-self: start;
 }
@@ -3762,6 +3780,7 @@ ul {
   align-items: flex-end;
   justify-content: space-between;
   gap: 12px;
+  margin-bottom: 14px;
 }
 
 .rs-pick {
@@ -4005,6 +4024,22 @@ ul {
   .rs-table th,
   .rs-table td {
     padding: 6px 6px;
+  }
+}
+
+/* ফোনে CT/MT-সহ ৯ কলামের ছকও যেন পুরোটা আঁটে ("গ্রেড" কাটা পড়ত) */
+@media screen and (max-width: 480px) {
+  .rs-table {
+    font-size: 0.8rem;
+  }
+
+  .rs-table th,
+  .rs-table td {
+    padding: 7px 3px;
+  }
+
+  .rs-table th {
+    font-size: 0.74rem;
   }
 }
 
@@ -4512,7 +4547,16 @@ ul {
   gap: 14px;
 }
 
+.rsx-head > div {
+  min-width: 0;
+}
+
+.rsx-pick {
+  max-width: 100%;
+}
+
 .rsx-pick select {
+  width: 100%;
   max-width: 100%;
   min-height: 46px;
   padding: 8px 12px;

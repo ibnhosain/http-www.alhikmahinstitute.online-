@@ -362,13 +362,10 @@
   // ভিডিও বড়, তাই server দিয়ে নয়: server থেকে একটা সই (video-ticket) নিয়ে ব্রাউজার সরাসরি Cloudinary-তে পাঠায়, বাছাই করার সাথে সাথেই —
   // জমার সময় শুধু নামটা যায়। হাতের লেখার ছবি ফোনেই ছোট করে (লম্বা দিক ১৬০০px) জমার সাথে যায়।
   var MAX_VIDEO = 100 * 1024 * 1024; // ফ্রি Cloudinary-র সীমা
-  var MAX_HAND = 3;
-  var needs = { video: false, handwriting: false };
+  var needs = { video: false, handwriting: false, certificate: false };
   var video = null; // { publicId } — Cloudinary-তে পৌঁছে গেছে
   var videoXhr = null; // এখন যাচ্ছে
-  var hand = []; // ছোট করা ছবি (data URL)
   var videoNote = $('jb-video-note');
-  var handNote = $('jb-hand-note');
 
   function note(box, text, kind) {
     box.textContent = text || '';
@@ -377,16 +374,22 @@
 
   function syncSamples() {
     var picked = checked('jb-subjects');
-    needs = { video: false, handwriting: false };
+    needs = { video: false, handwriting: false, certificate: false };
     if (chosen)
       each(chosen.posts, function (p) {
         if (picked.indexOf(p.subject) < 0) return;
         if (p.needsVideo) needs.video = true;
         if (p.needsHandwriting) needs.handwriting = true;
+        if (p.needsCertificate) needs.certificate = true;
       });
     $('jb-video-part').hidden = !needs.video;
     $('jb-hand-part').hidden = !needs.handwriting;
     $('jb-samples').hidden = !needs.video && !needs.handwriting;
+    // সনদের ছবি সবসময় দেওয়া যায়; app থেকে বাধ্যতামূলক করলে এখানেও তাই লেখা থাকে
+    $('jb-cert-opt').textContent = needs.certificate ? '*' : '(ঐচ্ছিক)';
+    $('jb-cert-hint').textContent = needs.certificate
+      ? 'এই পদে সনদ বা মার্কশিটের ছবি লাগবে — সর্বশেষ সনদটা আগে, সর্বোচ্চ ৪টা। লেখা যেন স্পষ্ট পড়া যায়।'
+      : 'সনদ, মার্কশিট বা প্রশংসাপত্র হাতের কাছে থাকলে ছবি তুলে দিন — সর্বোচ্চ ৪টা। না থাকলে পরে দেখালেও চলবে।';
     syncSalary(picked);
   }
 
@@ -577,53 +580,61 @@
     reader.readAsDataURL(file);
   }
 
-  function renderHand() {
-    var list = $('jb-hand-list');
-    list.innerHTML = '';
-    each(hand, function (data, i) {
-      var item = list.appendChild(el('div', 'jf-hand-item'));
-      var img = item.appendChild(el('img'));
-      img.src = data;
-      img.alt = 'হাতের লেখা ' + toBn(i + 1);
-      var rm = item.appendChild(el('button', '', '✕'));
-      rm.type = 'button';
-      rm.setAttribute('aria-label', 'এই ছবি বাদ দিন');
-      rm.addEventListener('click', function () {
-        hand.splice(i, 1);
-        renderHand();
-        note(handNote, '');
+  // কয়েকটা ছবি বাছাই, ছোট করা, দেখানো ও বাদ দেওয়া — আরবি হাতের লেখা ও সনদ দুটোতেই (id = 'jb-hand' | 'jb-cert')
+  function imagePicker(id, max, alt) {
+    var images = []; // ছোট করা ছবি (data URL)
+    var noteBox = $(id + '-note');
+    function render() {
+      var list = $(id + '-list');
+      list.innerHTML = '';
+      each(images, function (data, i) {
+        var item = list.appendChild(el('div', 'jf-hand-item'));
+        var img = item.appendChild(el('img'));
+        img.src = data;
+        img.alt = alt + ' ' + toBn(i + 1);
+        var rm = item.appendChild(el('button', '', '✕'));
+        rm.type = 'button';
+        rm.setAttribute('aria-label', 'এই ছবি বাদ দিন');
+        rm.addEventListener('click', function () {
+          images.splice(i, 1);
+          render();
+          note(noteBox, '');
+        });
+      });
+    }
+    $(id).addEventListener('change', function () {
+      var input = this;
+      var files = [];
+      each(input.files || [], function (f) {
+        files.push(f);
+      });
+      input.value = ''; // একই ছবি আবার বাছলেও যেন change আসে
+      var room = max - images.length;
+      var most = 'বড়জোর ' + toBn(max) + 'টা ছবি';
+      if (!files.length) return;
+      if (room <= 0) return note(noteBox, most + ' — আগে একটা বাদ দিন (✕)।', 'bad');
+      var take = files.slice(0, room);
+      var bad = 0;
+      var left = take.length;
+      note(noteBox, 'ছবি তৈরি হচ্ছে…');
+      each(take, function (file) {
+        var finish = function (data) {
+          if (data) images.push(data);
+          else bad++;
+          if (--left) return;
+          render();
+          if (bad) note(noteBox, toBn(bad) + 'টা ছবি খোলা যায়নি — অন্য ছবি দিন।', 'bad');
+          else if (files.length > take.length) note(noteBox, most + ' নেওয়া হলো।', 'bad');
+          else note(noteBox, '✓ ' + toBn(images.length) + 'টা ছবি নেওয়া হয়েছে।', 'ok');
+        };
+        if (!/^image\//.test(file.type)) finish(null);
+        else shrinkImage(file, 1600, 900000, finish);
       });
     });
+    return images;
   }
-
-  $('jb-hand').addEventListener('change', function () {
-    var input = this;
-    var files = [];
-    each(input.files || [], function (f) {
-      files.push(f);
-    });
-    input.value = ''; // একই ছবি আবার বাছলেও যেন change আসে
-    var room = MAX_HAND - hand.length;
-    if (!files.length) return;
-    if (room <= 0) return note(handNote, 'বড়জোর ৩টা ছবি — আগে একটা বাদ দিন (✕)।', 'bad');
-    var take = files.slice(0, room);
-    var bad = 0;
-    var left = take.length;
-    note(handNote, 'ছবি তৈরি হচ্ছে…');
-    each(take, function (file) {
-      var finish = function (data) {
-        if (data) hand.push(data);
-        else bad++;
-        if (--left) return;
-        renderHand();
-        if (bad) note(handNote, toBn(bad) + 'টা ছবি খোলা যায়নি — অন্য ছবি দিন।', 'bad');
-        else if (files.length > take.length) note(handNote, 'বড়জোর ৩টা ছবি নেওয়া হলো।', 'bad');
-        else note(handNote, '✓ ' + toBn(hand.length) + 'টা ছবি নেওয়া হয়েছে।', 'ok');
-      };
-      if (!/^image\//.test(file.type)) finish(null);
-      else shrinkImage(file, 1600, 900000, finish);
-    });
-  });
+  var hand = imagePicker('jb-hand', 3, 'হাতের লেখা');
+  var certs = imagePicker('jb-cert', 4, 'সনদ');
 
   // ভিডিওর লিংক — "youtu.be/…" লিখলেও https:// বসে
   function videoLink() {
@@ -995,9 +1006,11 @@
     body.videoLink = needs.video ? videoLink() : null;
     body.video = needs.video && video ? video.publicId : null;
     body.handwriting = needs.handwriting ? hand : [];
+    body.certificates = certs;
     if (needs.video && videoXhr) return showError('তিলাওয়াতের ভিডিও এখনো যাচ্ছে — শেষ হওয়া পর্যন্ত একটু অপেক্ষা করুন।');
     if (needs.video && !body.video && !body.videoLink) return showError('তিলাওয়াতের ভিডিও দিন — ভিডিও বাছাই করুন, বা ভিডিওর লিংক দিন।');
     if (needs.handwriting && !hand.length) return showError('আরবি হাতের লেখার ছবি দিন — কাগজে লিখে ছবি তুলে দিন।');
+    if (needs.certificate && !certs.length) return showError('সনদ বা মার্কশিটের ছবি দিন — শিক্ষাগত যোগ্যতার নিচে।');
     if (!body.declaration) return showError('শেষের ঘোষণায় টিক দিন।');
     body.photo = photo;
     body.website = val('jb-website');

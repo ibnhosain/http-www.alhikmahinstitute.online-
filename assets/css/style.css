@@ -4981,6 +4981,12 @@ ul {
   font-size: 0.95rem;
 }
 
+.jf-edu .jf-opt {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
 .jf-edu .jf-row {
   background: var(--surface);
 }

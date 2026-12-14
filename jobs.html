@@ -49,7 +49,7 @@
       href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400..800&text=%E0%A7%A6%E0%A7%A7%E0%A7%A8%E0%A7%A9%E0%A7%AA%E0%A7%AB%E0%A7%AC%E0%A7%AD%E0%A7%AE%E0%A7%AF&display=swap"
     />
     <link rel="preload" href="assets/fonts/solaimanlipi.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/css/style.css?v=57b051a6" />
+    <link rel="stylesheet" href="assets/css/style.css?v=a2b21699" />
     <link rel="stylesheet" href="assets/css/prayer-sky.css?v=001d3eac" />
     <script type="application/ld+json">
 {
@@ -498,6 +498,18 @@
                   <button type="button" class="jf-add" data-add="education">+ আরেকটি পরীক্ষা যোগ করুন</button>
                 </div>
               </div>
+
+              <!-- সনদের ছবি — ঐচ্ছিক; app-এর বিজ্ঞপ্তিতে বাধ্যতামূলক করলে (needsCertificate) লেখা বদলায় (jobs.js) -->
+              <div class="jf-edu" id="jb-cert-part">
+                <h3><span>ঙ</span>সনদ / মার্কশিটের ছবি <small class="jf-opt" id="jb-cert-opt">(ঐচ্ছিক)</small></h3>
+                <p class="jf-small" id="jb-cert-hint">সনদ, মার্কশিট বা প্রশংসাপত্র হাতের কাছে থাকলে ছবি তুলে দিন — সর্বোচ্চ ৪টা। না থাকলে পরে দেখালেও চলবে।</p>
+                <label class="rf-field">
+                  <span>ছবি বাছাই করুন</span>
+                  <input id="jb-cert" type="file" accept="image/*" multiple />
+                </label>
+                <div class="jf-hand-list" id="jb-cert-list"></div>
+                <small class="jf-small jf-sample-note" id="jb-cert-note"></small>
+              </div>
             </fieldset>
 
             <fieldset class="jf-part">
@@ -772,6 +784,6 @@
 
     <script src="assets/js/main.js?v=217b203b" defer></script>
     <script src="assets/js/prayer-sky.js?v=a6ac022e" defer></script>
-    <script src="assets/js/jobs.js?v=47149488" defer></script>
+    <script src="assets/js/jobs.js?v=c0892781" defer></script>
   </body>
 </html>

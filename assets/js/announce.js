@@ -3,7 +3,8 @@
    বোতামে চাপ দিলে সরাসরি ঐ পাতায়। কী দেখাবে ও কয় সেকেন্ড — app-এর "ওয়েবসাইট" পাতা (GET /api/public/popup, server-এর memory থেকে)।
    একবার ঢোকায় একবারই (sessionStorage) — পাতা বদলালে আবার নয়; নতুন কিছু এলে আবার। যে পাতায় আছেন সেটারই খবর দেখায় না। ফর্ম লেখা শুরু
    করলে বা নেট এত ধীর যে ১০ সেকেন্ড পার — দেখায় না (পড়ার মাঝখানে আসা বিরক্তিকর)। ঠিকানায় ?popup=1 দিলে সবসময় দেখায় (app থেকে পরীক্ষা)।
-   লেখা সবসময় textContent-এ। পুরনো ফোনের জন্য সাধারণ JavaScript। */
+   লেখা সবসময় textContent-এ। পুরনো ফোনের জন্য সাধারণ JavaScript।
+   ২০২৬-১২-১৫ থেকে "ভর্তি চলছে" (kind admission → apply.html); `data-no-popup` দেওয়া পাতায় পপ-আপ নেই। */
 (function () {
   'use strict';
   var me = document.currentScript;
@@ -15,8 +16,11 @@
   var force = /[?&]popup=1\b/.test(location.search);
   var page = location.pathname.split('/').pop() || 'index.html';
   if (page.indexOf('.') < 0) page += '.html';
+  // ফরমের পাতা (apply.html — শেয়ার করা লিংকে লোকে ফরম পূরণ করতেই আসেন): পপ-আপ ফরম ঢেকে দেবে না
+  if (!force && document.querySelector('[data-no-popup]')) return;
 
   var KINDS = {
+    admission: { tag: 'ভর্তি চলছে', icon: 'i-cap', button: 'ফরম পূরণ করুন' },
     job: { tag: 'শিক্ষক নিয়োগ চলছে', icon: 'i-users', button: 'বিস্তারিত ও আবেদন' },
     notice: { tag: 'নতুন নোটিশ', icon: 'i-bell', button: 'পুরো নোটিশ পড়ুন' },
     result: { tag: 'ফলাফল প্রকাশিত', icon: 'i-award', button: 'ফলাফল দেখুন' },

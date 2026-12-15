@@ -4809,6 +4809,742 @@ ul {
 }
 
 
+/* ---------- ভর্তি ইচ্ছুক শিক্ষার্থীর তথ্য ফরম (apply.html, assets/js/admission.js — Owner-এর অনুরোধ ২০২৬-১২-১৫) ----------
+   বাছাইগুলো চাপ দেওয়ার "চিপ" (radio), ডানে যোগাযোগ-শেয়ার-কাগজের ফরম; ফোনে সব এক কলামে, ফর্ম আগে */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.apply-hero .wrap {
+  padding-bottom: 96px;
+}
+
+.apply-hero p {
+  max-width: 640px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.apply-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.apply-trust li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.92);
+  font-weight: 600;
+}
+
+.apply-trust .icon {
+  width: 20px;
+  height: 20px;
+  color: var(--gold-400);
+}
+
+.apply-zone {
+  padding-top: 0;
+}
+
+.apply-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+  margin-top: -64px;
+  position: relative;
+  z-index: 1;
+}
+
+@media (min-width: 980px) {
+  .apply-layout {
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .apply-side {
+    position: sticky;
+    top: 110px;
+  }
+}
+
+.apply-main {
+  min-width: 0;
+}
+
+.apply-form.card {
+  display: grid;
+  gap: 18px;
+  padding: 0 0 26px;
+  overflow: hidden;
+  border: 0;
+  box-shadow: var(--shadow-3);
+}
+
+.apply-form.card:hover {
+  transform: none;
+}
+
+.apply-form > *:not(.apply-head):not(.apply-progress):not(.ap-trap) {
+  margin-inline: 26px;
+}
+
+.apply-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 26px;
+  color: #fff;
+  background:
+    radial-gradient(420px 160px at 100% 0%, rgba(42, 155, 216, 0.28), transparent 70%),
+    linear-gradient(135deg, var(--royal-800), var(--royal-950));
+}
+
+.apply-head img {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 3px var(--gold-500);
+}
+
+.apply-head div {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.apply-head strong {
+  font-family: var(--font-head);
+  font-size: 1.2rem;
+}
+
+.apply-head div span {
+  color: var(--gold-400);
+  font-size: 0.95rem;
+}
+
+.apply-year {
+  flex: none;
+  padding: 6px 14px;
+  border: 1.5px solid var(--gold-500);
+  border-radius: 999px;
+  color: var(--gold-400);
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.apply-progress {
+  height: 5px;
+  margin-top: -18px;
+  background: var(--gold-100);
+}
+
+.apply-progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold-500), var(--gold-400));
+  transition: width 300ms ease;
+}
+
+.apply-req {
+  margin-bottom: -4px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.apply-req b {
+  color: var(--red-600);
+}
+
+.apply-part {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  margin: 0;
+  padding: 0 0 20px;
+  border: 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.apply-part:last-of-type {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.apply-part legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 0;
+  color: var(--royal-900);
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.apply-part legend small {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+
+.apply-no {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-400), var(--gold-600));
+  color: var(--royal-950);
+  font-size: 1rem;
+}
+
+.apply-q {
+  display: grid;
+  gap: 8px;
+}
+
+.apply-q-label {
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.ap-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ap-chips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+}
+
+.ap-chips-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+@media (min-width: 520px) {
+  .ap-chips-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ap-chip {
+  position: relative;
+  display: flex;
+}
+
+.ap-chip input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.ap-chip > span {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 46px;
+  padding: 8px 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  text-align: center;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.ap-chip:hover > span {
+  border-color: var(--gold-500);
+}
+
+.ap-chip input:checked + span {
+  border-color: var(--royal-800);
+  background: var(--royal-800);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(20, 31, 99, 0.25);
+}
+
+.ap-chip input:checked + span::before {
+  content: '✓';
+  color: var(--gold-400);
+  font-weight: 800;
+}
+
+.ap-chip input:focus-visible + span {
+  outline: 3px solid rgba(212, 165, 55, 0.6);
+  outline-offset: 2px;
+}
+
+.ap-chip-card > span {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  align-items: center;
+  justify-items: start;
+  column-gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  text-align: left;
+}
+
+.ap-chip-card .icon {
+  grid-row: span 2;
+  width: 30px;
+  height: 30px;
+  padding: 7px;
+  box-sizing: content-box;
+  border-radius: 50%;
+  background: var(--gold-100);
+  color: var(--gold-600);
+}
+
+.ap-chip-card b {
+  font-size: 1.02rem;
+}
+
+.ap-chip-card small {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+
+.ap-chip-card input:checked + span::before {
+  content: none;
+}
+
+.ap-chip-card input:checked + span .icon {
+  background: var(--gold-500);
+  color: var(--royal-950);
+}
+
+.ap-chip-card input:checked + span small {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.apply-submit {
+  min-height: 58px;
+  font-size: 1.15rem;
+}
+
+.apply-privacy {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: -6px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.apply-privacy .icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  color: var(--green-600);
+}
+
+/* জমা হলে */
+.apply-done.card {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 36px 26px;
+  border-top: 5px solid var(--green-600);
+  box-shadow: var(--shadow-3);
+  text-align: center;
+}
+
+.apply-done-mark {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: var(--green-100);
+  animation: apply-pop 520ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+.apply-done-mark .icon {
+  width: 52px;
+  height: 52px;
+  color: var(--green-600);
+}
+
+@keyframes apply-pop {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+}
+
+.apply-summary {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 14px;
+  width: 100%;
+  max-width: 460px;
+  margin: 4px 0;
+  padding: 14px 18px;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  text-align: left;
+}
+
+.apply-summary dt {
+  color: var(--muted);
+}
+
+.apply-summary dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.apply-next {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  max-width: 460px;
+  margin: 6px 0 4px;
+  padding: 0;
+  list-style: none;
+  counter-reset: next;
+  text-align: left;
+}
+
+.apply-next li {
+  position: relative;
+  display: block;
+  padding-left: 40px;
+  color: var(--ink-2);
+  counter-increment: next;
+}
+
+.apply-next li::before {
+  content: counter(next);
+  position: absolute;
+  margin: 0;
+  transform: none;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--royal-800);
+  color: var(--gold-400);
+  font-weight: 700;
+}
+
+.apply-next b {
+  color: var(--royal-900);
+}
+
+.apply-done-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+/* ডানের বাক্স */
+.apply-side {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.apply-box.card {
+  display: grid;
+  gap: 12px;
+  padding: 22px;
+}
+
+.apply-box.card:hover {
+  transform: none;
+}
+
+.apply-box h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--royal-900);
+  font-size: 1.12rem;
+}
+
+.apply-box h2 .icon {
+  width: 22px;
+  height: 22px;
+  color: var(--gold-600);
+}
+
+.apply-box p {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+.apply-box-dark.card {
+  color: #fff;
+  border: 0;
+  background:
+    radial-gradient(360px 180px at 100% 0%, rgba(42, 155, 216, 0.25), transparent 70%),
+    linear-gradient(150deg, var(--royal-800), var(--royal-950));
+}
+
+.apply-box-dark h2 {
+  color: #fff;
+}
+
+.apply-contact {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid rgba(230, 192, 104, 0.35);
+  border-radius: var(--r-md);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  text-decoration: none;
+  transition: background 160ms ease;
+}
+
+.apply-contact:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.apply-contact .icon {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: var(--gold-500);
+  color: var(--royal-950);
+}
+
+.apply-contact.is-wa .icon {
+  background: #25d366;
+  color: #fff;
+}
+
+.apply-contact span {
+  display: grid;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.9rem;
+}
+
+.apply-contact b {
+  color: #fff;
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+}
+
+.apply-box-dark .apply-addr {
+  display: flex;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.9rem;
+}
+
+.apply-addr .icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  color: var(--gold-400);
+}
+
+.apply-link {
+  display: flex;
+  gap: 8px;
+}
+
+.apply-link input {
+  flex: 1;
+  min-width: 0;
+  min-height: 46px;
+  padding: 8px 12px;
+  border: 1.5px dashed var(--gold-500);
+  border-radius: var(--r-sm);
+  background: var(--gold-100);
+  color: var(--royal-900);
+  font: inherit;
+  font-weight: 600;
+}
+
+.apply-link .btn {
+  min-height: 46px;
+  padding: 8px 18px;
+}
+
+.apply-share-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.apply-share {
+  display: inline-flex;
+  flex: 1 1 130px;
+  white-space: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: var(--royal-800);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.apply-share .icon {
+  width: 20px;
+  height: 20px;
+}
+
+.apply-share.is-wa {
+  background: #1fae55;
+}
+
+.apply-share.is-fb {
+  background: #1877f2;
+}
+
+.apply-share[hidden] {
+  display: none;
+}
+
+.apply-copied {
+  min-height: 1.2em;
+  color: var(--green-600) !important;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.apply-pdf {
+  justify-self: start;
+}
+
+@media (max-width: 560px) {
+  .apply-form > *:not(.apply-head):not(.apply-progress):not(.ap-trap) {
+    margin-inline: 18px;
+  }
+
+  .apply-head {
+    padding: 16px 18px;
+  }
+
+  .apply-head img {
+    width: 46px;
+    height: 46px;
+  }
+
+  .apply-year {
+    display: none;
+  }
+
+  .ap-chips-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .apply-form .rf-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apply-done-mark {
+    animation: none;
+  }
+
+  .ap-chip > span,
+  .apply-progress span {
+    transition: none;
+  }
+}
+
+/* ভর্তি পাতার "অনলাইনে ফরম" অংশ — ফরম এখন আলাদা পাতায় (apply.html) */
+.apply-cta {
+  display: grid;
+  gap: 18px;
+  align-items: center;
+  padding: 30px;
+  color: #fff;
+  border: 0;
+  background:
+    radial-gradient(500px 220px at 100% 0%, rgba(42, 155, 216, 0.28), transparent 70%),
+    linear-gradient(140deg, var(--royal-800), var(--royal-950));
+  box-shadow: var(--shadow-3);
+}
+
+@media (min-width: 820px) {
+  .apply-cta {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+.apply-cta h2 {
+  margin: 0 0 6px;
+  color: #fff;
+}
+
+.apply-cta p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.apply-cta .apply-trust {
+  display: flex;
+  margin-top: 12px;
+  color: inherit;
+}
+
+.apply-cta .apply-trust li::before {
+  content: none;
+}
+
+.apply-cta-btns {
+  display: grid;
+  gap: 10px;
+}
+
 /* ---------- শিক্ষক নিয়োগ আবেদন (jobs.html, assets/js/jobs.js — Owner-এর অনুরোধ ২০২৬-১২-০৭) — ভর্তির ফর্মের ঘরগুলোই, সাথে ভাগ ও সারি ---------- */
 .job-form {
   gap: 18px;

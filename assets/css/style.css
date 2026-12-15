@@ -5277,6 +5277,160 @@ ul {
   margin-top: 6px;
 }
 
+/* জমা হলে ইসলামি সুরে ধন্যবাদ — মাথায় নীল-সোনালি পট্টিতে "জাযাকুমুল্লাহু খাইরান", নিচে দোয়া ও হাদিস, আরবি ও বাংলা অর্থ
+   (ভর্তির ফরম ও নিয়োগের আবেদন — Owner-এর অনুরোধ ২০২৬-১২-১৫) */
+.apply-done.thanks {
+  overflow: hidden;
+  padding-top: 0;
+  border-top: 0;
+  /* জমার পরে এখানে নামানো হয় — উপরের আটকে থাকা মেনুর নিচে যেন ✓ ঢাকা না পড়ে */
+  scroll-margin-top: 110px;
+}
+
+.thanks-head {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  width: calc(100% + 52px);
+  margin: 0 -26px 10px;
+  padding: 30px 20px 26px;
+  color: #fff;
+  background: linear-gradient(140deg, var(--royal-950), var(--royal-800) 55%, var(--royal-950));
+  border-bottom: 4px solid var(--gold-500);
+}
+
+.thanks-head .pattern {
+  opacity: 0.14;
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+
+.thanks-head .apply-done-mark {
+  width: 74px;
+  height: 74px;
+  border: 2px solid var(--gold-400);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.thanks-head .apply-done-mark .icon {
+  width: 44px;
+  height: 44px;
+  color: var(--gold-400);
+}
+
+.thanks-ar {
+  margin: 6px 0 0;
+  font-size: clamp(2.1rem, 8vw, 3rem);
+  line-height: 1.6;
+  color: var(--gold-400);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+}
+
+.thanks-mean {
+  margin: 0;
+  font-family: var(--font-quote);
+  font-size: clamp(1.05rem, 3.6vw, 1.25rem);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.thanks-no {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: 10px 22px;
+  border: 1.5px dashed var(--gold-500);
+  border-radius: var(--r-md);
+  background: var(--gold-100);
+  color: var(--ink-2);
+}
+
+.thanks-no b {
+  font-size: 1.5rem;
+  color: var(--royal-900);
+}
+
+.thanks-no span {
+  font-size: 0.88rem;
+}
+
+.thanks-verse {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  margin: 8px 0 0;
+  padding: 20px 20px 16px;
+  border-radius: var(--r-md);
+  color: #fff;
+  background: linear-gradient(140deg, var(--royal-900), var(--royal-700));
+  box-shadow: var(--shadow-2);
+}
+
+.thanks-verse figcaption {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--gold-500);
+  color: var(--royal-950);
+  font-family: var(--font-head);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.thanks-verse .ar {
+  margin: 0 0 8px;
+  font-size: clamp(1.45rem, 5.4vw, 1.9rem);
+  line-height: 1.85;
+  color: var(--gold-400);
+}
+
+.thanks-verse-mean {
+  margin: 0 0 6px;
+  font-family: var(--font-quote);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.thanks-verse cite {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.88rem;
+  font-style: normal;
+}
+
+.thanks-verse.is-light {
+  color: var(--ink);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+
+.thanks-verse.is-light .ar {
+  color: var(--royal-800);
+}
+
+.thanks-verse.is-light cite {
+  color: var(--muted);
+}
+
+.thanks-sign {
+  max-width: 520px;
+  margin: 8px 0 0;
+  font-family: var(--font-quote);
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+
+.thanks-sign b {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-head);
+  color: var(--royal-900);
+}
+
 /* ডানের বাক্স */
 .apply-side {
   display: grid;

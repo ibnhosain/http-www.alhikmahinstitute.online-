@@ -166,7 +166,13 @@
       box.appendChild(dt);
       box.appendChild(dd);
     }
-    $('apply-done-text').textContent = body.studentName + '-এর তথ্য আমাদের কাছে পৌঁছেছে।';
+    $('apply-done-text').textContent = body.studentName + '-এর তথ্য আল-হিকমাহ্‌র অফিসে পৌঁছেছে।';
+  };
+  // ফরম নম্বর (server-এর সারির নম্বর — অফিসের তালিকার "নং") বাংলা অঙ্কে
+  var bnDigits = function (text) {
+    return String(text).replace(/[0-9]/g, function (d) {
+      return '০১২৩৪৫৬৭৮৯'.charAt(+d);
+    });
   };
 
   form.addEventListener('submit', function (e) {
@@ -210,6 +216,8 @@
         clearTimeout(timer);
         if (!data || !data.ok) return showError((data && data.error && data.error.message) || OFFLINE);
         summary(body);
+        $('apply-no-line').hidden = !data.no;
+        $('apply-no').textContent = data.no ? bnDigits(data.no) : '';
         form.hidden = true;
         done.hidden = false;
         if (done.focus) done.focus();

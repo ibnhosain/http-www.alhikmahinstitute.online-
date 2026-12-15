@@ -1052,7 +1052,7 @@
         form.hidden = true;
         var done = $('job-done');
         done.hidden = false;
-        if (done.scrollIntoView) done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (done.scrollIntoView) done.scrollIntoView({ behavior: 'smooth', block: 'start' });
       })
       .catch(function () {
         clearTimeout(timer);

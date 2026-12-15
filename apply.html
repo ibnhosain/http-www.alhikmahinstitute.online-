@@ -49,7 +49,7 @@
       href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400..800&text=%E0%A7%A6%E0%A7%A7%E0%A7%A8%E0%A7%A9%E0%A7%AA%E0%A7%AB%E0%A7%AC%E0%A7%AD%E0%A7%AE%E0%A7%AF&display=swap"
     />
     <link rel="preload" href="assets/fonts/solaimanlipi.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/css/style.css?v=f773f6bb" />
+    <link rel="stylesheet" href="assets/css/style.css?v=7f48b14d" />
     <link rel="stylesheet" href="assets/css/prayer-sky.css?v=001d3eac" />
     <script type="application/ld+json">
 {
@@ -280,16 +280,41 @@
               </p>
             </form>
 
-            <div class="card apply-done" id="apply-done" hidden tabindex="-1">
-              <div class="apply-done-mark"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-check-circle" /></svg></div>
-              <h2>জাযাকাল্লাহ খাইরান!</h2>
-              <p id="apply-done-text">আপনার তথ্য আমাদের কাছে পৌঁছেছে।</p>
+            <!-- জমা হলে (admission.js) — ইসলামি সুরে ধন্যবাদ, আরবি ও বাংলা অর্থসহ (Owner-এর অনুরোধ ২০২৬-১২-১৫) -->
+            <div class="card apply-done thanks" id="apply-done" hidden tabindex="-1">
+              <div class="thanks-head">
+                <div class="pattern" aria-hidden="true"></div>
+                <div class="apply-done-mark"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-check-circle" /></svg></div>
+                <p class="thanks-ar ar" lang="ar">جَزَاكُمُ اللَّهُ خَيْرًا</p>
+                <p class="thanks-mean">“আল্লাহ তাআলা আপনাকে উত্তম প্রতিদান দান করুন”</p>
+              </div>
+              <h2>আলহামদুলিল্লাহ, আপনার ফরম জমা হয়েছে</h2>
+              <p id="apply-done-text">আপনার তথ্য আল-হিকমাহ্‌র অফিসে পৌঁছেছে।</p>
+              <p class="thanks-no" id="apply-no-line" hidden>
+                ফরম নম্বর <b id="apply-no"></b><span>অফিসে ফোন করলে নম্বরটি বললে সাথে সাথে খুঁজে পাওয়া যাবে।</span>
+              </p>
               <dl class="apply-summary" id="apply-summary"></dl>
               <ol class="apply-next">
                 <li><b>অফিস থেকে ফোন</b> — শিগগির আপনার নম্বরে যোগাযোগ করা হবে, ইনশাআল্লাহ।</li>
                 <li><b>প্রতিষ্ঠান ঘুরে দেখা</b> — সুবিধামতো দিনে এসে ক্লাস, হোস্টেল ও শিক্ষকদের সাথে পরিচিত হন।</li>
                 <li><b>ভর্তি</b> — ভর্তি ফরম, কাগজপত্র ও ফি জমা দিলে ভর্তি সম্পন্ন।</li>
               </ol>
+              <figure class="thanks-verse">
+                <figcaption>আপনার সন্তানের জন্য আমাদের দোয়া</figcaption>
+                <p class="ar" lang="ar">رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا</p>
+                <p class="thanks-verse-mean">“হে আমাদের রব! আমাদের স্ত্রী ও সন্তানদের আমাদের জন্য চোখের শীতলতা বানিয়ে দিন, আর আমাদের মুত্তাকীদের জন্য আদর্শ বানিয়ে দিন।”</p>
+                <cite>— সূরা আল-ফুরকান: ৭৪</cite>
+              </figure>
+              <figure class="thanks-verse is-light">
+                <figcaption>ইলমের পথের সুসংবাদ</figcaption>
+                <p class="ar" lang="ar">مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ</p>
+                <p class="thanks-verse-mean">“যে ব্যক্তি ইলম অর্জনের জন্য কোনো পথে চলে, আল্লাহ তাআলা এর বিনিময়ে তার জন্য জান্নাতের পথ সহজ করে দেন।”</p>
+                <cite>— সহিহ মুসলিম: ২৬৯৯</cite>
+              </figure>
+              <p class="thanks-sign">
+                আপনার সন্তানের ইলমের সফরে আল-হিকমাহ্‌কে সঙ্গী করার জন্য আন্তরিক কৃতজ্ঞতা। আল্লাহ তাআলা আপনার সন্তানকে কুরআনের আলোয় আলোকিত করুন এবং দুনিয়া ও আখিরাতে সফল করুন — আমীন।
+                <b>— আল-হিকমাহ্ ইনস্টিটিউট পরিবার</b>
+              </p>
               <div class="apply-done-actions">
                 <button class="btn btn-royal" type="button" id="apply-again">
                   <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-users" /></svg>আরেক সন্তানের তথ্য দিন
@@ -447,6 +472,6 @@
     <script src="assets/js/main.js?v=217b203b" defer></script>
     <script src="assets/js/announce.js?v=5e0f097f" data-api="https://al-hikmah-api.onrender.com/api/public/popup" defer></script>
     <script src="assets/js/prayer-sky.js?v=a6ac022e" defer></script>
-    <script src="assets/js/admission.js?v=86bdeb34" defer></script>
+    <script src="assets/js/admission.js?v=d207d0ba" defer></script>
   </body>
 </html>

@@ -49,7 +49,7 @@
       href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400..800&text=%E0%A7%A6%E0%A7%A7%E0%A7%A8%E0%A7%A9%E0%A7%AA%E0%A7%AB%E0%A7%AC%E0%A7%AD%E0%A7%AE%E0%A7%AF&display=swap"
     />
     <link rel="preload" href="assets/fonts/solaimanlipi.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/css/style.css?v=f773f6bb" />
+    <link rel="stylesheet" href="assets/css/style.css?v=7f48b14d" />
     <link rel="stylesheet" href="assets/css/prayer-sky.css?v=001d3eac" />
     <script type="application/ld+json">
 {
@@ -627,10 +627,27 @@
             <p>বেতন বা নিয়োগে নতুন সুযোগ হলে আমাদের <a href="https://www.facebook.com/profile.php?id=61571009259680" target="_blank" rel="noopener">Facebook পেজ</a> ও এই ওয়েবসাইটে জানানো হবে, ইনশাআল্লাহ।</p>
             <button type="button" class="btn btn-outline" id="job-reopen">মত বদলেছি — আবার আবেদন করতে চাই</button>
           </div>
-          <div class="card apply-done" id="job-done" hidden>
-            <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-check-circle" /></svg>
-            <h2>জাযাকাল্লাহ খাইরান!</h2>
-            <p>আপনার আবেদন আমাদের কাছে পৌঁছেছে<span id="job-no-line" hidden> — আবেদন নম্বর <b id="job-no"></b></span>। বাছাই হলে আপনার মোবাইল বা WhatsApp-এ যোগাযোগ করা হবে, ইনশাআল্লাহ।</p>
+          <!-- জমা হলে — ইসলামি সুরে ধন্যবাদ, আরবি ও বাংলা অর্থসহ (Owner-এর অনুরোধ ২০২৬-১২-১৫; নকশা ভর্তির ফরমের মতোই) -->
+          <div class="card apply-done thanks" id="job-done" hidden>
+            <div class="thanks-head">
+              <div class="pattern" aria-hidden="true"></div>
+              <div class="apply-done-mark"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-check-circle" /></svg></div>
+              <p class="thanks-ar ar" lang="ar">جَزَاكُمُ اللَّهُ خَيْرًا</p>
+              <p class="thanks-mean">“আল্লাহ তাআলা আপনাকে উত্তম প্রতিদান দান করুন”</p>
+            </div>
+            <h2>আলহামদুলিল্লাহ, আপনার আবেদন জমা হয়েছে</h2>
+            <p>আপনার আবেদন আল-হিকমাহ্‌র অফিসে পৌঁছেছে। বাছাই হলে আপনার মোবাইল বা WhatsApp-এ যোগাযোগ করা হবে, ইনশাআল্লাহ।</p>
+            <p class="thanks-no" id="job-no-line" hidden>আবেদন নম্বর <b id="job-no"></b><span>খোঁজ নিতে ফোন করলে নম্বরটি বলবেন।</span></p>
+            <figure class="thanks-verse">
+              <figcaption>কুরআনের শিক্ষকের মর্যাদা</figcaption>
+              <p class="ar" lang="ar">خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ</p>
+              <p class="thanks-verse-mean">“তোমাদের মধ্যে সর্বোত্তম সে, যে কুরআন শেখে এবং অন্যকে শেখায়।”</p>
+              <cite>— সহিহ বুখারি: ৫০২৭</cite>
+            </figure>
+            <p class="thanks-sign">
+              আল্লাহ তাআলা আপনার জন্য যা কল্যাণকর তা সহজ করে দিন এবং আপনার ইলম ও খেদমত কবুল করুন — আমীন।
+              <b>— আল-হিকমাহ্ ইনস্টিটিউট পরিবার</b>
+            </p>
             <p>কিছু জানার থাকলে কল করুন <a href="tel:+8801713960909">০১৭১৩-৯৬০৯০৯</a> বা WhatsApp <a href="https://wa.me/8801402499027" rel="noopener">০১৪০২-৪৯৯০২৭</a>।</p>
           </div>
         </div>
@@ -806,6 +823,6 @@
     <script src="assets/js/main.js?v=217b203b" defer></script>
     <script src="assets/js/announce.js?v=5e0f097f" data-api="https://al-hikmah-api.onrender.com/api/public/popup" defer></script>
     <script src="assets/js/prayer-sky.js?v=a6ac022e" defer></script>
-    <script src="assets/js/jobs.js?v=db5639d4" defer></script>
+    <script src="assets/js/jobs.js?v=86afd224" defer></script>
   </body>
 </html>

@@ -236,7 +236,7 @@
     return false;
   }
 
-  // সারি (শিক্ষা, অভিজ্ঞতা, রেফারেন্স) — <template> নকল
+  // সারি (শিক্ষা, অভিজ্ঞতা, সুপারিশ) — <template> নকল
   function addRow(kind, values) {
     var tpl = $('tpl-' + kind);
     var box = $('jb-' + kind);
@@ -684,6 +684,9 @@
     computer: 'jb-computer',
     training: 'jb-training',
     about: 'jb-about',
+    murabbiName: 'jb-murabbi-name',
+    murabbiPhone: 'jb-murabbi-phone',
+    murabbiAddress: 'jb-murabbi-address',
     videoLink: 'jb-video-link',
   };
   function checked(id) {

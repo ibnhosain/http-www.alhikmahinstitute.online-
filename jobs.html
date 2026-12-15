@@ -577,13 +577,33 @@
             </fieldset>
 
             <fieldset class="jf-part">
-              <legend><span class="jf-no">৭</span>রেফারেন্স</legend>
-              <p class="rf-hint">আপনাকে চেনেন এমন দুইজন সম্মানিত ব্যক্তি (আত্মীয় নন হলে ভালো)।</p>
+              <legend><span class="jf-no">৭</span>সুপারিশ</legend>
+              <p class="rf-hint">আপনাকে চেনেন ও আপনার জন্য সুপারিশ করবেন এমন দুইজন সম্মানিত ব্যক্তি (আত্মীয় নন হলে ভালো)।</p>
               <div class="jf-rows" id="jb-references"></div>
             </fieldset>
 
+            <!-- তা'লিমী মুরব্বী (Owner-এর অনুরোধ ২০২৬-১২-১৫) — ঐচ্ছিক -->
             <fieldset class="jf-part">
-              <legend><span class="jf-no">৮</span>নিজের সম্পর্কে</legend>
+              <legend><span class="jf-no">৮</span>তা’লিমী মুরব্বী</legend>
+              <p class="rf-hint">যাঁর তত্ত্বাবধানে আপনি ইলম শিখেছেন বা যিনি এখন আপনার তা’লিমী মুরব্বী।</p>
+              <div class="rf-grid">
+                <label class="rf-field">
+                  <span>নাম</span>
+                  <input id="jb-murabbi-name" maxlength="100" />
+                </label>
+                <label class="rf-field">
+                  <span>ফোন নম্বর</span>
+                  <input id="jb-murabbi-phone" type="tel" inputmode="tel" maxlength="20" />
+                </label>
+                <label class="rf-field rf-wide">
+                  <span>ঠিকানা</span>
+                  <input id="jb-murabbi-address" maxlength="300" />
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="jf-part">
+              <legend><span class="jf-no">৯</span>নিজের সম্পর্কে</legend>
               <label class="rf-field rf-wide">
                 <span>কেন আল-হিকমাহ্-তে শিক্ষকতা করতে চান, আর শিশুদের কীভাবে পড়াতে ভালোবাসেন — সংক্ষেপে লিখুন</span>
                 <textarea id="jb-about" rows="4" maxlength="1500"></textarea>
@@ -785,6 +805,6 @@
     <script src="assets/js/main.js?v=217b203b" defer></script>
     <script src="assets/js/announce.js?v=425a91e9" data-api="https://al-hikmah-api.onrender.com/api/public/popup" defer></script>
     <script src="assets/js/prayer-sky.js?v=a6ac022e" defer></script>
-    <script src="assets/js/jobs.js?v=c0892781" defer></script>
+    <script src="assets/js/jobs.js?v=db5639d4" defer></script>
   </body>
 </html>

@@ -49,7 +49,7 @@
       href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400..800&text=%E0%A7%A6%E0%A7%A7%E0%A7%A8%E0%A7%A9%E0%A7%AA%E0%A7%AB%E0%A7%AC%E0%A7%AD%E0%A7%AE%E0%A7%AF&display=swap"
     />
     <link rel="preload" href="assets/fonts/solaimanlipi.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/css/style.css?v=7f48b14d" />
+    <link rel="stylesheet" href="assets/css/style.css?v=7d92664e" />
     <link rel="stylesheet" href="assets/css/prayer-sky.css?v=001d3eac" />
     <script type="application/ld+json">
 {
@@ -261,8 +261,34 @@
                 </label>
               </fieldset>
 
+              <!-- কোন মাধ্যমে ও কার মাধ্যমে জেনেছেন (Owner-এর অনুরোধ ২০২৬-১২-১৫) — একাধিক টিক চলে; চাবি app-এর HEARD_VIA-র সাথে এক -->
               <fieldset class="apply-part">
-                <legend><span class="apply-no">৩</span>কিছু জানাতে চাইলে <small>(ঐচ্ছিক)</small></legend>
+                <legend><span class="apply-no">৩</span>আমাদের কথা কীভাবে জানলেন <small>(ঐচ্ছিক)</small></legend>
+                <div class="apply-q" role="group" aria-labelledby="ap-q-heard">
+                  <span class="apply-q-label" id="ap-q-heard">কোন মাধ্যমে <small>(একাধিক বাছতে পারেন)</small></span>
+                  <div class="ap-chips">
+                    <label class="ap-chip"><input type="checkbox" name="ap-heard" value="facebook" /><span>ফেসবুক</span></label>
+                    <label class="ap-chip"><input type="checkbox" name="ap-heard" value="website" /><span>ওয়েবসাইট</span></label>
+                    <label class="ap-chip"><input type="checkbox" name="ap-heard" value="leaflet" /><span>লিফলেট/পোস্টার</span></label>
+                    <label class="ap-chip"><input type="checkbox" name="ap-heard" value="banner" /><span>ব্যানার/সাইনবোর্ড</span></label>
+                    <label class="ap-chip"><input type="checkbox" name="ap-heard" value="guardian" /><span>বর্তমান অভিভাবক</span></label>
+                    <label class="ap-chip"><input type="checkbox" name="ap-heard" value="staff" /><span>শিক্ষক/কর্মকর্তা</span></label>
+                    <label class="ap-chip"><input type="checkbox" name="ap-heard" value="relative" /><span>আত্মীয়/পরিচিত</span></label>
+                    <label class="ap-chip"><input type="checkbox" name="ap-heard" value="other" id="ap-heard-other-box" /><span>অন্যান্য</span></label>
+                  </div>
+                </div>
+                <label class="rf-field" id="ap-heard-other-field" hidden>
+                  <span>অন্যান্য হলে লিখুন</span>
+                  <input id="ap-heard-other" maxlength="100" placeholder="যেমন: মসজিদের ঘোষণা" />
+                </label>
+                <label class="rf-field">
+                  <span>কার মাধ্যমে জেনেছেন</span>
+                  <input id="ap-referred" maxlength="150" placeholder="নাম ও মোবাইল — যেমন: আব্দুল্লাহ (প্লে-র অভিভাবক), ০১৭…" />
+                </label>
+              </fieldset>
+
+              <fieldset class="apply-part">
+                <legend><span class="apply-no">৪</span>কিছু জানাতে চাইলে <small>(ঐচ্ছিক)</small></legend>
                 <label class="rf-field">
                   <span class="sr-only">কিছু জানাতে বা জানতে চাইলে লিখুন</span>
                   <textarea id="ap-message" rows="3" maxlength="1000" placeholder="যেমন: কবে এসে দেখা করতে পারি, গাড়ির ব্যবস্থা আছে কিনা …"></textarea>
@@ -472,6 +498,6 @@
     <script src="assets/js/main.js?v=217b203b" defer></script>
     <script src="assets/js/announce.js?v=5e0f097f" data-api="https://al-hikmah-api.onrender.com/api/public/popup" defer></script>
     <script src="assets/js/prayer-sky.js?v=a6ac022e" defer></script>
-    <script src="assets/js/admission.js?v=d207d0ba" defer></script>
+    <script src="assets/js/admission.js?v=1852836c" defer></script>
   </body>
 </html>

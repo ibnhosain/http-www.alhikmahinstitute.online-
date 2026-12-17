@@ -147,6 +147,23 @@
   form.addEventListener('change', progress);
   progress();
 
+  // কোন মাধ্যমে জেনেছেন — একাধিক টিক; "অন্যান্য" টিক দিলে তবেই লেখার ঘর
+  var heardPicked = function () {
+    var list = radios('ap-heard');
+    var out = [];
+    for (var i = 0; i < list.length; i++) if (list[i].checked) out.push(list[i].value);
+    return out;
+  };
+  var syncHeardOther = function () {
+    var on = $('ap-heard-other-box').checked;
+    $('ap-heard-other-field').hidden = !on;
+  };
+  $('ap-heard-other-box').addEventListener('change', function () {
+    syncHeardOther();
+    if ($('ap-heard-other-box').checked) $('ap-heard-other').focus();
+  });
+  syncHeardOther();
+
   var summary = function (body) {
     var rows = [
       ['শিক্ষার্থী', body.studentName],
@@ -193,6 +210,9 @@
       phone: phone,
       address: val('ap-address') || null,
       message: val('ap-message') || null,
+      heardVia: heardPicked(),
+      heardViaOther: $('ap-heard-other-box').checked ? val('ap-heard-other') || null : null,
+      referredBy: val('ap-referred') || null,
       website: val('ap-website'),
       openedAt: openedAt,
     };
@@ -233,7 +253,7 @@
       });
   });
 
-  // আরেক সন্তান — শিক্ষার্থীর ঘর খালি, অভিভাবকের তথ্য থাকে
+  // আরেক সন্তান — শিক্ষার্থীর ঘর খালি, অভিভাবকের তথ্য (আর কীভাবে জেনেছেন) থাকে
   $('apply-again').addEventListener('click', function () {
     var childGroups = ['ap-gender', 'ap-class', 'ap-quran', 'ap-residency'];
     for (var i = 0; i < childGroups.length; i++) {

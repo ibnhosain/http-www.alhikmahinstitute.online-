@@ -5023,6 +5023,11 @@ ul {
   color: var(--ink-2);
 }
 
+.apply-q-label small {
+  font-weight: 400;
+  color: var(--muted);
+}
+
 .ap-chips {
   display: flex;
   flex-wrap: wrap;

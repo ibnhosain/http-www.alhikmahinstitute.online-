@@ -6777,3 +6777,238 @@ a.annc-row:focus-visible {
     display: none;
   }
 }
+
+/* ---------- একাডেমিক ক্যালেন্ডার (calendar.html — ২০২৬-১২-২৯) ---------- */
+.live-cal-note a {
+  color: var(--gold-400);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 28px;
+}
+
+.cal-pages {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.cal-page {
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-1);
+  padding: 12px;
+}
+
+.cal-page a {
+  display: block;
+  border-radius: var(--r-sm);
+  overflow: hidden;
+}
+
+.cal-page img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cal-page figcaption {
+  margin-top: 10px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.cal-legend-note {
+  text-align: center;
+}
+
+.cal-table {
+  min-width: 640px;
+}
+
+.cal-table td small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-top: 2px;
+}
+
+.cal-table tr.cal-model td:first-child {
+  border-left: 4px solid #1d63c4;
+}
+
+.cal-table tr.cal-term td:first-child {
+  border-left: 4px solid #6a2fa8;
+}
+
+.cal-govt {
+  min-width: 460px;
+}
+
+.cal-govt .cal-date {
+  white-space: nowrap;
+  color: var(--red-600);
+  font-weight: 600;
+}
+
+.cal-moon {
+  color: var(--red-600);
+  font-weight: 700;
+  margin-left: 1px;
+}
+
+.cal-sub {
+  margin: 32px 0 14px;
+  font-family: var(--font-head);
+  font-size: 1.25rem;
+  color: var(--royal-900);
+}
+
+.cal-sub span {
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.cal-monthly {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.cal-monthly li {
+  background: #fff4e6;
+  border: 1px solid #f3c48c;
+  border-radius: var(--r-md);
+  padding: 10px 14px;
+}
+
+.cal-monthly strong {
+  display: block;
+  color: #b4530a;
+}
+
+.cal-events {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 12px;
+}
+
+.cal-events li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 12px 16px;
+  font-weight: 600;
+  box-shadow: var(--shadow-1);
+}
+
+.cal-events li span {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--green-100);
+  color: var(--green-600);
+  font-size: 0.95rem;
+}
+
+.cal-totals {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.cal-totals div {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 18px 12px;
+  text-align: center;
+  box-shadow: var(--shadow-1);
+}
+
+.cal-totals strong {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 1.6rem;
+  color: var(--green-600);
+}
+
+.cal-totals span {
+  color: var(--ink-2);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 900px) {
+  .cal-pages {
+    grid-template-columns: 1fr;
+  }
+  .cal-totals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ফোনে ছক পাশে সরে না — প্রতিটা সারি একটা ছোট কার্ড, ঘরের নাম পাশে */
+@media (max-width: 700px) {
+  .cal-table,
+  .cal-govt {
+    min-width: 0;
+  }
+  .cal-table thead {
+    display: none;
+  }
+  .cal-table tr {
+    display: block;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .cal-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+  .cal-table td {
+    display: block;
+    padding: 2px 0;
+    border: 0;
+  }
+  .cal-table td[data-label]::before {
+    content: attr(data-label) ': ';
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  .cal-table tr.cal-model,
+  .cal-table tr.cal-term {
+    border-left: 4px solid #1d63c4;
+  }
+  .cal-table tr.cal-term {
+    border-left-color: #6a2fa8;
+  }
+  .cal-table tr.cal-model td:first-child,
+  .cal-table tr.cal-term td:first-child {
+    border-left: 0;
+  }
+  .cal-govt .cal-date {
+    white-space: normal;
+  }
+}

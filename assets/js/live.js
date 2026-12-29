@@ -281,7 +281,11 @@
       ul.appendChild(li);
     });
     card.appendChild(ul);
-    card.appendChild(el('p', 'live-cal-note', 'শুক্রবার সাপ্তাহিক ছুটি।'));
+    var note = el('p', 'live-cal-note', 'শুক্রবার সাপ্তাহিক ছুটি। ');
+    var more = el('a', null, 'পুরো একাডেমিক ক্যালেন্ডার ২০২৭ →');
+    more.href = 'calendar.html';
+    note.appendChild(more);
+    card.appendChild(note);
     card.hidden = false;
     return true;
   }

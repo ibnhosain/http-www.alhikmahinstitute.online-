@@ -6778,7 +6778,7 @@ a.annc-row:focus-visible {
   }
 }
 
-/* ---------- একাডেমিক ক্যালেন্ডার (calendar.html — ২০২৬-১২-২৯) ---------- */
+/* ---------- একাডেমিক ক্যালেন্ডার (calendar.html — ২০২৬-১২-২৯; শুধু ১ম পাতা ও অনুষ্ঠান — ২য় পাতা ওয়েবসাইটে নয়, Owner) ---------- */
 .live-cal-note a {
   color: var(--gold-400);
   font-weight: 600;
@@ -6795,9 +6795,12 @@ a.annc-row:focus-visible {
 
 .cal-pages {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
-  align-items: start;
+}
+
+.cal-pages.cal-one {
+  max-width: 760px;
+  margin: 0 auto;
 }
 
 .cal-page {
@@ -6832,74 +6835,92 @@ a.annc-row:focus-visible {
   text-align: center;
 }
 
-.cal-table {
-  min-width: 640px;
-}
-
-.cal-table td small {
-  display: block;
-  color: var(--muted);
-  font-size: 0.85rem;
-  margin-top: 2px;
-}
-
-.cal-table tr.cal-model td:first-child {
-  border-left: 4px solid #1d63c4;
-}
-
-.cal-table tr.cal-term td:first-child {
-  border-left: 4px solid #6a2fa8;
-}
-
-.cal-govt {
-  min-width: 460px;
-}
-
-.cal-govt .cal-date {
-  white-space: nowrap;
-  color: var(--red-600);
-  font-weight: 600;
-}
-
 .cal-moon {
   color: var(--red-600);
   font-weight: 700;
   margin-left: 1px;
 }
 
-.cal-sub {
-  margin: 32px 0 14px;
+.cal-key {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 18px;
+  color: var(--ink-2);
+  font-size: 0.92rem;
+}
+
+.cal-key li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cal-key b {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+}
+
+.cal-key .is-govt b { background: #d32f2f; }
+.cal-key .is-monthly b { background: #e8710a; }
+.cal-key .is-model b { background: #1d63c4; }
+.cal-key .is-term b { background: #6a2fa8; }
+.cal-key .is-long b { background: #fbe3b3; box-shadow: inset 0 0 0 1.5px var(--gold-500); }
+
+.cal-months {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.cal-month {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-1);
+  padding: 14px 16px;
+}
+
+.cal-month h3 {
+  margin: 0 0 8px;
   font-family: var(--font-head);
-  font-size: 1.25rem;
-  color: var(--royal-900);
+  font-size: 1.15rem;
+  color: var(--green-600);
 }
 
-.cal-sub span {
-  font-size: 0.95rem;
-  font-weight: 400;
-  color: var(--muted);
-}
-
-.cal-monthly {
+.cal-month ul {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-  gap: 12px;
+  gap: 4px;
+  font-size: 0.95rem;
 }
 
-.cal-monthly li {
-  background: #fff4e6;
-  border: 1px solid #f3c48c;
-  border-radius: var(--r-md);
-  padding: 10px 14px;
+.cal-month li {
+  display: grid;
+  grid-template-columns: minmax(52px, auto) 1fr;
+  gap: 8px;
 }
 
-.cal-monthly strong {
-  display: block;
-  color: #b4530a;
+.cal-month li b {
+  white-space: nowrap;
 }
+
+.cal-month .is-govt b { color: #c62828; }
+.cal-month .is-monthly b { color: #b4530a; }
+.cal-month .is-model b,
+.cal-month .is-model span { color: #1d4f9e; }
+.cal-month .is-term b,
+.cal-month .is-term span { color: #5b2392; font-weight: 600; }
+.cal-month .is-long b { color: #8a5a00; }
+.cal-month .is-start b,
+.cal-month .is-start span { color: var(--green-600); font-weight: 600; }
+.cal-month .cal-empty { color: var(--muted); display: block; }
 
 .cal-events {
   list-style: none;
@@ -6934,81 +6955,14 @@ a.annc-row:focus-visible {
   font-size: 0.95rem;
 }
 
-.cal-totals {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.cal-totals div {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  padding: 18px 12px;
-  text-align: center;
-  box-shadow: var(--shadow-1);
-}
-
-.cal-totals strong {
-  display: block;
-  font-family: var(--font-head);
-  font-size: 1.6rem;
-  color: var(--green-600);
-}
-
-.cal-totals span {
-  color: var(--ink-2);
-  font-size: 0.9rem;
-}
-
 @media (max-width: 900px) {
-  .cal-pages {
-    grid-template-columns: 1fr;
-  }
-  .cal-totals {
+  .cal-months {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-/* ফোনে ছক পাশে সরে না — প্রতিটা সারি একটা ছোট কার্ড, ঘরের নাম পাশে */
-@media (max-width: 700px) {
-  .cal-table,
-  .cal-govt {
-    min-width: 0;
-  }
-  .cal-table thead {
-    display: none;
-  }
-  .cal-table tr {
-    display: block;
-    padding: 12px 16px;
-    border-bottom: 1px solid var(--line);
-  }
-  .cal-table tbody tr:last-child {
-    border-bottom: 0;
-  }
-  .cal-table td {
-    display: block;
-    padding: 2px 0;
-    border: 0;
-  }
-  .cal-table td[data-label]::before {
-    content: attr(data-label) ': ';
-    color: var(--muted);
-    font-size: 0.85rem;
-  }
-  .cal-table tr.cal-model,
-  .cal-table tr.cal-term {
-    border-left: 4px solid #1d63c4;
-  }
-  .cal-table tr.cal-term {
-    border-left-color: #6a2fa8;
-  }
-  .cal-table tr.cal-model td:first-child,
-  .cal-table tr.cal-term td:first-child {
-    border-left: 0;
-  }
-  .cal-govt .cal-date {
-    white-space: normal;
+@media (max-width: 600px) {
+  .cal-months {
+    grid-template-columns: 1fr;
   }
 }

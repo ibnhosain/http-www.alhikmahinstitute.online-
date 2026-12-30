@@ -6870,6 +6870,7 @@ a.annc-row:focus-visible {
 .cal-key .is-model b { background: #1d63c4; }
 .cal-key .is-term b { background: #6a2fa8; }
 .cal-key .is-long b { background: #fbe3b3; box-shadow: inset 0 0 0 1.5px var(--gold-500); }
+.cal-key .is-event b { background: var(--sky-100); box-shadow: inset 0 0 0 1.5px var(--sky-500); }
 
 .cal-months {
   display: grid;
@@ -6918,6 +6919,8 @@ a.annc-row:focus-visible {
 .cal-month .is-term b,
 .cal-month .is-term span { color: #5b2392; font-weight: 600; }
 .cal-month .is-long b { color: #8a5a00; }
+.cal-month .is-event b,
+.cal-month .is-event span { color: #0f6a9e; font-weight: 600; }
 .cal-month .is-start b,
 .cal-month .is-start span { color: var(--green-600); font-weight: 600; }
 .cal-month .cal-empty { color: var(--muted); display: block; }
